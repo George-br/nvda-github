@@ -53,6 +53,10 @@ class SettingsStore:
             if reference is not None and (not isinstance(reference, str)
                                          or not re.fullmatch(r"[0-9a-f]{32}", reference)):
                 raise SettingsError("Invalid credential reference")
+        totp_ref = settings.get("totpCredentialId")
+        if totp_ref is not None and (not isinstance(totp_ref, str)
+                                     or not re.fullmatch(r"[0-9a-f]{32}", totp_ref)):
+            raise SettingsError("Invalid credential reference")
         return settings
 
     def hasAccounts(self):
@@ -83,6 +87,20 @@ class SettingsStore:
             "id": account["id"],
             "credentialId": account["credentialId"],
         }]
+        self._write(settings)
+
+    def getTotpCredentialId(self):
+        return self.load().get("totpCredentialId")
+
+    def setTotpCredentialId(self, reference):
+        if reference is not None and (not isinstance(reference, str)
+                                      or not re.fullmatch(r"[0-9a-f]{32}", reference)):
+            raise SettingsError("Invalid credential reference")
+        settings = self.load()
+        if reference is None:
+            settings.pop("totpCredentialId", None)
+        else:
+            settings["totpCredentialId"] = reference
         self._write(settings)
 
     def _write(self, settings):

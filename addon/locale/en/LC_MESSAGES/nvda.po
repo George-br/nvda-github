@@ -1934,3 +1934,81 @@ msgstr "stable (recommended)"
 
 msgid "&Submit add-on to NVDA Store…"
 msgstr "&Submit add-on to NVDA Store…"
+
+msgid "My Repositories (%d)"
+msgstr "My Repositories (%d)"
+
+msgid "Forked Repositories (%d)"
+msgstr "Forked Repositories (%d)"
+
+msgid "Starred Repositories (%d)"
+msgstr "Starred Repositories (%d)"
+
+msgid "&Authenticator…"
+msgstr "&Authenticator…"
+
+msgid "Authenticator"
+msgstr "Authenticator"
+
+msgid "No two-factor authentication key is configured yet.\nOpen GitHub security settings in your browser, start setting up an Authenticator app, click 'setup key', and paste the key below."
+msgstr "No two-factor authentication key is configured yet.\nOpen GitHub security settings in your browser, start setting up an Authenticator app, click 'setup key', and paste the key below."
+
+msgid "&Open GitHub 2FA settings in browser"
+msgstr "&Open GitHub 2FA settings in browser"
+
+msgid "&Setup key or otpauth link:"
+msgstr "&Setup key or otpauth link:"
+
+msgid "Setup key or otpauth link"
+msgstr "Setup key or otpauth link"
+
+msgid "Verification code:"
+msgstr "Verification code:"
+
+msgid "C&opy"
+msgstr "C&opy"
+
+msgid "Auto-&send code to clipboard when refreshed"
+msgstr "Auto-&send code to clipboard when refreshed"
+
+msgid "&Remove key…"
+msgstr "&Remove key…"
+
+msgid "The saved authenticator key could not be read. Please configure it again."
+msgstr "The saved authenticator key could not be read. Please configure it again."
+
+msgid "Time remaining: %d seconds"
+msgstr "Time remaining: %d seconds"
+
+msgid "New verification code copied to clipboard."
+msgstr "New verification code copied to clipboard."
+
+msgid "GitHub 2FA settings opened in your browser."
+msgstr "GitHub 2FA settings opened in your browser."
+
+msgid "Could not open the browser."
+msgstr "Could not open the browser."
+
+msgid "Please enter a valid Base32 setup key or otpauth link."
+msgstr "Please enter a valid Base32 setup key or otpauth link."
+
+msgid "The authenticator key could not be saved securely."
+msgstr "The authenticator key could not be saved securely."
+
+msgid "Authenticator configured. Verification code is ready."
+msgstr "Authenticator configured. Verification code is ready."
+
+msgid "Verification code copied to clipboard."
+msgstr "Verification code copied to clipboard."
+
+msgid "Could not copy verification code to clipboard."
+msgstr "Could not copy verification code to clipboard."
+
+msgid "Remove the saved authenticator key from this computer?"
+msgstr "Remove the saved authenticator key from this computer?"
+
+msgid "The authenticator key could not be removed."
+msgstr "The authenticator key could not be removed."
+
+msgid "Authenticator key removed."
+msgstr "Authenticator key removed."

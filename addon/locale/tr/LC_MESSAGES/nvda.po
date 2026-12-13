@@ -1934,3 +1934,81 @@ msgstr "kararlı (önerilen)"
 
 msgid "&Submit add-on to NVDA Store…"
 msgstr "&NVDA Mağazası'na eklenti gönder…"
+
+msgid "My Repositories (%d)"
+msgstr "Depolarım (%d)"
+
+msgid "Forked Repositories (%d)"
+msgstr "Çatallanan Depolar (%d)"
+
+msgid "Starred Repositories (%d)"
+msgstr "Yıldızlanan Depolar (%d)"
+
+msgid "&Authenticator…"
+msgstr "Kimlik &doğrulayıcı…"
+
+msgid "Authenticator"
+msgstr "Kimlik doğrulayıcı"
+
+msgid "No two-factor authentication key is configured yet.\nOpen GitHub security settings in your browser, start setting up an Authenticator app, click 'setup key', and paste the key below."
+msgstr "Henüz bir iki aşamalı doğrulama anahtarı tanımlanmamış.\nTarayıcıda GitHub güvenlik ayarlarını açın, Authenticator uygulaması kurulumunu başlatın, 'setup key' seçeneğine tıklayın ve aldığınız anahtarı aşağıya yapıştırın."
+
+msgid "&Open GitHub 2FA settings in browser"
+msgstr "GitHub 2FA ayarlarını tarayıcıda &aç"
+
+msgid "&Setup key or otpauth link:"
+msgstr "Kurulum &anahtarı veya otpauth bağlantısı:"
+
+msgid "Setup key or otpauth link"
+msgstr "Kurulum anahtarı veya otpauth bağlantısı"
+
+msgid "Verification code:"
+msgstr "Doğrulama kodu:"
+
+msgid "C&opy"
+msgstr "K&opyala"
+
+msgid "Auto-&send code to clipboard when refreshed"
+msgstr "Kod yenilendiğinde otoma&tik panoya gönder"
+
+msgid "&Remove key…"
+msgstr "Anahtarı k&aldır…"
+
+msgid "The saved authenticator key could not be read. Please configure it again."
+msgstr "Kayıtlı kimlik doğrulayıcı anahtarı okunamadı. Lütfen yeniden tanımlayın."
+
+msgid "Time remaining: %d seconds"
+msgstr "Kalan süre: %d saniye"
+
+msgid "New verification code copied to clipboard."
+msgstr "Yeni doğrulama kodu panoya kopyalandı."
+
+msgid "GitHub 2FA settings opened in your browser."
+msgstr "GitHub 2FA ayarları tarayıcınızda açıldı."
+
+msgid "Could not open the browser."
+msgstr "Tarayıcı açılamadı."
+
+msgid "Please enter a valid Base32 setup key or otpauth link."
+msgstr "Lütfen geçerli bir Base32 kurulum anahtarı veya otpauth bağlantısı girin."
+
+msgid "The authenticator key could not be saved securely."
+msgstr "Kimlik doğrulayıcı anahtarı güvenli biçimde kaydedilemedi."
+
+msgid "Authenticator configured. Verification code is ready."
+msgstr "Kimlik doğrulayıcı tanımlandı. Doğrulama kodu hazır."
+
+msgid "Verification code copied to clipboard."
+msgstr "Doğrulama kodu panoya kopyalandı."
+
+msgid "Could not copy verification code to clipboard."
+msgstr "Doğrulama kodu panoya kopyalanamadı."
+
+msgid "Remove the saved authenticator key from this computer?"
+msgstr "Kayıtlı kimlik doğrulayıcı anahtarı bu bilgisayardan kaldırılsın mı?"
+
+msgid "The authenticator key could not be removed."
+msgstr "Kimlik doğrulayıcı anahtarı kaldırılamadı."
+
+msgid "Authenticator key removed."
+msgstr "Kimlik doğrulayıcı anahtarı kaldırıldı."

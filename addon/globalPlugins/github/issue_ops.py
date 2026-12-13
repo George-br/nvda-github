@@ -311,7 +311,8 @@ def _parse_issue_template(filename, raw_content):
             elif label:
                 if b_type == "checkboxes":
                     opts = re.findall(r"label:\s*([^\n\r]+)", block)
-                    opts_text = "\n".join(f"- [ ] {opt.strip(' \'"')}" for opt in opts[1:]) if len(opts) > 1 else ""
+                    strip_chars = " '\""
+                    opts_text = "\n".join(f"- [ ] {opt.strip(strip_chars)}" for opt in opts[1:]) if len(opts) > 1 else ""
                     sections.append(f"### {label}\n{opts_text}".rstrip())
                 else:
                     sections.append(f"### {label}\n")

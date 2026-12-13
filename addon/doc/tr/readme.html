@@ -22,7 +22,7 @@ code { background-color: #f2f4f7; padding: 2px 6px; border-radius: 4px; font-siz
 <body>
 <header>
 <h1>GitHub NVDA Eklentisi Kullanım Kılavuzu</h1>
-<p>Eklenti sürümü: 2026.11.11<br>NVDA Sürümü: 2026.3</p>
+<p>Eklenti sürümü: 2026.12.14<br>NVDA Sürümü: 2026.3</p>
 <p><strong>Geliştirici</strong><br>
 <a href="https://mehmetaykurt.com.tr">Mehmet Aykurt</a></p>
 <p>Her türlü öneri, görüş ve düşünceleriniz için:<br>
@@ -34,7 +34,7 @@ Telegram: <a href="https://t.me/mehmetaykurt">@mehmetaykurt</a></p>
 GitHub'ın web sitesindeki karmaşık, dağınık ve ekran okuyucuyla takibi zor olan yapısını tamamen ortadan kaldırarak görme engelli kullanıcılara kusursuz bir masaüstü deneyimi sunar.<br>
 <br>
 Hesaba Güvenli Bağlanma (OAuth Cihaz Akışı),<br>
-Depo Yönetimi (Arama, Yeni Depo Oluşturma, Arşivleme, Güvenli Silme),<br>
+Kategorili Depo Yönetimi (Depolarım, Çatallanan Depolar, Yıldızlanan Depolar; Canlı Arama, Yeni Depo Oluşturma, Arşivleme, Güvenli Silme),<br>
 Çalışma Dalları Yönetimi (Dallar Arası Geçiş, Yeni Dal Oluşturma ve Silme),<br>
 Dosya ve Klasör İşlemleri (Görüntüleme, Dahili Düzenleyiciyle Düzenleme, ZIP İndirme, Dosya ve Klasör Yükleme, Yeniden Adlandırma, Taşıma, Kopyalama, Silme),<br>
 İşleme (Commit) Geçmişi ve Değişiklik İnceleme (Fark/Diff İnceleme),<br>
@@ -42,7 +42,8 @@ Dosya ve Klasör İşlemleri (Görüntüleme, Dahili Düzenleyiciyle Düzenleme,
 Sorun, Hata ve Görev Takibi (Şablonlar, Dosya/Günlük İliştirme, Doğrudan Kapatma/Açma, Bağlantı Kopyalama),<br>
 Sürümler ve Kurulum Paketi Dağıtımı (Releases),<br>
 Açık Kaynak Projeleri Keşfetme, Yıldızlama, Çatallama ve Doğrudan Sorun Bildirme,<br>
-GitHub Bildirim Merkezi gibi en çok ihtiyaç duyulan tüm GitHub özelliklerini doğrudan NVDA'ya kazandırmaktadır.<br>
+GitHub Bildirim Merkezi,<br>
+Dahili İki Aşamalı Kimlik Doğrulayıcı (2FA / TOTP Kod Üretici) gibi en çok ihtiyaç duyulan tüm GitHub özelliklerini doğrudan NVDA'ya kazandırmaktadır.<br>
 <br>
 NVDA menüsü / Araçlar / GitHub seçeneği veya NVDA+G kısayol tuşuyla eklentiye ulaşabilir;<br>
 Eklenmesini istediğiniz özellikler veya geri bildirimleriniz için m.aykurt38@gmail.com adresine bildirimde bulunabilirsiniz.</p>
@@ -61,8 +62,9 @@ Eklenmesini istediğiniz özellikler veya geri bildirimleriniz için m.aykurt38@
 <li><a href="#surum-yonetimi">8. Bölüm 6: Sürümler ve Paket Yayınlama (Releases - Ctrl+R)</a></li>
 <li><a href="#depo-kesfetme">9. Bölüm 7: GitHub Depolarını Keşfetme, Yıldızlama ve Çatallama (Ctrl+Shift+F)</a></li>
 <li><a href="#bildirimler">10. Bölüm 8: GitHub Bildirimleri (Notifications - Ctrl+Shift+B)</a></li>
-<li><a href="#kisayollar">11. Kısayol Tuşları Tablosu</a></li>
-<li><a href="#lisans">12. Telif Hakkı ve Lisans</a></li>
+<li><a href="#kimlik-dogrulayici">11. Bölüm 9: Kimlik Doğrulayıcı (2FA / TOTP)</a></li>
+<li><a href="#kisayollar">12. Kısayol Tuşları Tablosu</a></li>
+<li><a href="#lisans">13. Telif Hakkı ve Lisans</a></li>
 </ul>
 </nav>
 <main>
@@ -93,8 +95,14 @@ Eklenmesini istediğiniz özellikler veya geri bildirimleriniz için m.aykurt38@
 
 <p>Ana pencere açıldığında başlık çubuğunda bağlı GitHub kullanıcı adınız duyurulur. Pencere düzeni ekran okuyucu ergonomisi ve klavye hakimiyeti gözetilerek Tab tuşu sırasıyla şu 6 temel alandan oluşturulmuştur:</p>
 <ol>
-  <li><strong>Depolarda Ara (Ctrl+F):</strong> Depolarınızı adına göre anında filtreleyebileceğiniz canlı arama kutusu.</li>
-  <li><strong>Depolar Ağacı (Sol Panel):</strong> Hesabınızın sahibi olduğu veya katkıda bulunduğu tüm depoların hiyerarşik olarak listelendiği ağaç görünümü. Yukarı/Aşağı yön tuşlarıyla depolar arasında dolaşabilirsiniz.</li>
+  <li><strong>Depolarda Ara (Ctrl+F):</strong> Tüm depo kategorilerindeki projelerinizi adına göre anında filtreleyebileceğiniz canlı arama kutusu.</li>
+  <li><strong>Depolar Ağacı (Sol Panel):</strong> Depolarınızın üç düzenli ve genişletilip daraltılabilen kategori altında hiyerarşik olarak listelendiği ağaç görünümü:
+    <ul>
+      <li><strong>Depolarım:</strong> Hesabınızın sahibi olduğu veya katkıda bulunduğu (çatallanmamış) depolar.</li>
+      <li><strong>Çatallanan Depolar:</strong> Başka hesaplardan kendi GitHub hesabınıza çatalladığınız (fork) depolar.</li>
+      <li><strong>Yıldızlanan Depolar:</strong> GitHub üzerinde yıldızladığınız açık kaynak projeler.</li>
+    </ul>
+    Her kategori başlığının yanında o kategorideki depo sayısı parantez içinde gösterilir. <strong>Sağ Ok</strong> tuşuyla bir kategoriyi genişletebilir, <strong>Sol Ok</strong> tuşuyla daraltabilir; <strong>Yukarı/Aşağı Ok</strong> tuşlarıyla kategoriler ve depolar arasında rahatça dolaşabilirsiniz.</li>
   <li><strong>Dal Seçimi (Ctrl+B):</strong> Seçili depoya ait dallar (branches) arasında geçiş yapmanızı sağlayan açılır seçim kutusu.</li>
   <li><strong>İçerik Listesi (Sağ Panel):</strong> Seçili depo ve daldaki dosya ve klasörleri ayrıntılarıyla (Adı, Türü) listeleyen tablo görünümü.</li>
   <li><strong>Menü Düğmesi (Alt+M):</strong> Tüm işlemleri organize eden ve 5 düzenli alt menüden (<strong>Hesap</strong>, <strong>Depo</strong>, <strong>Dal</strong>, <strong>Dosya</strong> ve <strong>Araçlar</strong>) oluşan ana komuta menüsü.</li>
@@ -104,9 +112,10 @@ Eklenmesini istediğiniz özellikler veya geri bildirimleriniz için m.aykurt38@
 <p><strong>Temel Gezinme Tuşları:</strong></p>
 <ul>
   <li><strong>Tab / Shift+Tab:</strong> Arama kutusu, Depo ağacı, Dal seçimi, İçerik listesi, Menü ve Kapat düğmeleri arasında sırasıyla geçiş yapar.</li>
+  <li><strong>Sağ Ok / Sol Ok (Depolar Ağacında):</strong> <em>Depolarım</em>, <em>Çatallanan Depolar</em> ve <em>Yıldızlanan Depolar</em> kategori dallarını genişletir veya daraltır.</li>
   <li><strong>Enter (Klasördeyken):</strong> Seçili klasörün içine girer ve alt ögeleri listeler.</li>
   <li><strong>Backspace:</strong> Bir üst klasöre döner ve az önce çıkılan klasörün üzerinde odaklanarak takibi kolaylaştırır.</li>
-  <li><strong>F5:</strong> Depo ağacındayken tüm depoları; içerik listesindeyken geçerli klasörü sunucudan anında yeniler.</li>
+  <li><strong>F5:</strong> Depo ağacındayken tüm depoları (kendi depolarınız, çatallananlar ve yıldızlananlar dahil); içerik listesindeyken geçerli klasörü sunucudan anında yeniler.</li>
   <li><strong>Alt+M:</strong> Tüm işlevlerin yer aldığı ana menüyü açar.</li>
   <li><strong>Alt+K (veya Alt+C):</strong> Ana pencereyi veya etkin iletişim kutusunu kapatır. (İşlem yaparken yanlışlıkla basmaları önlemek amacıyla ana pencerede Escape tuşu pencereyi kapatmaz, güvenli kapatma için Alt+K kullanılır).</li>
   <li><strong>Uygulamalar Tuşu (veya Shift+F10):</strong> Bulunduğunuz alana göre (Depolar ağacında depoya özel, Dal seçim kutusunda dala özel, İçerik listesinde dosya/klasöre özel) temiz ve hedefe yönelik bağlam menüsünü açar.</li>
@@ -116,7 +125,7 @@ Eklenmesini istediğiniz özellikler veya geri bildirimleriniz için m.aykurt38@
 <p>Depo ağacı üzerinde veya ana menü aracılığıyla depolarınızı tam kontrolle yönetebilirsiniz:</p>
 
 <h3>1. Depolarda Canlı Arama (Ctrl+F)</h3>
-<p><code>Ctrl+F</code> tuşuna bastığınızda odak doğrudan arama kutusuna gider. Birkaç harf yazdığınız anda depolar anında filtrelenir ve NVDA eşleşen depo sayısını seslendirir. Arama motoru Türkçe büyük-küçük harf duyarlılığına (İ/I/ı/i) ve Türkçe karakterlere tam uyumludur; örneğin "İlle" yazıldığında "illede-roman", "ışık" yazıldığında "isik-projesi" kusursuz bulunur. <strong>Aşağı Ok</strong> veya <strong>Enter</strong> ile filtrelenmiş sonuçlar listesine geçebilir, <strong>Escape</strong> ile aramayı temizleyerek tam listeye dönebilirsiniz.</p>
+<p><code>Ctrl+F</code> tuşuna bastığınızda odak doğrudan arama kutusuna gider. Birkaç harf yazdığınız anda <strong>Depolarım</strong>, <strong>Çatallanan Depolar</strong> ve <strong>Yıldızlanan Depolar</strong> kategorilerinin tamamında anında filtreleme yapılır, eşleşme bulunan kategoriler otomatik genişletilir ve NVDA toplam eşleşen depo sayısını seslendirir. Arama motoru Türkçe büyük-küçük harf duyarlılığına (İ/I/ı/i) ve Türkçe karakterlere tam uyumludur; örneğin "İlle" yazıldığında "illede-roman", "ışık" yazıldığında "isik-projesi" kusursuz bulunur. <strong>Aşağı Ok</strong> veya <strong>Enter</strong> ile filtrelenmiş sonuçlar ağacına geçebilir, <strong>Escape</strong> ile aramayı temizleyerek tam listeye dönebilirsiniz.</p>
 
 <h3>2. Yeni Depo Oluşturma (Ctrl+Shift+N)</h3>
 <p>Doğrudan masaüstünüzden GitHub üzerinde yepyeni bir depo oluşturabilirsiniz. Açılan pencerede:</p>
@@ -261,6 +270,41 @@ Eklenmesini istediğiniz özellikler veya geri bildirimleriniz için m.aykurt38@
   <li><strong>Web'de Aç:</strong> İhtiyaç duyulursa bildirim web tarayıcısında da görüntülenebilir.</li>
 </ul>
 
+<h2 id="kimlik-dogrulayici">Bölüm 9: Kimlik Doğrulayıcı (2FA / TOTP)</h2>
+<p>GitHub hesabınıza tarayıcıdan oturum açarken veya güvenlik onayı (sudo modu) gerektiren işlemlerde istenen 6 haneli tek kullanımlık iki aşamalı kimlik doğrulama (2FA / TOTP) kodlarını telefonunuza ihtiyaç duymadan doğrudan NVDA içinden alabilirsiniz.</p>
+
+<p>Bu araca ana penceredeki <em>Alt+M &gt; Araçlar &gt; Kimlik doğrulayıcı…</em> seçeneğiyle ulaşılır. Eklentiye henüz bir GitHub hesabı bağlanmamış olsa bile araç çalışır.</p>
+
+<h3>1. Adım Adım İlk Kurulum (GitHub 2FA Bağlama)</h3>
+<p>Kimlik doğrulayıcı daha önce tanımlanmamışsa pencere kurulum görünümünde açılır. GitHub hesabınızla eşleştirmek için şu adımları izleyin:</p>
+<ol>
+  <li>Ana menüden <em>Araçlar &gt; Kimlik doğrulayıcı…</em> seçeneğini açın.</li>
+  <li><strong>"GitHub 2FA ayarlarını tarayıcıda aç"</strong> düğmesine basın. Varsayılan tarayıcınızda GitHub güvenlik ayarları sayfası (<code>https://github.com/settings/security</code>) açılır.</li>
+  <li>Tarayıcıda <strong>Two-factor authentication</strong> (İki aşamalı kimlik doğrulama) bölümüne gidin ve <strong>Authenticator app</strong> (Kimlik doğrulayıcı uygulaması) seçeneğini etkinleştirin veya düzenleyin.</li>
+  <li>GitHub'ın gösterdiği QR kodun yanında ya da altında yer alan <strong>"setup key"</strong> (kurulum anahtarı) bağlantısına tıklayın ve açılan Base32 gizli kurulum anahtarını (veya <code>otpauth://</code> bağlantısını) kopyalayın.</li>
+  <li>NVDA eklentisindeki Kimlik Doğrulayıcı penceresine dönün, <strong>"Kurulum anahtarı veya otpauth bağlantısı:"</strong> alanına kopyaladığınız anahtarı yapıştırın ve <strong>"Kaydet"</strong> (Alt+Y) düğmesine basın.</li>
+  <li>Eklenti anında 6 haneli doğrulama kodunu üretir ve kod görünümüne geçer. <strong>"Kopyala"</strong> (Alt+O) düğmesiyle kodu panoya alıp tarayıcıdaki GitHub onay kutusuna yapıştırın ve eşleştirmeyi tamamlayın.</li>
+</ol>
+<p><strong>Önemli:</strong> GitHub kurulumun sonunda size tek kullanımlık kurtarma kodları (<em>recovery codes</em>) sunar. Bilgisayar değiştirme veya anahtarı kaybetme durumlarına karşı bu kodları mutlaka güvenli bir yerde saklayın.</p>
+
+<h3>2. Günlük Kullanım ve Pencere Kontrolleri</h3>
+<p>Kurulum anahtarı kaydedildikten sonra <em>Araçlar &gt; Kimlik doğrulayıcı…</em> açıldığında pencere doğrudan canlı kod görünümünde açılır. Tab tuşu sırasıyla kontroller şunlardır:</p>
+<ul>
+  <li><strong>Doğrulama kodu:</strong> O an geçerli olan 6 haneli tek kullanımlık kodu gösteren salt okunur metin kutusu. Yön tuşlarıyla kodu karakter karakter inceleyebilirsiniz.</li>
+  <li><strong>Kalan süre:</strong> Geçerli kodun kaç saniye sonra yenileneceğini gösteren canlı geri sayım bilgisi. Standart TOTP kuralı gereği her 30 saniyede bir yeni kod üretilir.</li>
+  <li><strong>Kopyala (Alt+O):</strong> Ekrandaki 6 haneli doğrulama kodunu anında panoya kopyalar ve NVDA üzerinden sesli onay verir.</li>
+  <li><strong>Kod yenilendiğinde otomatik panoya gönder (Alt+T):</strong> Varsayılan olarak <em>işaretsizdir</em>. İşaretlediğinizde, 30 saniyelik süre dolup yeni bir kod üretildiği anda yeni kod otomatik olarak panoya gönderilir ve NVDA <em>"Yeni doğrulama kodu panoya kopyalandı."</em> uyarısını seslendirir.</li>
+  <li><strong>Anahtarı kaldır… (Alt+A):</strong> Kayıtlı kurulum anahtarını onay alarak bilgisayardan siler ve pencereyi tekrar kurulum ekranına döndürür. Bu işlem GitHub hesabınızdaki 2FA ayarını kapatmaz; yalnızca bu bilgisayardaki yerel anahtarı kaldırır.</li>
+  <li><strong>Kapat (Alt+K veya Alt+C):</strong> Kimlik doğrulayıcı penceresini kapatır ve arka plandaki zamanlayıcıyı durdurur.</li>
+</ul>
+
+<h3>3. Güvenlik ve Kullanım Sınırları</h3>
+<ul>
+  <li><strong>Şifreli Saklama:</strong> Girdiğiniz gizli kurulum anahtarı kesinlikle <code>settings.json</code> dosyasına veya diske açık metin olarak yazılmaz. Anahtar, <em>Windows Kimlik Bilgisi Yöneticisi (Windows Credential Manager)</em> içinde şifrelenerek saklanır; ayar dosyasında yalnızca referans kimliği tutulur.</li>
+  <li><strong>Standart TOTP Desteği:</strong> Eklenti, internet bağlantısına gerek duymadan cihaz saatinizi kullanarak RFC 6238 (SHA-1, 6 haneli, 30 saniye) standardında kod üretir. Kodların doğru çalışması için Windows tarih ve saatinizin doğru ayarlı olması gerekir.</li>
+  <li><strong>Kapsam Sınırı:</strong> Bu özellik yalnızca GitHub'ın <em>Authenticator app (TOTP)</em> yöntemiyle üretilen 6 haneli kodlar içindir. SMS kodları, GitHub Mobile uygulama onayları veya Passkey/güvenlik anahtarı yerine geçmez.</li>
+</ul>
+
 <h2 id="kisayollar">Kısayol Tuşları Tablosu</h2>
 
 <table>
@@ -296,6 +340,11 @@ Eklenmesini istediğiniz özellikler veya geri bildirimleriniz için m.aykurt38@
       <td><strong>Tab / Shift + Tab</strong></td>
       <td>Pencere içi paneller ve kontroller arasında dolaşır</td>
       <td>Tüm Pencereler</td>
+    </tr>
+    <tr>
+      <td><strong>Sağ Ok / Sol Ok</strong></td>
+      <td>Depolarım, Çatallanan Depolar ve Yıldızlanan Depolar kategorilerini genişletir veya daraltır</td>
+      <td>Depolar Ağacı</td>
     </tr>
     <tr>
       <td><strong>Enter</strong></td>

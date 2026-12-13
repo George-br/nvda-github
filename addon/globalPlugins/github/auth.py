@@ -22,6 +22,7 @@ TOKEN_URL = "https://github.com/login/oauth/access_token"
 VERIFY_URL = "https://github.com/login/device"
 USER_URL = "https://api.github.com/user"
 REPOS_URL = "https://api.github.com/user/repos"
+STARRED_URL = "https://api.github.com/user/starred"
 CONTENT_URL = re.compile(r"https://api\.github\.com/repos/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/contents(?:/[A-Za-z0-9%._~/-]*)?")
 
 
@@ -42,7 +43,7 @@ class Transport:
 
     def __call__(self, url, form=None, token=None, query=None):
         isContents = CONTENT_URL.fullmatch(url) is not None
-        if url not in (DEVICE_URL, TOKEN_URL, USER_URL, REPOS_URL) and not isContents:
+        if url not in (DEVICE_URL, TOKEN_URL, USER_URL, REPOS_URL, STARRED_URL) and not isContents:
             raise AuthError("invalid_response")
         headers = {"Accept": "application/json", "User-Agent": USER_AGENT}
         data = None
@@ -54,7 +55,7 @@ class Transport:
         requestUrl = url + "?" + parse.urlencode(query) if query else url
         req = request.Request(requestUrl, data=data, headers=headers)
         try:
-            limit = 4 * 1024 * 1024 if isContents else 1024 * 1024
+            limit = 4 * 1024 * 1024 if (isContents or url in (REPOS_URL, STARRED_URL)) else 1024 * 1024
             with self._opener.open(req, timeout=20) as response:
                 data = response.read(limit + 1)
         except error.HTTPError as exc:
@@ -77,7 +78,7 @@ class Transport:
             decoded = json.loads(data.decode("utf-8"))
         except (ValueError, UnicodeError):
             raise AuthError("invalid_response") from None
-        if not isinstance(decoded, (dict, list) if isContents else (list if url == REPOS_URL else dict)):
+        if not isinstance(decoded, (dict, list) if isContents else (list if url in (REPOS_URL, STARRED_URL) else dict)):
             raise AuthError("invalid_response")
         return decoded
 
@@ -214,14 +215,15 @@ class DeviceFlow:
             result.append(entry)
         return sorted(result, key=lambda row: (row["type"] != "dir", row["name"].casefold()))
 
-    def repositories(self, bundle, cancel):
+    def _fetchRepositoryPages(self, url, bundle, cancel, query_extra=None, starred=False):
         repositories = {}
         page = 1
         while True:
             checkCancelled(cancel)
-            rows = self.transport(REPOS_URL, token=bundle["access_token"], query={
-                "per_page": 100, "page": page, "sort": "full_name", "direction": "asc",
-            })
+            query = {"per_page": 100, "page": page}
+            if query_extra:
+                query.update(query_extra)
+            rows = self.transport(url, token=bundle["access_token"], query=query)
             checkCancelled(cancel)
             if not isinstance(rows, list) or len(rows) > 100:
                 raise AuthError("invalid_response")
@@ -236,8 +238,11 @@ class DeviceFlow:
                     "full_name": row["full_name"],
                     "private": bool(row.get("private", False)),
                     "archived": bool(row.get("archived", False)),
+                    "fork": bool(row.get("fork", False)),
                     "description": row.get("description") if isinstance(row.get("description"), str) else "",
                 }
+                if starred:
+                    repo_entry["starred"] = True
                 if isinstance(row.get("default_branch"), str) and row["default_branch"]:
                     repo_entry["default_branch"] = row["default_branch"]
                 repositories[row["id"]] = repo_entry
@@ -247,6 +252,23 @@ class DeviceFlow:
                 raise AuthError("invalid_response")
             page += 1
         return sorted(repositories.values(), key=lambda row: row["full_name"].casefold())
+
+    def repositories(self, bundle, cancel):
+        return self._fetchRepositoryPages(
+            REPOS_URL,
+            bundle,
+            cancel,
+            query_extra={"sort": "full_name", "direction": "asc"},
+        )
+
+    def starredRepositories(self, bundle, cancel):
+        """Kullanıcının yıldızladığı depoları sayfalı olarak getirir."""
+        return self._fetchRepositoryPages(
+            STARRED_URL,
+            bundle,
+            cancel,
+            starred=True,
+        )
 
     def refresh(self, bundle):
         client_id = bundle.get("clientId")

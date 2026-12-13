@@ -8,6 +8,8 @@ Dünyanın en büyük kod ve dosya barındırma platformu olan GitHub'ın web si
 
 - Hesaba Güvenli Bağlanma
 - Depo Yönetimi
+- Çatallanan Depoları Görüntüleme
+- Yıldızlanan Depoları Görüntüleme
 - Çalışma Dalları Yönetimi
 - Dosya ve Klasör İşlemleri
 - Erişilebilir Dahili Dosya Düzenleyici
@@ -18,6 +20,7 @@ Dünyanın en büyük kod ve dosya barındırma platformu olan GitHub'ın web si
 - NVDA Eklenti Mağazası'na Eklenti Gönder
 - Bildirim Merkezi
 - Açık Kaynak Projeleri Keşfetme ve Arama
+- İki Aşamalı Kimlik Doğrulayıcı (2FA / TOTP)
 
 ---
 

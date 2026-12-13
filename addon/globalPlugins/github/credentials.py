@@ -81,7 +81,7 @@ class CredentialStore:
         try:
             data = ctypes.string_at(pointer.contents.CredentialBlob, pointer.contents.CredentialBlobSize)
             bundle = json.loads(data.decode("utf-8"))
-            if not isinstance(bundle, dict) or not isinstance(bundle.get("access_token"), str):
+            if not isinstance(bundle, dict) or (not isinstance(bundle.get("access_token"), str) and not isinstance(bundle.get("totp_secret"), str)):
                 raise ValueError("Invalid credential")
             return bundle
         except (ValueError, UnicodeError) as error:

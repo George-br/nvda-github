@@ -24,6 +24,7 @@ from .pr_ops import createPullRequest, getPullRequest, getPullRequestFiles, list
 from .release_ops import createRelease, deleteRelease, listReleases, updateRelease, uploadReleaseAsset
 from .repo_ops import createBranch, createRepository, deleteBranch, deleteRepository, listBranches, updateRepository
 from .search_ops import forkRepository, isRepoStarred, searchRepositories, starRepository
+from .totp_ops import generateTotp, parseTotpSecret
 from .viewer import fetchFileContent
 
 
@@ -128,8 +129,9 @@ class AccountService:
         profile = self.restore(cancel)
         bundle = self._getValidBundle(cancel=cancel)
         repositories = self.flow.repositories(bundle, cancel)
+        starred = self.flow.starredRepositories(bundle, cancel) if hasattr(self.flow, "starredRepositories") else []
         checkCancelled(cancel)
-        return {"profile": profile, "repositories": repositories}
+        return {"profile": profile, "repositories": repositories, "starredRepositories": starred}
 
     def loadContents(self, fullName, path, cancel, ref=None):
         return self._runWithToken(
@@ -488,6 +490,47 @@ class AccountService:
             lambda bundle: forkRepository(bundle["access_token"], fullName, cancel=cancel),
         )
 
+    def hasTotpSecret(self):
+        with self._lock:
+            ref = self.settings.getTotpCredentialId()
+            if not ref:
+                return False
+            try:
+                bundle = self.vault.read(ref)
+            except Exception:
+                return False
+            return isinstance(bundle, dict) and isinstance(bundle.get("totp_secret"), str) and bool(bundle["totp_secret"])
 
+    def saveTotpSecret(self, rawInput):
+        normalized = parseTotpSecret(rawInput)
+        with self._lock:
+            previous_ref = self.settings.getTotpCredentialId()
+            new_ref = uuid.uuid4().hex
+            self.vault.write(new_ref, {"totp_secret": normalized})
+            try:
+                self.settings.setTotpCredentialId(new_ref)
+            except Exception:
+                self.vault.delete(new_ref)
+                raise
+            if previous_ref and previous_ref != new_ref:
+                try:
+                    self.vault.delete(previous_ref)
+                except Exception:
+                    pass
 
+    def getTotpCode(self, now=None):
+        with self._lock:
+            ref = self.settings.getTotpCredentialId()
+            if not ref:
+                raise AuthError("totp_not_configured")
+            bundle = self.vault.read(ref)
+            if not isinstance(bundle, dict) or not isinstance(bundle.get("totp_secret"), str):
+                raise AuthError("totp_not_configured")
+            return generateTotp(bundle["totp_secret"], now=now)
 
+    def deleteTotpSecret(self):
+        with self._lock:
+            ref = self.settings.getTotpCredentialId()
+            if ref:
+                self.vault.delete(ref)
+            self.settings.setTotpCredentialId(None)

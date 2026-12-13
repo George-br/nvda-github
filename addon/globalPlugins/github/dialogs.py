@@ -42,6 +42,7 @@ from .repo_ops import (
 from .search_ops import GlobalSearchDialog
 from .settings import SettingsError
 from .store_ops import SubmitAddonDialog
+from .totp_ops import AuthenticatorDialog
 from .viewer import FileEditorDialog, FileViewerDialog
 
 
@@ -114,6 +115,7 @@ class GitHubDialog(MessageMixin, wx.Dialog):
         self._cancel = threading.Event()
         self._busy = False
         self._repositoryRows = []
+        self._starredRows = []
         self._hasRepositoryData = False
         self._contentCancel = threading.Event()
         self._contentTimer = None
@@ -250,6 +252,8 @@ class GitHubDialog(MessageMixin, wx.Dialog):
         self.Bind(wx.EVT_MENU, self._onOpenNotifications, id=self._notifItem.GetId())
         self._exploreItem = self._toolsMenu.Append(wx.ID_ANY, _("&Explore GitHub repositories…") + "\tCtrl+Shift+F")
         self.Bind(wx.EVT_MENU, self._onExploreRepositories, id=self._exploreItem.GetId())
+        self._authenticatorItem = self._toolsMenu.Append(wx.ID_ANY, _("&Authenticator…"))
+        self.Bind(wx.EVT_MENU, self._onOpenAuthenticator, id=self._authenticatorItem.GetId())
         self._menu.AppendSubMenu(self._toolsMenu, _("&Tools"))
         self._openMenuId = wx.NewIdRef()
         self.Bind(wx.EVT_MENU, self._onMenu, id=int(self._openMenuId))
@@ -476,6 +480,7 @@ class GitHubDialog(MessageMixin, wx.Dialog):
         if result == wx.ID_OK:
             self._repositories.DeleteChildren(self._root)
             self._repositoryRows = []
+            self._starredRows = []
             self._hasRepositoryData = False
             self._updateAccount(verified=True)
             self.restoreAccount()
@@ -489,6 +494,7 @@ class GitHubDialog(MessageMixin, wx.Dialog):
         self._refreshItem.Enable(not busy and bool(account))
         self._notifItem.Enable(not busy and bool(account))
         self._exploreItem.Enable(not busy and bool(account))
+        self._authenticatorItem.Enable(not busy)
         self._newRepoItem.Enable(not busy and bool(account))
         self._contextNewRepoItem.Enable(not busy and bool(account))
         self._searchRepoItem.Enable(not busy and bool(account))
@@ -513,7 +519,7 @@ class GitHubDialog(MessageMixin, wx.Dialog):
         def success(result):
             self._setBusy(False)
             self._updateAccount(verified=True)
-            self._showRepositories(result["repositories"], selectRepoId=selectRepoId)
+            self._showRepositories(result["repositories"], selectRepoId=selectRepoId, starredRepositories=result.get("starredRepositories", []))
 
         def failure(message):
             self._setBusy(False)
@@ -551,33 +557,63 @@ class GitHubDialog(MessageMixin, wx.Dialog):
             return
         query = self._repoSearchCtrl.GetValue().strip()
         filtered = filterRepositories(self._repositoryRows, query)
-        self._populateTree(filtered, query=query)
+        filteredStarred = filterRepositories(self._starredRows, query)
+        self._populateTree(filtered, starredRepositories=filteredStarred, query=query)
 
-    def _showRepositories(self, repositories, selectRepoId=None):
+    def _showRepositories(self, repositories, selectRepoId=None, starredRepositories=None):
         self._repositoryRows = repositories
+        if starredRepositories is not None:
+            self._starredRows = starredRepositories
         self._hasRepositoryData = True
         query = self._repoSearchCtrl.GetValue().strip() if hasattr(self, "_repoSearchCtrl") else ""
         filtered = filterRepositories(repositories, query)
-        self._populateTree(filtered, selectRepoId=selectRepoId, query=query)
+        filteredStarred = filterRepositories(self._starredRows, query)
+        self._populateTree(filtered, selectRepoId=selectRepoId, query=query, starredRepositories=filteredStarred)
 
-    def _populateTree(self, repositories, selectRepoId=None, query=""):
+    def _populateTree(self, repositories, selectRepoId=None, query="", starredRepositories=None):
         self._populatingRepositories = True
         selection = self._repositories.GetSelection()
         selectedId = selectRepoId if selectRepoId is not None else (self._repositories.GetItemData(selection) if selection.IsOk() else None)
         treeHasFocus = wx.Window.FindFocus() is self._repositories
+        starredList = list(starredRepositories) if starredRepositories is not None else []
+        ownRepos = [repo for repo in repositories if not repo.get("fork")]
+        forkedRepos = [repo for repo in repositories if repo.get("fork")]
+        categories = [
+            (_("My Repositories (%d)") % len(ownRepos), ownRepos, True),
+            (_("Forked Repositories (%d)") % len(forkedRepos), forkedRepos, False),
+            (_("Starred Repositories (%d)") % len(starredList), starredList, False),
+        ]
         selectedItem = None
-        firstItem = None
+        firstRepoItem = None
+        firstCategoryItem = None
         self._repositories.Freeze()
         try:
             self._repositories.DeleteChildren(self._root)
-            for repository in repositories:
-                item = self._repositories.AppendItem(self._root, repository["full_name"], image=self._folderImage)
-                self._repositories.SetItemData(item, repository["id"])
-                if firstItem is None:
-                    firstItem = item
-                if repository["id"] == selectedId:
-                    selectedItem = item
-            selectedItem = selectedItem if selectedItem is not None else firstItem
+            for label, rows, expandDefault in categories:
+                catItem = self._repositories.AppendItem(self._root, label, image=self._folderImage)
+                self._repositories.SetItemData(catItem, None)
+                if firstCategoryItem is None:
+                    firstCategoryItem = catItem
+                catSelected = False
+                for repository in rows:
+                    item = self._repositories.AppendItem(catItem, repository["full_name"], image=self._folderImage)
+                    self._repositories.SetItemData(item, repository["id"])
+                    if firstRepoItem is None:
+                        firstRepoItem = item
+                    if selectedItem is None and repository["id"] == selectedId:
+                        selectedItem = item
+                        catSelected = True
+                if query:
+                    if rows:
+                        self._repositories.Expand(catItem)
+                    else:
+                        self._repositories.Collapse(catItem)
+                elif catSelected or (expandDefault and rows):
+                    self._repositories.Expand(catItem)
+                else:
+                    self._repositories.Collapse(catItem)
+            if selectedItem is None:
+                selectedItem = firstRepoItem if (query and firstRepoItem is not None) else firstCategoryItem
             if selectedItem is not None:
                 self._repositories.SelectItem(selectedItem)
                 if treeHasFocus:
@@ -586,13 +622,14 @@ class GitHubDialog(MessageMixin, wx.Dialog):
         finally:
             self._repositories.Thaw()
             self._populatingRepositories = False
+        totalCount = len(ownRepos) + len(forkedRepos) + len(starredList)
         if query:
-            if repositories:
-                msg = _("%s repositories found.") % len(repositories)
+            if totalCount:
+                msg = _("%s repositories found.") % totalCount
             else:
                 msg = _("No repositories match '%s'.") % query
         else:
-            msg = (_("%s repositories listed.") % len(repositories)) if repositories else _("No repositories are visible with the current account permissions.")
+            msg = (_("%s repositories listed.") % totalCount) if totalCount else _("No repositories are visible with the current account permissions.")
         self._setStatus(msg)
         self._onRepositorySelected(None)
 
@@ -601,7 +638,12 @@ class GitHubDialog(MessageMixin, wx.Dialog):
         if not item.IsOk():
             return None
         identifier = self._repositories.GetItemData(item)
-        return next((row for row in self._repositoryRows if row["id"] == identifier), None)
+        if identifier is None:
+            return None
+        found = next((row for row in self._repositoryRows if row["id"] == identifier), None)
+        if found is not None:
+            return found
+        return next((row for row in self._starredRows if row["id"] == identifier), None)
 
     def _updateRepositoryMenus(self):
         available = not self._busy and self._selectedRepository() is not None
@@ -1480,6 +1522,11 @@ class GitHubDialog(MessageMixin, wx.Dialog):
             return
         self._runChildModal(GlobalSearchDialog(self, self.service))
 
+    def _onOpenAuthenticator(self, event=None):
+        if self._closing or self._busy or self._child is not None:
+            return
+        self._runChildModal(AuthenticatorDialog(self, self.service))
+
     def _onDownloadRepository(self, event):
         if self._closing or self._busy or self._child is not None:
             return
@@ -2354,6 +2401,7 @@ class GitHubDialog(MessageMixin, wx.Dialog):
             self._clearContents()
             self._repositories.DeleteChildren(self._root)
             self._repositoryRows = []
+            self._starredRows = []
             self._hasRepositoryData = False
             self._updateAccount()
             self._setStatus(_("The local account connection was removed."))

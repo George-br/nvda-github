@@ -22,7 +22,7 @@ code { background-color: #f2f4f7; padding: 2px 6px; border-radius: 4px; font-siz
 <body>
 <header>
 <h1>GitHub NVDA Add-on User Guide</h1>
-<p>Add-on version: 2026.11.11<br>NVDA Version: 2026.3</p>
+<p>Add-on version: 2026.12.14<br>NVDA Version: 2026.3</p>
 <p><strong>Developer</strong><br>
 <a href="https://mehmetaykurt.com.tr">Mehmet Aykurt</a></p>
 <p>For suggestions, feedback and comments:<br>
@@ -34,7 +34,7 @@ Telegram: <a href="https://t.me/mehmetaykurt">@mehmetaykurt</a></p>
 Completely eliminates the complex, cluttered, and difficult-to-navigate web interface of GitHub to deliver a seamless desktop experience for screen reader users.<br>
 <br>
 Secure Account Connection (OAuth Device Flow),<br>
-Repository Management (Search, Create, Archive, Safe Deletion),<br>
+Categorized Repository Management (My Repositories, Forked Repositories, Starred Repositories; Search, Create, Archive, Safe Deletion),<br>
 Branch Management (Switch, Create, Delete),<br>
 File and Folder Operations (View, In-addon Editing, ZIP Download, Upload Files and Folders, Rename, Move, Copy, Delete),<br>
 Commit History and Diff Review,<br>
@@ -43,6 +43,7 @@ Issue and Task Tracking (Templates, Attachments, Direct Actions, Copy Link),<br>
 Releases and Asset Distribution,<br>
 Exploring Public Repositories (Star, Fork, Direct Issue Reporting),<br>
 Notification Center,<br>
+Built-in Two-Factor Authenticator (2FA / TOTP Code Generator),<br>
 Brings these and other essential GitHub capabilities directly to NVDA.<br>
 <br>
 You can open the add-on via NVDA Menu / Tools / GitHub or the NVDA+G shortcut;<br>
@@ -62,8 +63,9 @@ For feature requests or feedback, please contact m.aykurt38@gmail.com.</p>
 <li><a href="#chapter-6">8. Chapter 6: Releases and Package Distribution (Ctrl+R)</a></li>
 <li><a href="#chapter-7">9. Chapter 7: Explore GitHub Repositories, Starring, and Forking (Ctrl+Shift+F)</a></li>
 <li><a href="#chapter-8">10. Chapter 8: GitHub Notifications (Ctrl+Shift+B)</a></li>
-<li><a href="#shortcuts">11. Keyboard Shortcuts Summary</a></li>
-<li><a href="#license">12. Copyright and License</a></li>
+<li><a href="#chapter-9">11. Chapter 9: Authenticator (2FA / TOTP)</a></li>
+<li><a href="#shortcuts">12. Keyboard Shortcuts Summary</a></li>
+<li><a href="#license">13. Copyright and License</a></li>
 </ul>
 </nav>
 <main>
@@ -94,8 +96,14 @@ For feature requests or feedback, please contact m.aykurt38@gmail.com.</p>
 
 <p>When the main window opens, the title bar announces your connected GitHub username. The interface is engineered for optimal screen reader ergonomics and keyboard efficiency, arranged in the following Tab order:</p>
 <ol>
-  <li><strong>Search Repositories (Ctrl+F):</strong> An instant search input to filter your repositories by name.</li>
-  <li><strong>Repositories Tree (Left Pane):</strong> A tree view listing all repositories you own or contribute to. Navigate with Up/Down arrow keys.</li>
+  <li><strong>Search Repositories (Ctrl+F):</strong> An instant search input to filter your repositories across all categories by name.</li>
+  <li><strong>Repositories Tree (Left Pane):</strong> A hierarchical tree view organizing your repositories into three expandable and collapsible categories:
+    <ul>
+      <li><strong>My Repositories:</strong> Non-forked repositories you own or contribute to.</li>
+      <li><strong>Forked Repositories:</strong> Repositories you have forked from other accounts to your GitHub profile.</li>
+      <li><strong>Starred Repositories:</strong> Open-source projects you have starred on GitHub.</li>
+    </ul>
+    Each category displays its repository count in parentheses. Press <strong>Right Arrow</strong> to expand a category, <strong>Left Arrow</strong> to collapse it, and <strong>Up/Down Arrow</strong> keys to move smoothly between categories and repositories.</li>
   <li><strong>Branch Selector (Ctrl+B):</strong> A choice dropdown to switch between repository branches.</li>
   <li><strong>Contents List (Right Pane):</strong> A detailed list displaying the files and folders (Name, Type) of the selected repository and branch.</li>
   <li><strong>Menu Button (Alt+M):</strong> Opens the main menu organized into 5 clean submenus (<strong>Account</strong>, <strong>Repository</strong>, <strong>Branch</strong>, <strong>File</strong>, and <strong>Tools</strong>).</li>
@@ -105,9 +113,10 @@ For feature requests or feedback, please contact m.aykurt38@gmail.com.</p>
 <p><strong>Essential Navigation Keys:</strong></p>
 <ul>
   <li><strong>Tab / Shift+Tab:</strong> Cycles smoothly between Search box, Repository tree, Branch selector, Contents list, Menu, and Close buttons.</li>
+  <li><strong>Right Arrow / Left Arrow (in Repositories Tree):</strong> Expands or collapses the <em>My Repositories</em>, <em>Forked Repositories</em>, and <em>Starred Repositories</em> category branches.</li>
   <li><strong>Enter (on Folder):</strong> Enters folder and displays its contents.</li>
   <li><strong>Backspace:</strong> Navigates up to parent directory and refocuses on the exited folder.</li>
-  <li><strong>F5:</strong> Refreshes repositories or folder contents directly from GitHub.</li>
+  <li><strong>F5:</strong> Refreshes repositories (including your repositories, forks, and starred projects) or folder contents directly from GitHub.</li>
   <li><strong>Alt+M:</strong> Opens the full actions menu.</li>
   <li><strong>Alt+K (or Alt+C):</strong> Safely closes the dialog. (Escape is guarded in the main window to prevent accidental closure).</li>
   <li><strong>Applications Key (or Shift+F10):</strong> Opens a clean, context-specific menu scoped to the current focus (repository actions on repositories, branch operations on the branch selector, file/folder actions on contents).</li>
@@ -117,7 +126,7 @@ For feature requests or feedback, please contact m.aykurt38@gmail.com.</p>
 <p>Manage your repositories with complete control from the tree view or the main menu:</p>
 
 <h3>1. Instant Repository Search (Ctrl+F)</h3>
-<p>Press <code>Ctrl+F</code> to focus the search box. Typing keywords filters your repositories in real time, announcing the matching count. Case-insensitive and Unicode-friendly search ensures seamless matching. Press Down Arrow or Enter to enter the results, or Escape to clear.</p>
+<p>Press <code>Ctrl+F</code> to focus the search box. Typing keywords filters repositories across <strong>My Repositories</strong>, <strong>Forked Repositories</strong>, and <strong>Starred Repositories</strong> in real time, automatically expanding categories with matches and announcing the total matching count. Case-insensitive and Unicode-friendly search ensures seamless matching. Press Down Arrow or Enter to enter the filtered tree, or Escape to clear.</p>
 
 <h3>2. Creating a New Repository (Ctrl+Shift+N)</h3>
 <p>Open the creation dialog with <code>Ctrl+Shift+N</code>. Set repository name (e.g. <code>my-new-project</code>), optional description, visibility (<strong>Public</strong> or <strong>Private</strong>), choose whether to initialize with a README, and optionally choose an open-source license from the dropdown selector (such as <strong>GNU General Public License v2.0 (GPL-2.0)</strong>, <strong>GNU GPL v3.0</strong>, <strong>MIT License</strong>, <strong>Apache 2.0</strong>, <strong>BSD</strong>, or <strong>The Unlicense</strong>; default is <em>None</em>). Once submitted, the repository is created on GitHub within seconds and highlighted in your tree.</p>
@@ -254,6 +263,41 @@ For feature requests or feedback, please contact m.aykurt38@gmail.com.</p>
   <li><strong>Open on Web:</strong> Open the discussion on GitHub in your web browser if desired.</li>
 </ul>
 
+<h2 id="chapter-9">Chapter 9: Authenticator (2FA / TOTP)</h2>
+<p>Generate 6-digit one-time two-factor authentication (2FA / TOTP) codes required when signing in to GitHub or confirming sensitive actions (sudo mode) directly inside NVDA, without needing a separate phone app.</p>
+
+<p>Open it from the main window via <em>Alt+M &gt; Tools &gt; Authenticator…</em>. It is available even if no GitHub account is currently connected to the add-on.</p>
+
+<h3>1. Step-by-Step Initial Setup (Linking GitHub 2FA)</h3>
+<p>When no setup key is saved yet, the dialog opens in setup mode. Follow these steps to link it with your GitHub account:</p>
+<ol>
+  <li>Open <em>Tools &gt; Authenticator…</em> from the main menu.</li>
+  <li>Press <strong>"Open GitHub 2FA settings in browser"</strong> (Alt+O). Your default web browser opens GitHub's security settings page (<code>https://github.com/settings/security</code>).</li>
+  <li>Under <strong>Two-factor authentication</strong>, enable or edit the <strong>Authenticator app</strong> method.</li>
+  <li>Next to or below the QR code, click the <strong>"setup key"</strong> link and copy the Base32 secret key (or an <code>otpauth://</code> URI).</li>
+  <li>Return to the Authenticator dialog in NVDA, paste the key into <strong>"Setup key or otpauth link:"</strong>, and press <strong>"Save"</strong> (Alt+S).</li>
+  <li>The add-on immediately generates your 6-digit verification code and switches to the active code view. Press <strong>"Copy"</strong> (Alt+O), paste the code into GitHub's verification prompt in your browser, and complete setup.</li>
+</ol>
+<p><strong>Important:</strong> At the end of 2FA setup, GitHub provides one-time <em>recovery codes</em>. Be sure to store them in a safe place in case you change computers or lose your key.</p>
+
+<h3>2. Daily Usage and Dialog Controls</h3>
+<p>Once configured, opening <em>Tools &gt; Authenticator…</em> takes you straight to the live code view. Controls appear in this Tab order:</p>
+<ul>
+  <li><strong>Verification code:</strong> A read-only field showing the current 6-digit code, which can be reviewed character by character with arrow keys.</li>
+  <li><strong>Time remaining:</strong> Live countdown showing how many seconds remain until the next code is generated (codes rotate every 30 seconds).</li>
+  <li><strong>Copy (Alt+O):</strong> Copies the current 6-digit code to the clipboard immediately with speech confirmation.</li>
+  <li><strong>Auto-send code to clipboard when refreshed (Alt+S):</strong> <em>Unchecked by default</em>. When checked, each time the 30-second period rolls over and a new code is generated, the new code is automatically copied to your clipboard and NVDA announces <em>"New verification code copied to clipboard."</em></li>
+  <li><strong>Remove key… (Alt+R):</strong> Prompts for confirmation, deletes the saved setup key from this computer, and returns the dialog to setup mode. This does not disable 2FA on your GitHub account.</li>
+  <li><strong>Close (Alt+C or Alt+K):</strong> Closes the Authenticator dialog and stops the live timer.</li>
+</ul>
+
+<h3>3. Security and Limitations</h3>
+<ul>
+  <li><strong>Encrypted Storage:</strong> Your setup key is never written in plain text to <code>settings.json</code> or disk. It is encrypted and stored in the <em>Windows Credential Manager</em>, with only a reference ID kept in settings.</li>
+  <li><strong>Standard Offline TOTP:</strong> Codes are generated locally using RFC 6238 (SHA-1, 6 digits, 30-second window) based on your system clock—no internet connection is required. Ensure your Windows clock is accurate.</li>
+  <li><strong>Scope:</strong> This tool generates standard <em>Authenticator app (TOTP)</em> codes only. It does not replace SMS codes, GitHub Mobile approval prompts, or Passkeys/hardware security keys.</li>
+</ul>
+
 <h2 id="shortcuts">Keyboard Shortcuts Summary</h2>
 
 <table>
@@ -289,6 +333,11 @@ For feature requests or feedback, please contact m.aykurt38@gmail.com.</p>
       <td><strong>Tab / Shift + Tab</strong></td>
       <td>Navigates between panes and controls</td>
       <td>All Windows</td>
+    </tr>
+    <tr>
+      <td><strong>Right Arrow / Left Arrow</strong></td>
+      <td>Expands or collapses My Repositories, Forked Repositories, and Starred Repositories categories</td>
+      <td>Repositories Tree</td>
     </tr>
     <tr>
       <td><strong>Enter</strong></td>
