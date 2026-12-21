@@ -3,556 +3,491 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Engelsiz Mail NVDA Eklentisi Kullanım Kılavuzu</title>
+<title>GitHub NVDA Eklentisi Kullanım Kılavuzu</title>
 <style>
 body { max-width: 52rem; margin: 2rem auto; padding: 0 1rem; font-family: system-ui, sans-serif; line-height: 1.7; color: #202020; background: #fff; }
-h1, h2, h3, h4 { line-height: 1.35; } h2 { margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: 0.25rem; }
+h1, h2, h3 { line-height: 1.35; } h2 { margin-top: 2rem; }
 a { color: #00478f; text-underline-offset: .2em; }
 a:focus-visible { outline: 3px solid #202020; outline-offset: 4px; }
-li { margin-bottom: .6rem; } kbd { font-family: inherit; font-weight: bold; border: 1px solid #999; border-radius: 0.2rem; padding: 0.05rem 0.3rem; background: #f7f7f7; }
+li { margin-bottom: .6rem; } kbd { font-family: inherit; font-weight: bold; }
 table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
 caption { text-align: left; font-weight: bold; margin-bottom: .6rem; }
 th, td { text-align: left; vertical-align: top; padding: .65rem; border: 1px solid #777; }
 th { background: #f1f1f1; } section { scroll-margin-top: 1rem; }
 code { background-color: #f2f4f7; padding: 2px 6px; border-radius: 4px; font-size: 0.95em; }
-.not { border-left: 4px solid #555; padding-left: 1rem; margin: 1rem 0; background-color: #f9f9f9; padding: 0.5rem 1rem; }
-.uyari { border-left: 4px solid #8a5a00; padding-left: 1rem; margin: 1rem 0; background-color: #fff9ee; padding: 0.5rem 1rem; }
 .license-box { background-color: #fff8c5; border: 1px solid #d4a72c; border-left: 5px solid #9a6700; border-radius: 6px; padding: 18px 20px; margin-top: 40px; }
 @media print { body { max-width: none; margin: 0; color: #000; } h2, h3 { break-after: avoid; } }
 </style>
 </head>
 <body>
 <header>
-<h1>Engelsiz Mail NVDA Eklentisi Kullanım Kılavuzu</h1>
-<p>Eklenti sürümü: 2026.12.21.1<br>NVDA Sürümü: 2026.3</p>
+<h1>GitHub NVDA Eklentisi Kullanım Kılavuzu</h1>
+<p>Eklenti sürümü: 2026.12.14<br>NVDA Sürümü: 2026.3</p>
 <p><strong>Geliştirici</strong><br>
-<a href="https://mehmetaykurt.com.tr">Mehmet Aykurt</a><br>
-NVDA Eklenti Mağazası Resmi Denetçisi ve Türkiye Temsilcisi</p>
+<a href="https://mehmetaykurt.com.tr">Mehmet Aykurt</a></p>
 <p>Her türlü öneri, görüş ve düşünceleriniz için:<br>
 E-posta: <a href="mailto:m.aykurt38@gmail.com">m.aykurt38@gmail.com</a><br>
 Telegram: <a href="https://t.me/mehmetaykurt">@mehmetaykurt</a></p>
 <h2>Hakkında</h2>
 <p>Bu eklenti:<br>
 <br>
-Görme engelli NVDA ekran okuyucu kullanıcılarına modern, hızlı ve bütünüyle erişilebilir bir e-posta istemcisi deneyimi sunmak amacıyla geliştirilmiştir.<br>
+GitHub'ın web sitesindeki karmaşık, dağınık ve ekran okuyucuyla takibi zor olan yapısını tamamen ortadan kaldırarak görme engelli kullanıcılara kusursuz bir masaüstü deneyimi sunar.<br>
 <br>
-Web arayüzlerinin karmaşık ve dağınık yapısını tamamen ortadan kaldırarak; e-posta okuma, arama, zengin içerikli yeni e-posta yazma, yanıtlama, iletme, otomatik ve güvenli taslak kaydı, kişi ve imza yönetimi, arşivleme, taşıma, kalıcı silme, konuşmaları gruplama, klasörlerdeki toplam ve okunmamış e-posta sayılarını anında seslendirme, HTML web görünümü ile düz metin arasında tek tuşla geçiş (<kbd>F7</kbd>), imlecin bulunduğu yere resim yapıştırma, satır ve sütun sayılarına göre tablo oluşturma veya Excel'den tablo kopyalayıp yapıştırma gibi en çok ihtiyaç duyulan tüm masaüstü e-posta özelliklerini doğrudan NVDA'ya kazandırmaktadır.<br>
+Hesaba Güvenli Bağlanma (OAuth Cihaz Akışı),<br>
+Kategorili Depo Yönetimi (Depolarım, Çatallanan Depolar, Yıldızlanan Depolar; Canlı Arama, Yeni Depo Oluşturma, Arşivleme, Güvenli Silme),<br>
+Çalışma Dalları Yönetimi (Dallar Arası Geçiş, Yeni Dal Oluşturma ve Silme),<br>
+Dosya ve Klasör İşlemleri (Görüntüleme, Dahili Düzenleyiciyle Düzenleme, ZIP İndirme, Dosya ve Klasör Yükleme, Yeniden Adlandırma, Taşıma, Kopyalama, Silme),<br>
+İşleme (Commit) Geçmişi ve Değişiklik İnceleme (Fark/Diff İnceleme),<br>
+Çekme İstekleri (Pull Requests) Merkezi ve Kod Birleştirme,<br>
+Sorun, Hata ve Görev Takibi (Şablonlar, Dosya/Günlük İliştirme, Doğrudan Kapatma/Açma, Bağlantı Kopyalama),<br>
+Sürümler ve Kurulum Paketi Dağıtımı (Releases),<br>
+Açık Kaynak Projeleri Keşfetme, Yıldızlama, Çatallama ve Doğrudan Sorun Bildirme,<br>
+GitHub Bildirim Merkezi,<br>
+Dahili İki Aşamalı Kimlik Doğrulayıcı (2FA / TOTP Kod Üretici) gibi en çok ihtiyaç duyulan tüm GitHub özelliklerini doğrudan NVDA'ya kazandırmaktadır.<br>
 <br>
-Engelsiz Mail ana penceresine <kbd>NVDA + Shift + M</kbd> kısayol tuşuyla veya NVDA menüsü / Araçlar / Engelsiz Mail seçeneğiyle ulaşabilir;<br>
-Eklenmesini istediğiniz özellikler, önerileriniz veya hata bildirimleriniz için <a href="mailto:m.aykurt38@gmail.com">m.aykurt38@gmail.com</a> adresine bildirimde bulunabilirsiniz.</p>
-<p><a href="kisayollar.html">Eklenti Kısayolları</a> | <a href="ne-yeni.html">Yenilikler</a> | <a href="../en/readme.html" lang="en" hreflang="en">English user guide</a></p>
+NVDA menüsü / Araçlar / GitHub seçeneği veya NVDA+G kısayol tuşuyla eklentiye ulaşabilir;<br>
+Eklenmesini istediğiniz özellikler veya geri bildirimleriniz için m.aykurt38@gmail.com adresine bildirimde bulunabilirsiniz.</p>
+<p><a href="../en/readme.html" lang="en" hreflang="en">English user guide</a></p>
 </header>
-
 <nav aria-label="İçindekiler">
 <h2>İçindekiler</h2>
-<ol>
-    <li><a href="#amac">1. Eklentinin Amacı</a></li>
-    <li><a href="#one-cikanlar">2. Güncel Sürümde Öne Çıkan Özellikler</a></li>
-    <li><a href="#guvenlik">3. Güvenlik ve Gizlilik</a></li>
-    <li><a href="#baglanti">4. Google Hesabına Bağlanma</a></li>
-    <li><a href="#ana-pencere">5. Ana Pencere ve Menü Yapısı</a></li>
-    <li><a href="#kisayollar">6. Klavye Kısayolları</a></li>
-    <li><a href="#klasorler">7. Klasörler ve E-posta Okuma İşlemleri</a></li>
-    <li><a href="#eposta-yazma">8. Yeni E-posta Yazma, Biçimlendirme, Hizalama, Başlıklar, Liste, Resim ve Tablo İşlemleri</a></li>
-    <li><a href="#taslaklar">9. Taslak Yönetimi ve Otomatik Kayıt</a></li>
-    <li><a href="#arsiv">10. Arşiv ve Taşıma İşlemleri</a></li>
-    <li><a href="#ekler">11. Ekler</a></li>
-    <li><a href="#baglanti-denetimi">12. Bağlantıyı Denetle</a></li>
-    <li><a href="#kaydet-eml">13. Kaydetme ve EML Açma</a></li>
-    <li><a href="#bildirim-onizleme">14. Bildirimler ve Ön İzleme</a></li>
-    <li><a href="#gorunum">15. Görünüm Ayarları</a></li>
-    <li><a href="#oneri-gorus">16. Öneri ve Görüş Bildirme</a></li>
-    <li><a href="#kisayol-degistirme">17. Eklenti Açma Kısayolunu Değiştirme</a></li>
-    <li><a href="#sinirlar">18. Bilinen Sınırlar ve Dikkat Edilecek Hususlar</a></li>
-    <li><a href="#iletisim">19. Lisans, İletişim ve Geliştirici Bilgisi</a></li>
-</ol>
+<ul>
+<li><a href="#guvenlik">1. Hesap Bağlama ve Güvenlik Altyapısı</a></li>
+<li><a href="#ana-pencere">2. Ana Pencere ve Genel Gezinme</a></li>
+<li><a href="#depo-yonetimi">3. Bölüm 1: Depo, Dal ve Ayar Yönetimi</a></li>
+<li><a href="#dosya-islemleri">4. Bölüm 2: Dosya ve Klasör İşlemleri</a></li>
+<li><a href="#isleme-gecmisi">5. Bölüm 3: İşleme (Commit) Geçmişi ve Değişiklik İnceleme (Ctrl+H)</a></li>
+<li><a href="#cekme-istekleri">6. Bölüm 4: Çekme İstekleri (Pull Requests) Merkezi (Ctrl+P)</a></li>
+<li><a href="#sorun-takibi">7. Bölüm 5: Sorunlar / Hata ve Görev Takibi (Issues - Ctrl+I)</a></li>
+<li><a href="#surum-yonetimi">8. Bölüm 6: Sürümler ve Paket Yayınlama (Releases - Ctrl+R)</a></li>
+<li><a href="#depo-kesfetme">9. Bölüm 7: GitHub Depolarını Keşfetme, Yıldızlama ve Çatallama (Ctrl+Shift+F)</a></li>
+<li><a href="#bildirimler">10. Bölüm 8: GitHub Bildirimleri (Notifications - Ctrl+Shift+B)</a></li>
+<li><a href="#kimlik-dogrulayici">11. Bölüm 9: Kimlik Doğrulayıcı (2FA / TOTP)</a></li>
+<li><a href="#kisayollar">12. Kısayol Tuşları Tablosu</a></li>
+<li><a href="#lisans">13. Telif Hakkı ve Lisans</a></li>
+</ul>
 </nav>
-
 <main>
-
-<h2 id="amac">1. Eklentinin Amacı</h2>
-
-<p>Engelsiz Mail’in temel amacı, görme engelli NVDA kullanıcılarının Gmail hesaplarındaki tüm e-posta işlemlerini sade, hızlı, anlaşılır ve klavye ile tam hakimiyet sağlanabilir bir arayüz üzerinden yürütebilmesini sağlamaktır.</p>
-
-<p>Eklenti şu amaçlarla geliştirilmiştir:</p>
-
-<ol>
-    <li>E-posta klasörlerine klavye ile kolay ve seri erişim sağlamak.</li>
-    <li>Klasörlerdeki toplam ve okunmamış e-posta sayılarını anlaşılır biçimde duyurmak.</li>
-    <li>Gelen e-postaları hem orijinal HTML web görünümünde (sanal imleç ile web sayfası gibi) hem de sade düz metin görünümünde tek tuşla (<kbd>F7</kbd>) okuyabilmek.</li>
-    <li>Yeni e-posta yazarken hiçbir ham kodla uğraşmadan kelime işlemci sadeliğinde kalın, italik ve altı çizili biçimlendirme yapabilmek.</li>
-    <li>İmlecin bulunduğu noktaya web köprüsü (<kbd>Ctrl+K</kbd>), panodan resim (<kbd>Ctrl+V</kbd>) ve tablo ekleyebilmek.</li>
-    <li>Yazım sırasında elektrik kesintisi veya kapanmalara karşı e-postayı arka planda otomatik olarak Gmail Taslaklar klasörüne kaydederek emek kaybını önlemek.</li>
-    <li>Kişiler listesi oluşturarak alıcı seçme işlemlerini kolaylaştırmak.</li>
-    <li>Taslak, arşiv, taşıma ve silme işlemlerini daha anlaşılır biçimde sunmak.</li>
-    <li>E-posta listesinde isteğe bağlı ön izleme sunmak.</li>
-    <li>Yeni e-posta geldiğinde IMAP IDLE ile gecikmesiz sesli veya mesajlı bildirim verebilmek.</li>
-    <li>E-postaları TXT veya EML biçiminde kaydetmeyi ve kaydedilmiş EML dosyalarını açmayı kolaylaştırmak.</li>
-    <li>Bağlantı sorunlarını ayrıntılı biçimde denetleyerek kullanıcıya yol göstermek.</li>
-    <li>Görünüm ayarlarıyla farklı kullanıcı ihtiyaçlarına uygun okuma ve yazma deneyimi sağlamak.</li>
-</ol>
-
-<h2 id="one-cikanlar">2. Güncel Sürümde Öne Çıkan Özellikler</h2>
-
-<p>Güncel sürümde;</p>
+<h2 id="guvenlik">Hesap Bağlama ve Güvenlik Altyapısı</h2>
+<p>Eklenti, GitHub'ın resmi ve modern <strong>Cihaz Yetkilendirme Akışı (OAuth Device Authorization Flow)</strong> standardını kullanır:</p>
 <ul>
-    <li><strong>HTML E-posta Okuma Görünümü:</strong> Gelen e-postalar artık orijinal web tasarımı bozulmadan, NVDA sanal imleci (tarama kipi) eşliğinde tam bir web sayfası gibi okunabilir. Başlıklar (H), tablolar (T), listeler (L) ve köprüler (K) arasında NVDA tuşlarıyla hızla dolaşılabilir.</li>
-    <li><strong><kbd>F7</kbd> Hızlı Görünüm Geçişi:</strong> E-posta okurken <kbd>F7</kbd> tuşuna basarak anında zengin HTML görünümü ile sade düz metin görünümü arasında geçiş yapılabilir.</li>
-    <li><strong>Zengin ve Doğal E-posta Yazımı:</strong> E-posta yazarken hiçbir HTML koduyla uğraşmadan <kbd>Ctrl+B</kbd> ile kalın, <kbd>Ctrl+I</kbd> ile italik, <kbd>Ctrl+U</kbd> ile altı çizili metin yazılabilir; <kbd>NVDA+F</kbd> ile anında yazı tipi ve stili sorgulanabilir.</li>
-    <li><strong>Gelişmiş Bağlantı Yönetimi (<kbd>Ctrl+K</kbd>):</strong> İmlecin bulunduğu noktaya kolayca web bağlantısı eklenebilir, var olan bağlantının adresi incelenebilir, güncellenebilir veya "Bağlantıyı Kaldır" düğmesiyle tek tuşla kaldırılabilir.</li>
-    <li><strong>Panodan Resim Yapıştırma (<kbd>Ctrl+V</kbd>):</strong> Web'den, Paint'ten, ekran görüntüsünden veya Dosya Gezgini'nden kopyalanan resimler doğrudan e-posta metnine yapıştırılabilir. Ekran okuyucu kullanıcıları için isteğe bağlı açıklama penceresi sunulur ve resim e-postanın tam o satırına satır içi görsel olarak gömülür.</li>
-    <li><strong>Tablo Oluşturma ve Yapıştırma:</strong> İster <kbd>Ctrl+Shift+T</kbd> / sağ tık bağlam menüsüyle satır ve sütun sayıları belirlenerek sıfırdan tablo eklenebilir, ister Excel ve web sayfalarından kopyalanan tablolar doğrudan yapıştırılabilir. Gönderildiğinde alıcıya tam standart bir HTML tablo olarak ulaşır.</li>
-    <li><strong>Metin Hizalama (Sola, Ortala, Sağa Yasla):</strong> Seçili satırları veya imlecin bulunduğu paragrafı <kbd>Ctrl+L</kbd> ile sola, <kbd>Ctrl+E</kbd> ile ortaya ve <kbd>Ctrl+R</kbd> ile sağa hizalayabilme özelliği; NVDA seslendirmeleri ve semantik stil üretimi.</li>
-    <li><strong>Başlık Seviyeleri (Başlık 1 - Başlık 6):</strong> <kbd>Ctrl+Alt+1</kbd> .. <kbd>Ctrl+Alt+6</kbd> kısayollarıyla satırları doğrudan başlık düzeylerine yükseltebilme ve <kbd>Ctrl+Alt+0</kbd> ile normale döndürebilme; alıcıda semantik `&lt;h1&gt;`-`&lt;h6&gt;` başlıklarına dönüşerek sanal imleçle (<kbd>H</kbd>) hızlı dolaşım desteği.</li>
-    <li><strong>Madde İşaretli ve Numaralı Liste:</strong> <kbd>Ctrl+Shift+L</kbd> kısayoluyla seçili satırları döngüsel olarak madde işaretli listeye (`•`), numaralı listeye (`1.`) çevirebilme veya listeyi kaldırabilme; alıcıda standart `&lt;ul&gt;` ve `&lt;ol&gt;` listesi olarak görüntülenme desteği.</li>
-    <li><strong>Arka Planda Otomatik Taslak Kaydı:</strong> E-posta yazılırken belirlenen saniye aralığında (varsayılan: 60 saniye) yapılan değişiklikler odak bozulmadan arka planda Gmail'in Taslaklar klasörüne kaydedilir.</li>
-    <li><strong>Akıllı Çok Parçalı (MIME) Gönderim:</strong> Düz yazılan iletiler sade metin olarak giderken; biçimlendirme, resim veya tablo içeren iletiler hem HTML hem düz metin içeren uluslararası RFC standartlarında çok parçalı paketle iletilir.</li>
-    <li><strong>Gelişmiş Görünüm ve Bağlantı Seçenekleri:</strong> Görünüm menüsünden e-posta varsayılan okuma modunun (HTML veya Düz metin) seçilebilmesi.</li>
-    <li><strong>E-posta Listesinde Tarih ve Saat Gösterimi:</strong> Listede gönderen ve konunun ardından doğal tarih-saat bilgisi (Bugün, Dün, gün adı veya tarih) okunur.</li>
-    <li><strong>Bağlam Menüsünden Kişilere Ekleme ve Spam Değil:</strong> İletiyi açmadan göndereni Kişilere ekleyebilir, Spam klasöründeki iletileri onaylı "Spam değil (Gelen Kutusuna taşı)" seçeneğiyle Gelen Kutusuna aktarabilirsiniz.</li>
-    <li><strong>Yerel E-posta Şablonları (<kbd>Alt+T</kbd>):</strong> Sık gönderdiğiniz iletileri isteğe bağlı alıcı alanlarıyla şablon olarak kaydedebilir, zamanla güncelleyebilir ve her kullanımda şablon silinmeden yeni e-posta başlatabilirsiniz.</li>
+  <li><strong>Parola Paylaşılmaz:</strong> GitHub kullanıcı adınızı veya şifrenizi asla eklentiye girmeniz gerekmez.</li>
+  <li><strong>Doğrulama Kodu ile Onay:</strong> Bağlantı penceresinde üretilen 8 haneli tek kullanımlık güvenlik kodunu <em>Kodu kopyala</em> düğmesiyle panoya kopyalayıp <em>GitHub onay sayfasını aç</em> düğmesiyle varsayılan internet tarayıcınızda GitHub yetkilendirme sayfasını açabilirsiniz. Kodu yapıştırıp onay verdiğinizde bağlantı kendiliğinden tamamlanır.</li>
+  <li><strong>Windows Güvenli Depolama:</strong> Elde edilen güvenli erişim anahtarı (token), sabit diske açık metin olarak asla kaydedilmez. Microsoft Windows'un veri koruma standardı olan <em>Windows Kimlik Bilgisi Yöneticisi (Windows Credential Manager)</em> içinde şifrelenerek muhafaza edilir.</li>
+  <li><strong>Geniş Yetki Kapsamı:</strong> Depo yönetimi, dosya değişiklikleri, sorunlar, sürümler, çekme istekleri ve depo silme gibi tüm işlemler için gerekli olan <code>repo</code> ve <code>delete_repo</code> kapsamları otomatik olarak tanımlanır.</li>
+  <li><strong>Bağlantıyı Kaldırma:</strong> Dilediğiniz an ana menüdeki <em>Hesap &gt; Bilgisayardaki bağlantıyı kaldır</em> seçeneğiyle yerel anahtarı silebilirsiniz. Bu işlem yalnızca bilgisayarınızdaki oturumu sonlandırır; GitHub hesabınıza veya projelerinize hiçbir zarar vermez.</li>
 </ul>
 
-<h2 id="guvenlik">3. Güvenlik ve Gizlilik</h2>
-
-<p>Engelsiz Mail; e-posta adresinizi, Google uygulama şifrenizi, kişi geçmişinizi, e-posta içeriklerinizi veya ekli dosyalarınızı herhangi bir üçüncü taraf sunucuya kesinlikle göndermez. Tüm iletişim doğrudan kullanıcının bilgisayarı ile resmî Google sunucuları arasında şifreli TLS/SSL kanalları üzerinden kurulur.</p>
-
-<p>Eklenti, Gmail hesabına bağlanmak için ana Google hesap şifresi yerine <strong>Google uygulama şifresi</strong> kullanılmasını şart koşar. Uygulama şifresi, iki adımlı doğrulama açık olan Google hesaplarında oluşturulan 16 karakterli özel ve güvenli bir erişim anahtarıdır. Bilgisayarınızda saklanan uygulama şifresi Windows DPAPI (Veri Koruma API'si) ile kullanıcı oturumunuza özel olarak şifrelenir.</p>
-
-<p>Önbelleğe alınan e-posta başlıkları, okunmuş e-postaların içerikleri ve indirilen ekler yerel veritabanında ve ek klasöründe şifrelenmez; yalnızca Windows kullanıcı hesabınızın dosya izinleriyle korunur. Ortak bilgisayarlarda, hesap bilgilerinizi sildiğinizde yerel önbelleğin de silinmesini seçin veya Ayarlar menüsünden yerel veritabanını sıfırlayın.</p>
-
-<h2 id="baglanti">4. Google Hesabına Bağlanma</h2>
-
-<p>Engelsiz Mail eklentisini kullanabilmek için Google hesabınızda iki adımlı doğrulamanın açık olması ve bu eklenti için bir uygulama şifresi oluşturmanız gerekir. Eklenti, Gmail hesabına güvenli IMAP (port 993) ve SMTP (port 465 SSL / 587 STARTTLS) üzerinden bağlanır.</p>
-
-<p>Adım adım kurulum:</p>
+<h3>Adım Adım Hesap Bağlama ve İlk Kurulum</h3>
+<p>Eklenti ilk kez kurulduğunda veya yerel hesap bağlantısı kaldırıldığında izlenecek adım adım bağlantı süreci şu şekildedir:</p>
 <ol>
-    <li>Google Hesabınıza internet tarayıcınızdan giriş yapın ve <strong>Güvenlik</strong> bölümüne gidin.</li>
-    <li><strong>2 Adımlı Doğrulama</strong> seçeneğinin açık olduğundan emin olun.</li>
-    <li>Arama kutusuna <em>"Uygulama şifreleri"</em> yazarak ilgili sayfayı açın.</li>
-    <li>Uygulama adı olarak <em>"Engelsiz Mail"</em> yazıp <strong>Oluştur</strong> düğmesine basın.</li>
-    <li>Google'ın size verdiği 16 harfli şifreyi kopyalayın.</li>
-    <li>Engelsiz Mail'de <kbd>Alt + B</kbd> tuşuna basarak <strong>Hesap Bağlantısı</strong> penceresini açın.</li>
-    <li>E-posta adresinizi ve kopyaladığınız 16 haneli uygulama şifresini yazıp <strong>Bağlan</strong> düğmesine basın.</li>
+  <li><strong>Hesap Kurulum Onayı:</strong> <code>NVDA + G</code> kısayol tuşuna basıldığında sistemde kayıtlı bir hesap bulunmadığı için kullanıcı doğrudan bir soru iletişim kutusuyla karşılanır: <em>"Henüz bir GitHub hesabı eklenmemiş. Şimdi bir hesap eklemek ister misiniz?"</em>. Odak doğrudan <strong>Evet</strong> düğmesindedir; <strong>Enter</strong> tuşuna basılarak bağlantı sihirbazına geçilir.</li>
+  <li><strong>Cihaz Doğrulama Kodunun Alınması ve Kopyalanması:</strong> Ekrana <em>"GitHub hesabını bağla"</em> başlıklı pencere gelir. Eklentinin genel uygulama kimliği hazır tanımlı olduğundan odak doğrudan <strong>"Bağlantıyı başlat"</strong> (Alt+B) düğmesindedir. <strong>Enter</strong> tuşuna basıldığında GitHub sunucusundan tek kullanımlık 8 haneli bir cihaz doğrulama kodu istenir. Kod üretildiğinde odak doğrudan kod kutusuna geçer. Bir kez <strong>Tab</strong> tuşuna basılarak <strong>"Kodu kopyala"</strong> (Alt+O) düğmesine gelinir ve <strong>Enter</strong> ile kod panoya kopyalanır. Bir kez daha <strong>Tab</strong> yapılarak <strong>"GitHub onay sayfasını aç"</strong> (Alt+G) düğmesine gelinir ve <strong>Enter</strong> tuşuna basılır; varsayılan internet tarayıcısında resmi GitHub cihaz onaylama sayfası açılır.</li>
+  <li><strong>Tarayıcıda Hesap Teyidi ve Kod Girişi:</strong> Açılan internet tarayıcısında açık bir GitHub oturumu varsa, ekrana <em>Cihaz Aktivasyonu (Device Activation)</em> sayfası gelir; <strong>"&lt;Kullanıcı Adı&gt; olarak devam edin"</strong> (<em>Continue as &lt;Username&gt;</em>) düğmesine basılarak hesap teyit edilir (oturum açık değilse standart kullanıcı adı ve parola girişi yapılır). Ardından açılan <em>Cihazınızı yetkilendirin (Authorize device)</em> ekranında odak doğrudan kod giriş kutusundadır; <code>Ctrl + V</code> kısayoluyla panodaki 8 haneli kod yapıştırılır ve <strong>Tab</strong> tuşuyla ilerlenerek <strong>"Devam etmek"</strong> (<em>Continue</em>) düğmesine basılır.</li>
+  <li><strong>Uygulama İzinlerinin Onaylanması:</strong> Ekrana eklentinin talep ettiği yetkileri belirten izin sayfası gelir; projelerin listelenmesi, dosya ve dal yönetimi, sürümler, çekme istekleri ve depo silme izinleri özetlenir. <strong>Tab</strong> tuşuyla ilerlenerek <strong>"&lt;Kullanıcı Adı&gt;'a yetki verin"</strong> (<em>Authorize &lt;Username&gt;</em>) düğmesine basılır.</li>
+  <li><strong>GitHub Güvenlik Teyidi (Sudo Modu / 2FA):</strong> GitHub, depo yönetimi gibi hassas yetkilendirmelerde yüksek güvenlik protokolü (sudo modu) uygular; ekrana <em>Erişimi onaylayın (Confirm access)</em> başlığı gelir. İki aşamalı doğrulama (Authenticator uygulaması, SMS veya e-posta yoluyla gelen güvenlik kodu) veya hesap parolası girilerek <strong>"Doğrulamak"</strong> (<em>Confirm</em>) düğmesine basılır.</li>
+  <li><strong>Kurulumun Tamamlanması ve Depoların Yüklenmesi:</strong> Tarayıcıda <em>"Tebrikler, her şey tamam! Cihazınız artık bağlı."</em> (<em>Congratulations, you're all set!</em>) bildirimi görüntülenir; tarayıcı sekmesi kapatılabilir. Arka planda bekleyen eklenti yetkilendirmeyi anında algılar ve bağlantı penceresini kendiliğinden kapatır. Ana pencere başlığı <em>"GitHub — Bağlı hesap: &lt;Kullanıcı Adınız&gt;"</em> olarak güncellenir. NVDA <em>"Depolar yükleniyor…"</em> anonsunu yapar ve birkaç saniye içinde tüm depolar taranarak <em>"X depo listelendi."</em> uyarısıyla odak doğrudan canlı arama kutusuna yerleşir. Eklenti kullanıma bütünüyle hazır duruma gelir.</li>
 </ol>
 
-<h2 id="ana-pencere">5. Ana Pencere ve Menü Yapısı</h2>
+<h2 id="ana-pencere">Ana Pencere ve Genel Gezinme</h2>
+<p>Eklentiyi bilgisayarınızın her yerinden başlatmak için tek bir evrensel kısayol kullanılır:</p>
+<p><code>NVDA + G</code> (veya <em>NVDA Menüsü &gt; Araçlar &gt; GitHub…</em>)</p>
 
-<p>Engelsiz Mail ana penceresi açıldığında başlık çubuğunda bağlı Gmail kullanıcı adınız duyurulur. Pencere düzeni ekran okuyucu ergonomisi gözetilerek Tab tuşu sırasıyla şu temel alanlardan oluşturulmuştur:</p>
-
+<p>Ana pencere açıldığında başlık çubuğunda bağlı GitHub kullanıcı adınız duyurulur. Pencere düzeni ekran okuyucu ergonomisi ve klavye hakimiyeti gözetilerek Tab tuşu sırasıyla şu 6 temel alandan oluşturulmuştur:</p>
 <ol>
-    <li><strong>Klasörler Listesi:</strong> Gelen Kutusu, Tüm Postalar, Gönderilen E-postalar, Taslaklar, Çöp Kutusu, Spam ve özel etiketlerinizin yer aldığı liste. Üzerinde gezinirken toplam ve okunmamış e-posta sayısı seslendirilir.</li>
-    <li><strong>E-posta Listesi:</strong> Seçili klasördeki e-postaları Kimden, Konu ve Tarih bilgileriyle gösteren liste. Ön izleme açıksa e-postanın başlangıç metni de duyurulur.</li>
-    <li><strong>Menü Çubuğu (Alt tuşu):</strong> Tüm işlevleri organize eden düzenli ana menüler (<strong>Dosya</strong>, <strong>Hesap</strong>, <strong>E-posta</strong>, <strong>Görünüm</strong>, <strong>Ayarlar</strong> ve <strong>Yardım</strong>).</li>
+  <li><strong>Depolarda Ara (Ctrl+F):</strong> Tüm depo kategorilerindeki projelerinizi adına göre anında filtreleyebileceğiniz canlı arama kutusu.</li>
+  <li><strong>Depolar Ağacı (Sol Panel):</strong> Depolarınızın üç düzenli ve genişletilip daraltılabilen kategori altında hiyerarşik olarak listelendiği ağaç görünümü:
+    <ul>
+      <li><strong>Depolarım:</strong> Hesabınızın sahibi olduğu veya katkıda bulunduğu (çatallanmamış) depolar.</li>
+      <li><strong>Çatallanan Depolar:</strong> Başka hesaplardan kendi GitHub hesabınıza çatalladığınız (fork) depolar.</li>
+      <li><strong>Yıldızlanan Depolar:</strong> GitHub üzerinde yıldızladığınız açık kaynak projeler.</li>
+    </ul>
+    Her kategori başlığının yanında o kategorideki depo sayısı parantez içinde gösterilir. <strong>Sağ Ok</strong> tuşuyla bir kategoriyi genişletebilir, <strong>Sol Ok</strong> tuşuyla daraltabilir; <strong>Yukarı/Aşağı Ok</strong> tuşlarıyla kategoriler ve depolar arasında rahatça dolaşabilirsiniz.</li>
+  <li><strong>Dal Seçimi (Ctrl+B):</strong> Seçili depoya ait dallar (branches) arasında geçiş yapmanızı sağlayan açılır seçim kutusu.</li>
+  <li><strong>İçerik Listesi (Sağ Panel):</strong> Seçili depo ve daldaki dosya ve klasörleri ayrıntılarıyla (Adı, Türü) listeleyen tablo görünümü.</li>
+  <li><strong>Menü Düğmesi (Alt+M):</strong> Tüm işlemleri organize eden ve 5 düzenli alt menüden (<strong>Hesap</strong>, <strong>Depo</strong>, <strong>Dal</strong>, <strong>Dosya</strong> ve <strong>Araçlar</strong>) oluşan ana komuta menüsü.</li>
+  <li><strong>Kapat Düğmesi (Alt+K veya Alt+C):</strong> Ana pencereyi güvenle kapatan düğme.</li>
 </ol>
 
-<h3>5.1. Görünüm Menüsü</h3>
-
+<p><strong>Temel Gezinme Tuşları:</strong></p>
 <ul>
-    <li><strong>E-posta görünümü:</strong> Gelen e-postaların varsayılan olarak HTML web görünümünde mi yoksa klasik düz metin görünümünde mi açılacağını belirleyen alt menüdür. <em>Düz metin görünümü</em> ve <em>HTML görünümü</em> seçeneklerini içerir.</li>
-    <li><strong>Yazı tipi...:</strong> Engelsiz Mail pencerelerinde kullanılan yazı tipini değiştirir.</li>
-    <li><strong>Yazı boyutu...:</strong> Yazı boyutunu değiştirir.</li>
-    <li><strong>Yazı stili...:</strong> Normal, kalın, italik veya kalın italik görünüm seçilmesini sağlar.</li>
-    <li><strong>Metin rengi...:</strong> Eklenti içindeki metin rengini değiştirir.</li>
-    <li><strong>Arka plan rengi...:</strong> Eklenti içindeki arka plan rengini değiştirir.</li>
-    <li><strong>Sistem renklerini kullan:</strong> Engelsiz Mail pencerelerinde Windows sistem renklerini kullanır.</li>
-    <li><strong>Varsayılan görünüme dön:</strong> Görünüm ayarlarını fabrika ayarlarına döndürür.</li>
+  <li><strong>Tab / Shift+Tab:</strong> Arama kutusu, Depo ağacı, Dal seçimi, İçerik listesi, Menü ve Kapat düğmeleri arasında sırasıyla geçiş yapar.</li>
+  <li><strong>Sağ Ok / Sol Ok (Depolar Ağacında):</strong> <em>Depolarım</em>, <em>Çatallanan Depolar</em> ve <em>Yıldızlanan Depolar</em> kategori dallarını genişletir veya daraltır.</li>
+  <li><strong>Enter (Klasördeyken):</strong> Seçili klasörün içine girer ve alt ögeleri listeler.</li>
+  <li><strong>Backspace:</strong> Bir üst klasöre döner ve az önce çıkılan klasörün üzerinde odaklanarak takibi kolaylaştırır.</li>
+  <li><strong>F5:</strong> Depo ağacındayken tüm depoları (kendi depolarınız, çatallananlar ve yıldızlananlar dahil); içerik listesindeyken geçerli klasörü sunucudan anında yeniler.</li>
+  <li><strong>Alt+M:</strong> Tüm işlevlerin yer aldığı ana menüyü açar.</li>
+  <li><strong>Alt+K (veya Alt+C):</strong> Ana pencereyi veya etkin iletişim kutusunu kapatır. (İşlem yaparken yanlışlıkla basmaları önlemek amacıyla ana pencerede Escape tuşu pencereyi kapatmaz, güvenli kapatma için Alt+K kullanılır).</li>
+  <li><strong>Uygulamalar Tuşu (veya Shift+F10):</strong> Bulunduğunuz alana göre (Depolar ağacında depoya özel, Dal seçim kutusunda dala özel, İçerik listesinde dosya/klasöre özel) temiz ve hedefe yönelik bağlam menüsünü açar.</li>
 </ul>
 
-<h3>5.2. Ayarlar Menüsü</h3>
+<h2 id="depo-yonetimi">Bölüm 1: Depo, Dal ve Ayar Yönetimi</h2>
+<p>Depo ağacı üzerinde veya ana menü aracılığıyla depolarınızı tam kontrolle yönetebilirsiniz:</p>
 
+<h3>1. Depolarda Canlı Arama (Ctrl+F)</h3>
+<p><code>Ctrl+F</code> tuşuna bastığınızda odak doğrudan arama kutusuna gider. Birkaç harf yazdığınız anda <strong>Depolarım</strong>, <strong>Çatallanan Depolar</strong> ve <strong>Yıldızlanan Depolar</strong> kategorilerinin tamamında anında filtreleme yapılır, eşleşme bulunan kategoriler otomatik genişletilir ve NVDA toplam eşleşen depo sayısını seslendirir. Arama motoru Türkçe büyük-küçük harf duyarlılığına (İ/I/ı/i) ve Türkçe karakterlere tam uyumludur; örneğin "İlle" yazıldığında "illede-roman", "ışık" yazıldığında "isik-projesi" kusursuz bulunur. <strong>Aşağı Ok</strong> veya <strong>Enter</strong> ile filtrelenmiş sonuçlar ağacına geçebilir, <strong>Escape</strong> ile aramayı temizleyerek tam listeye dönebilirsiniz.</p>
+
+<h3>2. Yeni Depo Oluşturma (Ctrl+Shift+N)</h3>
+<p>Doğrudan masaüstünüzden GitHub üzerinde yepyeni bir depo oluşturabilirsiniz. Açılan pencerede:</p>
 <ul>
-    <li><strong>E-posta sayısı...:</strong> Bir klasörde kaç e-postanın listeleneceğini belirler (1-100 arası; varsayılan: 25).</li>
-    <li><strong>Taslak otomatik kayıt aralığı...:</strong> Yazma penceresindeki değişikliklerin Gmail Taslaklar klasörüne hangi aralıkla otomatik kaydedileceğini belirler (1-60 saniye arası; varsayılan: 60 saniye).</li>
-    <li><strong>Bildirimler...:</strong> Yeni e-posta bildirimi, sesli bildirim, mesajlı bildirim, gönderen/konu okuma ve bildirim sesi ayarlarını düzenler.</li>
-    <li><strong>Çeviri...:</strong> Kaynak dil, hedef dil, çeviri türü (Google Translate veya AI Çeviri) ve Gemini API anahtarı ayarlarını düzenler.</li>
-    <li><strong>Ön izleme:</strong> E-posta listesinde kısa içerik bilgisinin okunup okunmayacağını belirler.</li>
-    <li><strong>Konuşmaları grupla:</strong> Aynı konuşmaya ait e-postaları listede tek satırda birleştirir.</li>
-    <li><strong>E-posta içeriğini olduğu gibi göster:</strong> Kapalıyken (varsayılan) e-postalardaki resimler ve harici içerik gizlenir; böylece e-postayı açmak göndericiye izleme isteği göndermez. Açıkken resimler ve biçim internetten yüklenir. Betikler ve çerçeveler her iki durumda da engellenir.</li>
-    <li><strong>Sil:</strong> Silme ve kalıcı silme işlemlerinden önce onay isteyip istemeyeceğinizi belirleyen seçenekler.</li>
-    <li><strong>Gönderilen e-posta adreslerini otomatik kaydet:</strong> Gönderilen alıcı adreslerinin adres geçmişine otomatik eklenip eklenmeyeceğini belirler.</li>
-    <li><strong>Escape tuşuyla eklentiyi kapat:</strong> Ana klasör görünümündeyken Escape tuşunun pencereyi kapatıp kapatmayacağını belirler.</li>
-    <li><strong>İçe/dışa aktar...:</strong> Hesap bilgilerini ve ayarları tek bir ZIP dosyasıyla yedekler veya geri yükler.</li>
-    <li><strong>Yerel veritabanını sıfırla...:</strong> Yerel önbelleği ve veritabanını temizleyip sunucudan yeniden eşitler.</li>
+  <li>Depo adı (örn: <code>yeni-projem</code>),</li>
+  <li>Depo açıklaması (isteğe bağlı),</li>
+  <li>Görünürlük türü: <strong>Genel</strong> (herkese açık) veya <strong>Özel</strong> (yalnızca size ve yetkili kişilere görünür),</li>
+  <li>Başlangıçta otomatik README dosyası oluşturma onayı,</li>
+  <li><strong>Lisans Seçimi (İsteğe Bağlı):</strong> Projeniz için doğrudan GitHub tarafından bir <code>LICENSE</code> dosyası oluşturulmasını isterseniz açılır listeden <strong>GNU General Public License v2.0 (GPL-2.0)</strong>, <strong>GNU General Public License v3.0 (GPL-3.0)</strong>, <strong>MIT Lisansı</strong>, <strong>Apache 2.0</strong>, <strong>BSD</strong> veya <strong>The Unlicense</strong> seçeneklerinden birini belirleyebilirsiniz (varsayılan olarak <em>Yok</em> seçilidir).</li>
+</ul>
+<p>belirlenip onaylandığında depo saniyeler içinde GitHub üzerinde açılır ve listenizde seçili olarak yerini alır.</p>
+
+<h3>3. Depo Ayarları, Arşivleme ve Güvenli Silme</h3>
+<p><em>Depo</em> menüsündeki veya içerik menüsündeki (Shift+F10) seçeneklerle projenizi yönetebilir ve güvenle silebilirsiniz:</p>
+<ul>
+  <li><strong>Açıklama ve Görünürlük:</strong> <em>Depo ayarları…</em> penceresinden deponun açıklama metnini güncelleyebilir, görünürlüğünü <strong>Genel</strong> veya <strong>Özel</strong> olarak değiştirebilirsiniz.</li>
+  <li><strong>Depoyu Arşivleme:</strong> Yine ayarlar penceresindeki <em>Bu depoyu arşivle (salt okunur yap)</em> onay kutusuyla projeyi dondurabilir, yeni değişikliklere kapatabilirsiniz.</li>
+  <li><strong>Güvenli Depo Silme:</strong> Hem <em>Depo</em> menüsündeki ve bağlam menüsündeki doğrudan <strong>Depoyu sil…</strong> seçeneğiyle hem de <em>Depo ayarları</em> içindeki <em>Tehlike Bölgesi</em> düğmesiyle projeyi kalıcı olarak silebilirsiniz. Kazara veri kaybını önlemek için güvenlik onay kutusu deponun adını yazmanızı ister; adı yazıp doğrudan <strong>Enter</strong> tuşuna basarak veya <em>Anladım, bu depoyu sil</em> düğmesiyle işlemi onaylayabilirsiniz. Büyük-küçük harf duyarsız kontrol sayesinde depo adı yazıldığı anda silme düğmesi anında açılır.</li>
 </ul>
 
-<h2 id="kisayollar">6. Klavye Kısayolları</h2>
+<h3>4. Depo Ayrıntılarını İnceleme</h3>
+<p><em>Depo</em> menüsünden veya bağlam menüsünden <em>Depo ayrıntıları…</em> seçeneğiyle projenin tam adı, sahibi, açıklaması, varsayılan dalı, görünürlüğü, arşiv durumu, yıldız ve çatal sayıları, açık sorun sayısı, web adresi ve Git klonlama adresi tek bir ekranda incelenebilir; <em>Ayrıntıları kopyala</em> düğmesiyle panoya aktarılabilir.</p>
+
+<h3>5. Depo Adresini Kopyalama ve GitHub'da Açma</h3>
+<p><em>Depo adresini kopyala</em> seçeneğiyle deponun HTTPS web adresini tek hamlede panonuza kopyalayabilir, <em>Depoyu GitHub'da aç</em> seçeneğiyle depoyu varsayılan internet tarayıcınızda görüntüleyebilirsiniz.</p>
+
+<h3>6. Depoyu ZIP Olarak İndirme</h3>
+<p>Menüden veya bağlam menüsünden <em>Depoyu ZIP olarak indir…</em> seçeneğiyle, seçili dalın tüm kaynak kodunu tek bir ZIP arşivi hâlinde bilgisayarınıza kaydedebilirsiniz.</p>
+
+<h3>7. Dallar Arası Geçiş (Ctrl+B), Yeni Dal ve Dal Silme</h3>
+<p>Bir depo seçildiğinde o depoya ait tüm dallar (branches) arka planda otomatik olarak çekilir. Depolar ağaç görünümündeyken bir kez <strong>Tab</strong> tuşuna basarak veya doğrudan <code>Ctrl+B</code> kısayolunu kullanarak dal seçim kutusuna ulaşabilir, Yukarı/Aşağı oklarla dallar arasında gezinebilirsiniz. Dal seçildiği anda içerik listesi, dosya indirme, düzenleme ve yükleme işlemleri bütünüyle o dal üzerinden yürütülür.</p>
+<ul>
+  <li><strong>Dal Bağlam Menüsü (Shift+F10):</strong> Dal seçim kutusundayken <strong>Shift+F10</strong> veya Uygulamalar tuşuna basarak doğrudan dala özgü işlemlere ulaşabilirsiniz: <em>Yeni dal…</em>, <em>Geçerli dalı sil…</em> ve <em>Dalları yenile</em>.</li>
+  <li><strong>Yeni Dal Oluşturma:</strong> Dal bağlam menüsünden (Shift+F10) veya ana menüdeki <em>Dal</em> menüsünden <em>Yeni dal…</em> seçeneğiyle kaynak dalı belirleyip yeni dal adını yazarak hızlıca dal oluşturabilirsiniz. Git ref kurallarına uygunluk eklenti tarafından otomatik denetlenir.</li>
+  <li><strong>Geçerli Dalı Silme:</strong> Dal bağlam menüsünden veya ana menüdeki <em>Dal</em> menüsünden <em>Geçerli dalı sil…</em> seçeneğiyle üzerinde çalıştığınız dalı silebilirsiniz. Yanlışlıkla ana yapının bozulmasını önlemek için GitHub varsayılan dalı (default branch) eklenti tarafından kesin koruma altındadır ve silinemez.</li>
+</ul>
+
+<h2 id="dosya-islemleri">Bölüm 2: Dosya ve Klasör İşlemleri</h2>
+<p>İçerik listesindeyken deponuzdaki dosyalar üzerinde doğrudan işlem yapabilirsiniz:</p>
+
+<h3>1. Dosya İçeriğini Okuma ve Görüntüleme (Enter)</h3>
+<p>Herhangi bir metin, belge veya kaynak kod dosyası üzerindeyken <strong>Enter</strong> tuşuna basıldığında dosya içeriği yerel ve erişilebilir bir metin penceresinde açılır. Yön tuşlarıyla satır satır okuyabilir, <strong>Alt+O</strong> ile tüm içeriği panoya kopyalayabilir, <em>Dosyayı düzenle…</em> düğmesiyle doğrudan düzenleme moduna geçebilir, <strong>Alt+K</strong> veya <strong>Escape</strong> ile pencereyi kapatabilirsiniz. İkili (binary) bir dosya olduğunda eklenti sizi uyararak dosyayı bilgisayara indirme seçeneği sunar.</p>
+
+<h3>2. Dosyayı Doğrudan Eklenti İçinde Düzenleme (Ctrl+E)</h3>
+<p>İçerik listesinde herhangi bir dosya üzerindeyken <code>Ctrl+E</code> tuşuna basarak veya bağlam menüsünden <em>Dosyayı düzenle…</em> seçeneğini kullanarak dosyayı doğrudan eklenti içinde düzenleyebilirsiniz. Çok satırlı erişilebilir metin düzenleyicide istediğiniz değişiklikleri yaptıktan sonra işleme iletisini (commit message) belirleyip <code>Ctrl+S</code> kısayoluyla veya <strong>Kaydet</strong> düğmesiyle değişiklikleri doğrudan GitHub deponuza gönderebilirsiniz. Düzenleyici 5 MB boyut korumasına ve ardışık kaydetmelerde SHA çakışmasını önleyen otomatik eşzamanlama altyapısına sahiptir.</p>
+
+<h3>3. Dosya ve Klasör İndirme (Ctrl+S)</h3>
+<p>Seçili öge üzerindeyken <code>Ctrl+S</code> tuşuna bastığınızda:</p>
+<ul>
+  <li><strong>Dosya seçiliyse:</strong> Dosya orijinal adıyla bilgisayarınızda dilediğiniz bir klasöre doğrudan kaydedilir.</li>
+  <li><strong>Klasör seçiliyse:</strong> Eklenti klasörün altındaki tüm dosya ağacını tarar, eksiksiz biçimde bir araya getirir ve bilgisayarınızda tek bir <em>klasor-adi.zip</em> arşivine dönüştürerek kaydeder.</li>
+</ul>
+
+<h3>4. Yeni Dosya Oluşturma (Ctrl+N)</h3>
+<p><code>Ctrl+N</code> tuşuna bastığınızda yeni dosya penceresi açılır. Dosya adını (örn: <code>notlar.txt</code>), işleme iletisini ve dosya içeriğini yazıp <strong>Kaydet</strong> düğmesine bastığınızda dosya anında deponuza eklenir.</p>
+
+<h3>5. Bilgisayardan Dosya Yükleme (Tek veya Çoklu - Ctrl+U)</h3>
+<p><code>Ctrl+U</code> kısayolu, bağlam menüsü (Shift+F10) veya ana menüdeki <em>Dosya &gt; Bilgisayardan dosya(lar) yükle…</em> seçeneğiyle bilgisayarınızdan tek bir dosya ya da Shift / Ctrl tuşlarıyla <strong>birden fazla dosya</strong> seçerek depodaki geçerli klasöre tek hamlede yükleyebilirsiniz. Yükleme penceresi işlem süresince açık kalır; ilerleme çubuğu, yüklenen dosya sırası ve İptal butonuyla tam kontrol sağlar. Yükleme tamamlandığında kaç dosyanın nereye yüklendiğini bildiren bir özet mesajı sunulur ve Kapat butonuyla pencere kapatılarak liste güncellenir.</p>
+
+<h3>6. Bilgisayardan Klasör Yükleme (Ctrl+Shift+U)</h3>
+<p>Bilgisayarınızdaki bir klasörü tüm alt klasörleri ve dosyalarıyla birlikte GitHub deponuza aktarmak için <code>Ctrl+Shift+U</code> kısayolunu veya ana menüdeki <em>Dosya &gt; Bilgisayardan klasör yükle…</em> seçeneğini kullanabilirsiniz. Bilgisayarınızdaki klasörü (örneğin <code>addon</code>) seçtiğinizde, eklenti tüm alt hiyerarşiyi otomatik olarak tarar ve toplam dosya sayısını bildirir. Yükleme başladığında pencere açık kalarak ekran okuyucuya anlık ilerlemeyi ve o an yüklenen dosyanın adını seslendirir. Dilediğiniz an İptal butonuna basarak işlemi durdurabilirsiniz. Yükleme bittiğinde klasör ve dosya sayısını içeren onay mesajı görüntülenir ve Kapat butonuna basıldığında deponuzun içeriği yenilenir.</p>
+
+<h3>7. Dosya ve Klasör Adı veya Yolunu Değiştirme (F2)</h3>
+<p>İçerik listesinde seçili herhangi bir dosya veya klasör üzerindeyken <strong>F2</strong> tuşuna basarak, bağlam menüsünden (Shift+F10) veya ana menüdeki <em>Dosya &gt; Ad veya yol değiştir…</em> seçeneğiyle dosya ya da klasörün adını değiştirebilir veya deponun içindeki başka bir konuma taşıyabilirsiniz:</p>
+<ul>
+  <li><strong>Dosya veya Klasörün Adını Değiştirme:</strong> Yalnızca adını değiştirmek istediğinizde (örneğin <code>notlar.txt</code> yerine <code>notlar-yeni.txt</code> veya <code>addon</code> yerine <code>ekAyarlar</code>) kutudaki adı değiştirip onaylamanız yeterlidir. Klasör yeniden adlandırıldığında eklenti klasör altındaki tüm dosyaları otomatik olarak yeni ada aktarır ve eski klasörü temizler.</li>
+  <li><strong>Dosya veya Klasörü Başka Dizine Taşıma:</strong> Öğeyi deponun içindeki başka bir konuma aktarmak için hedef yolu yazabilirsiniz (örneğin <code>arsiv/notlar.txt</code> veya bir klasörü <code>src/addon</code> altına taşımak gibi). Eklenti bir klasörün kendi içine veya bir alt klasörüne taşınmasını güvenlik gereği engeller.</li>
+</ul>
+<p>Eklenti tüm dosya içeriklerini ve klasör hiyerarşisini koruyarak yeni konumunda oluşturur, eski konumundan kaldırır ve işlem bittiğinde listenizi yeniler.</p>
+
+<h3>8. Dosya ve Klasör Kopyalama (Ctrl+Shift+C)</h3>
+<p>Depodaki mevcut bir dosyayı veya bir klasörü kaynak öğeyi silmeden başka bir konuma veya yeni bir adla kopyalamak için <code>Ctrl+Shift+C</code> kısayolunu, bağlam menüsünden (Shift+F10) veya ana menüdeki <em>Dosya &gt; Dosyayı veya klasörü kopyala…</em> seçeneğini kullanabilirsiniz:</p>
+<ul>
+  <li><strong>Dosya Kopyalama:</strong> Seçili bir dosyayı (örneğin <code>deneme.txt</code>) depoda başka bir konuma (örneğin <code>addon/deneme.txt</code>) veya doğrudan klasör adını girip sonuna eğik çizgi koyarak (örneğin <code>addon/</code>) kolayca kopyalayabilirsiniz. Kaynak dosya olduğu gibi korunurken belirtilen yolda birebir kopyası oluşturulur.</li>
+  <li><strong>Klasör Kopyalama:</strong> Bir klasörü (örneğin <code>doc</code>) tüm alt klasör ve dosyalarıyla birlikte deponun başka bir dizinine (örneğin <code>addon/doc</code>) kopyalayabilirsiniz. Eklenti tüm dosyaları hedef yola aktarırken kaynak klasörü aynen muhafaza eder. Bir klasörün kendi içine veya alt klasörüne kopyalanması güvenlik nedeniyle engellenir.</li>
+</ul>
+<p>Kopyalama süresince ekran okuyucuya dosya dosya ilerleme bilgisi seslendirilir ve işlem bittiğinde içerik listesi yenilenir.</p>
+
+<h3>9. Dosya Yolunu Panoya Kopyalama</h3>
+<p>Bağlam menüsündeki <em>Öğe yolunu kopyala</em> seçeneğiyle dosyanın veya klasörün depo köküne göre göreli yolunu (örn: <code>src/utils/helper.py</code>) panonuza kopyalayabilirsiniz.</p>
+
+<h3>10. Dosya Silme (Delete)</h3>
+<p>Seçili dosya üzerindeyken <strong>Delete</strong> tuşuna basıldığında silme onay penceresi açılır. İşleme mesajını onayladığınızda dosya depodan güvenle kaldırılır.</p>
+
+<h2 id="isleme-gecmisi">Bölüm 3: İşleme (Commit) Geçmişi ve Değişiklik İnceleme (Ctrl+H)</h2>
+<p>Depodaki tüm geliştirme adımlarını, kimin ne zaman hangi değişikliği yaptığını adım adım takip edebilirsiniz:</p>
+<ul>
+  <li><strong>İşleme Geçmişini Açma (Ctrl+H):</strong> <code>Ctrl+H</code> kısayolu veya ana menüdeki <em>Araçlar &gt; İşleme geçmişi…</em> seçeneğiyle seçili dalın işleme geçmişini SHA özeti, işleme iletisi, yazar ve tarih bilgileriyle listeler. <strong>F5</strong> tuşuyla liste anında tazelenir.</li>
+  <li><strong>İşleme Ayrıntıları ve Kod Yamaları (Enter):</strong> Listede bir işleme üzerindeyken <strong>Enter</strong> tuşuna basıldığında tam işleme mesajı, değiştirilen dosyalar listesi, eklenen/silinen satır sayıları (+/-) ve standart birleşik kod yamaları (unified diff) erişilebilir bir metin kutusunda sunulur.</li>
+  <li><strong>Panoya Kopyalama:</strong> <em>Ayrıntıları kopyala</em> düğmesiyle tüm işleme bilgisi ve yama metni panoya aktarılabilir.</li>
+</ul>
+
+<h2 id="cekme-istekleri">Bölüm 4: Çekme İstekleri (Pull Requests) Merkezi (Ctrl+P)</h2>
+<p>Ortak projelerde kod katkılarını incelemek, tartışmak ve ana projeye dahil etmek için eksiksiz PR yönetim merkezi:</p>
+<ul>
+  <li><strong>Çekme İsteklerini Listeleme (Ctrl+P):</strong> <code>Ctrl+P</code> kısayolu veya ana menüdeki <em>Araçlar &gt; Çekme istekleri…</em> seçeneğiyle deponun çekme isteklerini numarası, durumu (Açık, Kapalı, Birleştirildi), başlığı, yazarı ve kaynak/hedef dallarıyla listeler. Filtre kutusuyla <em>Açık</em>, <em>Kapalı</em> veya <em>Tümü</em> seçilebilir. <strong>F5</strong> ile liste sunucudan yenilenir.</li>
+  <li><strong>Yeni Çekme İsteği Açma (Ctrl+N):</strong> Kaynak dal (head) ve hedef dalı (base) seçip başlık ve açıklama girerek yeni bir çekme isteği oluşturabilirsiniz. Eklenti, işlem öncesinde depoda en az iki dal olup olmadığını otomatik doğrular.</li>
+  <li><strong>Ayrıntıları, Kod Farklarını ve Yorumları İnceleme (Enter):</strong> Bir çekme isteğinde <strong>Enter</strong>'a bastığınızda PR açıklaması, değişen dosyaların fark yamaları (diff) ve tüm yorum geçmişi kronolojik olarak görüntülenir.</li>
+  <li><strong>Yorum Ekleme ve Durum Yönetimi:</strong> Çekme isteğine yeni yorum yazabilir, kapatabilir veya tekrar açabilirsiniz.</li>
+  <li><strong>Doğrudan Eklenti İçinden Birleştirme (Merge):</strong> Açık bir çekme isteğinde <em>Çekme isteğini birleştir…</em> düğmesiyle katkıyı güvenle hedef dala birleştirebilirsiniz. Olası birleştirme çakışmaları (conflict) eklenti tarafından kullanıcı dostu biçimde bildirilir.</li>
+</ul>
+
+<h2 id="sorun-takibi">Bölüm 5: Sorunlar / Hata ve Görev Takibi (Issues - Ctrl+I)</h2>
+<p>Projelerinizdeki geri bildirimleri, yapılacak işleri ve hata raporlarını takip etmek için:</p>
+<ul>
+  <li><strong>Sorunları Listeleme ve Durum Değiştirme (Ctrl+I):</strong> <code>Ctrl+I</code> kısayolu veya ana menüdeki <em>Araçlar &gt; Sorunlar…</em> seçeneğiyle deponun açık veya kapalı tüm sorunlarını listeler. Durum filtre kutusuyla açık/kapalı sorunlar arasında filtreleme yapılabilir. Seçili bir sorunu detay penceresine girmeden doğrudan listeden kapatmak veya yeniden açmak için <strong>"Sorunu kapat"</strong> / <strong>"Sorunu tekrar aç"</strong> düğmesi kullanılabilir. <strong>F5</strong> ile liste yenilenir.</li>
+  <li><strong>Sorun Bağlantısını Kopyalama (Ctrl+Shift+C):</strong> Sorunlar listesinde seçili sorunun GitHub web bağlantısını tek hamlede panoya kopyalar.</li>
+  <li><strong>Sorunlar Bağlam Menüsü (Shift+F10 veya Uygulama Tuşu):</strong> Sorunlar listesindeyken basıldığında; sorunu görüntüleme, kapatma/açma, bağlantıyı kopyalama (<code>Ctrl+Shift+C</code>) ve web üzerinde açma seçeneklerini sunan pratik bir bağlam menüsü açılır.</li>
+  <li><strong>Yeni Sorun Açma ve Şablonlar Desteği (Ctrl+Shift+I veya diyalogda Ctrl+N):</strong> Yeni bir sorun açarken deponun resmi sorun şablonları (Markdown ve GitHub YAML formları) otomatik olarak algılanıp listelenir. Şablon seçildiğinde form alanları anında hazır metne dönüşür.</li>
+  <li><strong>Dosya ve Günlük (Log) İliştirme Desteği:</strong> Yeni sorun penceresindeki <em>"Dosya ekle…"</em> düğmesiyle bilgisayarınızdan hata günlüğü, ekran görüntüsü veya yapılandırma dosyası seçebilirsiniz. Dosya içeriği sorunun gövdesine ekran okuyucu dostu daraltılabilir (<code>&lt;details&gt;&lt;summary&gt;</code>) bloklar hâlinde yerleştirilir.</li>
+  <li><strong>Sorun Detaylarını İnceleme (Enter):</strong> Sorunun yazarı, açılış tarihi, açıklama metni ve tüm yorum geçmişi kronolojik olarak ayrıntılı bir metin kutusunda okunabilir.</li>
+  <li><strong>Yorum Ekleme ve Detaydan Durum Değiştirme:</strong> Sorun detay penceresinden de tek tuşla yeni yorum yazabilir, sorunun durumunu değiştirebilirsiniz.</li>
+</ul>
+
+<h2 id="surum-yonetimi">Bölüm 6: Sürümler ve Paket Yayınlama (Releases - Ctrl+R)</h2>
+<p>Özellikle NVDA eklentisi veya açık kaynak yazılım geliştiren kullanıcılar için tasarlanan sürüm yönetim merkezi:</p>
+<ul>
+  <li><strong>Sürümleri Listeleme (Ctrl+R):</strong> <code>Ctrl+R</code> kısayolu veya ana menüdeki <em>Araçlar &gt; Sürümler…</em> seçeneğiyle depoda yayınlanmış tüm sürümleri listeler. <strong>F5</strong> ile liste yenilenir.</li>
+  <li><strong>Yeni Sürüm Yayınlama (Ctrl+Shift+R veya diyalogda Ctrl+N):</strong> Sürüm etiketi (tag name, örn: <code>v1.0.0</code>), sürüm başlığı, sürüm açıklaması ve bilgisayarınızdaki kurulum paketi (eklenti dosyası) seçilerek tek tıkla resmi bir GitHub sürümü olarak yayınlanır. Paket dosyası otomatik olarak sürüme ek (asset) olarak yüklenir.</li>
+  <li><strong>Sürüm Detayları, Dosya İndirme ve SHA256 Kopyalama (Enter):</strong> Sürüm notları okunabilir, sürümün altında yer alan hazır indirme paketleri (örneğin <code>.nvda-addon</code> veya kurulum dosyaları) <em>Dosya indir…</em> düğmesiyle doğrudan bilgisayara indirilebilir; <em>İndirme bağlantısını kopyala</em> (Ctrl+C) düğmesiyle dosya indirme bağlantısı panoya kopyalanabilir. Ayrıca özellikle NVDA Eklenti Mağazası (Add-on Store) veya güncelleme bildirimleri JSON dosyalarına eklerken gereken dosya doğrulama özeti, <em>SHA256 değerini kopyala</em> (Alt+S veya Ctrl+Shift+S) düğmesiyle dosyayı bilgisayara indirmeye gerek kalmadan saniyeler içinde hesaplanıp doğrudan panoya kopyalanabilir. İndirilebilir dosyalar listesinde <strong>Shift+F10</strong> ile açılan bağlam menüsünden de tüm bu işlemlere tek hamlede erişilebilir.</li>
+  <li><strong>Sürüm Düzenleme ve Silme:</strong> Sürüm listesindeki <em>Sürümü düzenle…</em> seçeneğiyle sürüm etiketini, başlığını ve notlarını güncelleyebilir; <em>Sürümü sil…</em> seçeneğiyle eski sürümleri onay vererek kaldırabilirsiniz.</li>
+  <li><strong>NVDA Eklenti Mağazası'na Eklenti Gönder… (Ctrl+Shift+S):</strong> Geliştirdiğiniz NVDA eklentisini veya yeni bir sürümünü tek tuşla resmi NVDA Eklenti Mağazası'na (<code>nvaccess/addon-datastore</code>) iletir. Eklenti deponuzun son yayımlanan sürümünden <code>.nvda-addon</code> indirme bağlantısını, kaynak depo adresini ve sürüm bilgisini otomatik olarak algılar ve resmi başvuru şablonuna doldurur. Tek tıkla tarayıcınızda resmi başvuru şablonunu açıp tüm alanlar hazır doldurulmuş olarak başvurunuzu güvenle tamamlayabilir veya şablon metnini panoya kopyalayabilirsiniz.</li>
+</ul>
+
+<h2 id="depo-kesfetme">Bölüm 7: GitHub Depolarını Keşfetme, Yıldızlama ve Çatallama (Ctrl+Shift+F)</h2>
+<p>Kendi depolarınızın dışına çıkıp tüm GitHub evrenini keşfedin:</p>
+<ul>
+  <li><strong>Küresel Depo Araması (Ctrl+Shift+F):</strong> Ana menüdeki <em>Araçlar &gt; GitHub depolarını keşfet…</em> seçeneği veya <code>Ctrl+Shift+F</code> kısayoluyla tüm açık GitHub depolarında anahtar sözcüklerle arama yapabilirsiniz.</li>
+  <li><strong>Sonuçları ve Depo Detaylarını İnceleme (Enter):</strong> Arama sonuçlarında depoların adı, yıldız sayısı, çatal (fork) sayısı, birincil yazılım dili ve açıklama metni listelenir. Enter ile tam depo detayları açılır.</li>
+  <li><strong>Doğrudan Yeni Sorun Bildirme (Ctrl+N) ve Sorunları Açma (Ctrl+I):</strong> Arama sonuçlarında seçtiğiniz herhangi bir açık depoya web sitesine gitmeden <strong>"Yeni sorun…"</strong> (<code>Ctrl+N</code>) düğmesiyle anında hata veya istek bildirebilir; <strong>"Sorunlar…"</strong> (<code>Ctrl+I</code>) düğmesiyle var olan sorunlarını inceleyebilirsiniz.</li>
+  <li><strong>Arama Bağlam Menüsü (Shift+F10 veya Uygulama Tuşu):</strong> Arama sonuçlarında seçili depo üzerinde hızlıca detayları görme, sorunları açma, yeni sorun bildirme, yıldızlama, çatallama veya web'de açma menüsünü sunar.</li>
+  <li><strong>Yıldızlama (Star / Unstar):</strong> Beğendiğiniz bir projeyi tek tıkla yıldızlayabilir veya daha önce verdiğiniz yıldızı geri alabilirsiniz.</li>
+  <li><strong>Hesabınıza Çatallama (Fork):</strong> Bir açık kaynak projeyi tek tıkla kendi GitHub hesabınıza kopyalayarak (fork ederek) üzerinde özgürce geliştirmeye başlayabilirsiniz.</li>
+</ul>
+
+<h2 id="bildirimler">Bölüm 8: GitHub Bildirimleri (Notifications - Ctrl+Shift+B)</h2>
+<p>GitHub hesabınıza gelen tüm güncellemelerden anında haberdar olun:</p>
+<ul>
+  <li><strong>Bildirimleri Açma (Ctrl+Shift+B):</strong> <code>Ctrl+Shift+B</code> kısayolu veya ana menüdeki <em>Araçlar &gt; Bildirimler…</em> seçeneğiyle gelen kutunuzdaki bildirimleri listeler. Filtre kutusuyla <em>Sadece okunmamışlar</em> veya <em>Tümü</em> seçilebilir. <strong>F5</strong> ile liste yenilenir.</li>
+  <li><strong>Eklenti İçinde Akıllı Yönlendirme (Enter):</strong> Bir bildirim üzerindeyken <strong>Enter</strong> tuşuna basıldığında veya <strong>Bildirimi görüntüle…</strong> tıklandığında; bildirim bir çekme isteğine aitse doğrudan Çekme İstekleri penceresinde, bir soruna aitse Sorunlar penceresinde, bir sürüme aitse Sürüm penceresinde açılır ve arka planda okundu olarak işaretlenir.</li>
+  <li><strong>Okundu Yapma:</strong> <strong>Boşluk (Space)</strong> tuşuyla seçili bildirim hemen okundu yapılır. <strong>Tümünü okundu yap</strong> düğmesiyle tüm liste tek hamlede temizlenebilir.</li>
+  <li><strong>Web'de Aç:</strong> İhtiyaç duyulursa bildirim web tarayıcısında da görüntülenebilir.</li>
+</ul>
+
+<h2 id="kimlik-dogrulayici">Bölüm 9: Kimlik Doğrulayıcı (2FA / TOTP)</h2>
+<p>GitHub hesabınıza tarayıcıdan oturum açarken veya güvenlik onayı (sudo modu) gerektiren işlemlerde istenen 6 haneli tek kullanımlık iki aşamalı kimlik doğrulama (2FA / TOTP) kodlarını telefonunuza ihtiyaç duymadan doğrudan NVDA içinden alabilirsiniz.</p>
+
+<p>Bu araca ana penceredeki <em>Alt+M &gt; Araçlar &gt; Kimlik doğrulayıcı…</em> seçeneğiyle ulaşılır. Eklentiye henüz bir GitHub hesabı bağlanmamış olsa bile araç çalışır.</p>
+
+<h3>1. Adım Adım İlk Kurulum (GitHub 2FA Bağlama)</h3>
+<p>Kimlik doğrulayıcı daha önce tanımlanmamışsa pencere kurulum görünümünde açılır. GitHub hesabınızla eşleştirmek için şu adımları izleyin:</p>
+<ol>
+  <li>Ana menüden <em>Araçlar &gt; Kimlik doğrulayıcı…</em> seçeneğini açın.</li>
+  <li><strong>"GitHub 2FA ayarlarını tarayıcıda aç"</strong> düğmesine basın. Varsayılan tarayıcınızda GitHub güvenlik ayarları sayfası (<code>https://github.com/settings/security</code>) açılır.</li>
+  <li>Tarayıcıda <strong>Two-factor authentication</strong> (İki aşamalı kimlik doğrulama) bölümüne gidin ve <strong>Authenticator app</strong> (Kimlik doğrulayıcı uygulaması) seçeneğini etkinleştirin veya düzenleyin.</li>
+  <li>GitHub'ın gösterdiği QR kodun yanında ya da altında yer alan <strong>"setup key"</strong> (kurulum anahtarı) bağlantısına tıklayın ve açılan Base32 gizli kurulum anahtarını (veya <code>otpauth://</code> bağlantısını) kopyalayın.</li>
+  <li>NVDA eklentisindeki Kimlik Doğrulayıcı penceresine dönün, <strong>"Kurulum anahtarı veya otpauth bağlantısı:"</strong> alanına kopyaladığınız anahtarı yapıştırın ve <strong>"Kaydet"</strong> (Alt+Y) düğmesine basın.</li>
+  <li>Eklenti anında 6 haneli doğrulama kodunu üretir ve kod görünümüne geçer. <strong>"Kopyala"</strong> (Alt+O) düğmesiyle kodu panoya alıp tarayıcıdaki GitHub onay kutusuna yapıştırın ve eşleştirmeyi tamamlayın.</li>
+</ol>
+<p><strong>Önemli:</strong> GitHub kurulumun sonunda size tek kullanımlık kurtarma kodları (<em>recovery codes</em>) sunar. Bilgisayar değiştirme veya anahtarı kaybetme durumlarına karşı bu kodları mutlaka güvenli bir yerde saklayın.</p>
+
+<h3>2. Günlük Kullanım ve Pencere Kontrolleri</h3>
+<p>Kurulum anahtarı kaydedildikten sonra <em>Araçlar &gt; Kimlik doğrulayıcı…</em> açıldığında pencere doğrudan canlı kod görünümünde açılır. Tab tuşu sırasıyla kontroller şunlardır:</p>
+<ul>
+  <li><strong>Doğrulama kodu:</strong> O an geçerli olan 6 haneli tek kullanımlık kodu gösteren salt okunur metin kutusu. Yön tuşlarıyla kodu karakter karakter inceleyebilirsiniz.</li>
+  <li><strong>Kalan süre:</strong> Geçerli kodun kaç saniye sonra yenileneceğini gösteren canlı geri sayım bilgisi. Standart TOTP kuralı gereği her 30 saniyede bir yeni kod üretilir.</li>
+  <li><strong>Kopyala (Alt+O):</strong> Ekrandaki 6 haneli doğrulama kodunu anında panoya kopyalar ve NVDA üzerinden sesli onay verir.</li>
+  <li><strong>Kod yenilendiğinde otomatik panoya gönder (Alt+T):</strong> Varsayılan olarak <em>işaretsizdir</em>. İşaretlediğinizde, 30 saniyelik süre dolup yeni bir kod üretildiği anda yeni kod otomatik olarak panoya gönderilir ve NVDA <em>"Yeni doğrulama kodu panoya kopyalandı."</em> uyarısını seslendirir.</li>
+  <li><strong>Anahtarı kaldır… (Alt+A):</strong> Kayıtlı kurulum anahtarını onay alarak bilgisayardan siler ve pencereyi tekrar kurulum ekranına döndürür. Bu işlem GitHub hesabınızdaki 2FA ayarını kapatmaz; yalnızca bu bilgisayardaki yerel anahtarı kaldırır.</li>
+  <li><strong>Kapat (Alt+K veya Alt+C):</strong> Kimlik doğrulayıcı penceresini kapatır ve arka plandaki zamanlayıcıyı durdurur.</li>
+</ul>
+
+<h3>3. Güvenlik ve Kullanım Sınırları</h3>
+<ul>
+  <li><strong>Şifreli Saklama:</strong> Girdiğiniz gizli kurulum anahtarı kesinlikle <code>settings.json</code> dosyasına veya diske açık metin olarak yazılmaz. Anahtar, <em>Windows Kimlik Bilgisi Yöneticisi (Windows Credential Manager)</em> içinde şifrelenerek saklanır; ayar dosyasında yalnızca referans kimliği tutulur.</li>
+  <li><strong>Standart TOTP Desteği:</strong> Eklenti, internet bağlantısına gerek duymadan cihaz saatinizi kullanarak RFC 6238 (SHA-1, 6 haneli, 30 saniye) standardında kod üretir. Kodların doğru çalışması için Windows tarih ve saatinizin doğru ayarlı olması gerekir.</li>
+  <li><strong>Kapsam Sınırı:</strong> Bu özellik yalnızca GitHub'ın <em>Authenticator app (TOTP)</em> yöntemiyle üretilen 6 haneli kodlar içindir. SMS kodları, GitHub Mobile uygulama onayları veya Passkey/güvenlik anahtarı yerine geçmez.</li>
+</ul>
+
+<h2 id="kisayollar">Kısayol Tuşları Tablosu</h2>
 
 <table>
-    <caption>Temel ve Gelişmiş Klavye Kısayolları</caption>
-    <thead>
-        <tr>
-            <th>Kısayol</th>
-            <th>Bulunduğu Alan</th>
-            <th>İşlevi</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><kbd>NVDA</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd></td>
-            <td>Her yerde</td>
-            <td>Engelsiz Mail ana penceresini açar; açıksa öne getirir.</td>
-        </tr>
-        <tr>
-            <td><kbd>Ctrl</kbd> + <kbd>N</kbd></td>
-            <td>Ana Pencere</td>
-            <td>Yeni e-posta yazma penceresini açar.</td>
-        </tr>
-        <tr>
-            <td><kbd>Enter</kbd></td>
-            <td>E-posta Listesi</td>
-            <td>Seçili e-postayı okuma penceresinde açar; Taslaklar klasöründeyse düzenleme modunda açar.</td>
-        </tr>
-        <tr>
-            <td><kbd>F7</kbd></td>
-            <td>E-posta Okuma</td>
-            <td>HTML web görünümü ile düz metin görünümü arasında anında geçiş yapar.</td>
-        </tr>
-        <tr>
-            <td><kbd>Ctrl</kbd> + <kbd>R</kbd></td>
-            <td>E-posta Listesi / Okuma</td>
-            <td>Odaktaki e-postayı yanıtlar.</td>
-        </tr>
-        <tr>
-            <td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd></td>
-            <td>E-posta Listesi / Okuma</td>
-            <td>Odaktaki e-postayı başka birine iletir.</td>
-        </tr>
-        <tr>
-            <td><kbd>Ctrl</kbd> + <kbd>B</kbd></td>
-            <td>E-posta Yazma Metin Alanı</td>
-            <td>Seçili metni kalın yapar veya kalın yazma stilini açıp kapatır.</td>
-        </tr>
-        <tr>
-            <td><kbd>Ctrl</kbd> + <kbd>I</kbd></td>
-            <td>E-posta Yazma Metin Alanı</td>
-            <td>Seçili metni italik yapar veya italik yazma stilini açıp kapatır.</td>
-        </tr>
-        <tr>
-            <td><kbd>Ctrl</kbd> + <kbd>U</kbd></td>
-            <td>E-posta Yazma Metin Alanı</td>
-            <td>Seçili metnin altını çizer veya altı çizili yazma stilini açıp kapatır.</td>
-        </tr>
-        <tr>
-            <td><kbd>Ctrl</kbd> + <kbd>L</kbd></td>
-            <td>E-posta Yazma Metin Alanı</td>
-            <td>Seçili satırları veya imlecin bulunduğu paragrafı sola hizalar.</td>
-        </tr>
-        <tr>
-            <td><kbd>Ctrl</kbd> + <kbd>E</kbd></td>
-            <td>E-posta Yazma Metin Alanı</td>
-            <td>Seçili satırları veya imlecin bulunduğu paragrafı ortalar.</td>
-        </tr>
-        <tr>
-            <td><kbd>Ctrl</kbd> + <kbd>R</kbd></td>
-            <td>E-posta Yazma Metin Alanı</td>
-            <td>Seçili satırları veya imlecin bulunduğu paragrafı sağa yaslar.</td>
-        </tr>
-        <tr>
-            <td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>1</kbd> ... <kbd>6</kbd></td>
-            <td>E-posta Yazma Metin Alanı</td>
-            <td>İmlecin bulunduğu satırı Başlık 1 ile Başlık 6 arasında ilgili başlık seviyesine dönüştürür.</td>
-        </tr>
-        <tr>
-            <td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>0</kbd></td>
-            <td>E-posta Yazma Metin Alanı</td>
-            <td>Başlık stilini kaldırıp satırı normal paragrafa dönüştürür.</td>
-        </tr>
-        <tr>
-            <td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd></td>
-            <td>E-posta Yazma Metin Alanı</td>
-            <td>Seçili satırları döngüsel olarak madde işaretli listeye, numaralı listeye çevirir veya listeyi kaldırır.</td>
-        </tr>
-        <tr>
-            <td><kbd>Ctrl</kbd> + <kbd>K</kbd></td>
-            <td>E-posta Yazma Metin Alanı</td>
-            <td>Bağlantı ekleme veya var olan bağlantıyı düzenleme / kaldırma penceresini açar.</td>
-        </tr>
-        <tr>
-            <td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd></td>
-            <td>E-posta Yazma Metin Alanı</td>
-            <td>Satır ve sütun sayısı belirleyerek tablo ekleme penceresini açar.</td>
-        </tr>
-        <tr>
-            <td><kbd>Ctrl</kbd> + <kbd>V</kbd></td>
-            <td>E-posta Yazma Metin Alanı</td>
-            <td>Panoda resim varsa açıklama penceresiyle resim; sekmeli tablo verisi varsa tablo; metin varsa normal metin yapıştırır.</td>
-        </tr>
-        <tr>
-            <td><kbd>Shift</kbd> + <kbd>F10</kbd> veya <kbd>Uygulama Tuşu</kbd></td>
-            <td>E-posta Yazma Metin Alanı</td>
-            <td>Tablo ekleme, bağlantı ekleme, kalın, italik, altı çizili ve pano seçeneklerini içeren bağlam menüsünü açar.</td>
-        </tr>
-        <tr>
-            <td><kbd>Ctrl</kbd> + <kbd>Enter</kbd></td>
-            <td>E-posta Yazma</td>
-            <td>Yazılan e-postayı alıcılara gönderir.</td>
-        </tr>
-        <tr>
-            <td><kbd>Ctrl</kbd> + <kbd>F</kbd></td>
-            <td>Ana Pencere</td>
-            <td>E-postalarda ara penceresini açar.</td>
-        </tr>
-        <tr>
-            <td><kbd>Ctrl</kbd> + <kbd>S</kbd></td>
-            <td>Ana Pencere</td>
-            <td>Odaktaki e-postayı EML veya TXT biçiminde kaydeder.</td>
-        </tr>
-        <tr>
-            <td><kbd>Ctrl</kbd> + <kbd>O</kbd></td>
-            <td>Ana Pencere</td>
-            <td>Bilgisayardaki bir EML dosyasını seçerek hesaba yükler.</td>
-        </tr>
-        <tr>
-            <td><kbd>F5</kbd></td>
-            <td>Ana Pencere</td>
-            <td>Geçerli klasörü ve e-posta listesini sunucudan yeniler.</td>
-        </tr>
-        <tr>
-            <td><kbd>F9</kbd></td>
-            <td>Ana Pencere</td>
-            <td>Hesap bağlantısını ve sunucu erişimini ayrıntılı denetler.</td>
-        </tr>
-        <tr>
-            <td><kbd>Delete</kbd></td>
-            <td>E-posta Listesi</td>
-            <td>Seçili e-postayı Çöp Kutusuna taşır.</td>
-        </tr>
-        <tr>
-            <td><kbd>Shift</kbd> + <kbd>Delete</kbd></td>
-            <td>E-posta Listesi</td>
-            <td>Seçili e-postayı kalıcı olarak siler.</td>
-        </tr>
-        <tr>
-            <td><kbd>Esc</kbd></td>
-            <td>Tüm Pencereler</td>
-            <td>Açık pencereyi güvenle kapatır veya ana görünümde bir üst düzeye döner.</td>
-        </tr>
-    </tbody>
+  <thead>
+    <tr>
+      <th>Kısayol Tuşu</th>
+      <th>İşlev ve Açıklama</th>
+      <th>Geçerli Olduğu Alan</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>NVDA + G</strong></td>
+      <td>GitHub eklentisini açar veya odaklandırır</td>
+      <td>Genel (Her yerde)</td>
+    </tr>
+    <tr>
+      <td><strong>Alt + M</strong></td>
+      <td>Eklenti ana menüsünü açar</td>
+      <td>Ana Pencere</td>
+    </tr>
+    <tr>
+      <td><strong>Alt + K (veya Alt + C)</strong></td>
+      <td>Etkin pencereyi veya iletişim kutusunu güvenle kapatır</td>
+      <td>Tüm Pencereler</td>
+    </tr>
+    <tr>
+      <td><strong>F5</strong></td>
+      <td>Depoları, klasör içeriğini, sorunları, sürümleri, işlemeleri veya bildirimleri sunucudan yeniler</td>
+      <td>Ana Pencere / Sorunlar / Sürümler / Bildirimler / Çekme İstekleri / İşleme Geçmişi</td>
+    </tr>
+    <tr>
+      <td><strong>Tab / Shift + Tab</strong></td>
+      <td>Pencere içi paneller ve kontroller arasında dolaşır</td>
+      <td>Tüm Pencereler</td>
+    </tr>
+    <tr>
+      <td><strong>Sağ Ok / Sol Ok</strong></td>
+      <td>Depolarım, Çatallanan Depolar ve Yıldızlanan Depolar kategorilerini genişletir veya daraltır</td>
+      <td>Depolar Ağacı</td>
+    </tr>
+    <tr>
+      <td><strong>Enter</strong></td>
+      <td>Klasöre girer / Dosyayı görüntüler / Bildirimi veya ayrıntıyı açar</td>
+      <td>Listeler ve Ağaçlar</td>
+    </tr>
+    <tr>
+      <td><strong>Backspace</strong></td>
+      <td>Bir üst klasöre döner</td>
+      <td>İçerik Listesi</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + F</strong></td>
+      <td>Depolarda arama kutusuna odaklanır</td>
+      <td>Ana Pencere</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + B</strong></td>
+      <td>Dal (Branch) seçim kutusuna odaklanır</td>
+      <td>Ana Pencere</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + Shift + N</strong></td>
+      <td>Yeni GitHub deposu oluşturma penceresini açar</td>
+      <td>Ana Pencere</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + E</strong></td>
+      <td>Seçili dosyayı doğrudan eklenti içinde düzenler</td>
+      <td>İçerik Listesi / Dosya Görüntüleyici</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + S</strong></td>
+      <td>Seçili dosyayı / klasörü (ZIP olarak) indirir ya da dosya düzenleyicide kaydeder</td>
+      <td>İçerik Listesi / Dosya Düzenleyici</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + N</strong></td>
+      <td>Geçerli klasörde yeni dosya (veya PR / sorun / sürüm) oluşturur</td>
+      <td>Ana Pencere / İçerik / PR / Sorunlar / Sürümler</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + U</strong></td>
+      <td>Bilgisayardan seçilen dosya veya birden fazla dosyayı geçerli klasöre yükler</td>
+      <td>Ana Pencere / İçerik Listesi</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + Shift + U</strong></td>
+      <td>Bilgisayardan bir klasörü tüm içeriği ve alt dosyalarıyla depoya yükler</td>
+      <td>Ana Pencere / İçerik Listesi</td>
+    </tr>
+    <tr>
+      <td><strong>F2</strong></td>
+      <td>Seçili dosya veya klasörü yeniden adlandırır ya da başka bir konuma taşır</td>
+      <td>İçerik Listesi</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + Shift + C</strong></td>
+      <td>Seçili dosya veya klasörü depoda başka bir yola kopyalar</td>
+      <td>İçerik Listesi</td>
+    </tr>
+    <tr>
+      <td><strong>Delete</strong></td>
+      <td>Seçili dosyayı GitHub deposundan siler</td>
+      <td>İçerik Listesi</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + H</strong></td>
+      <td>Deponun işleme (commit) geçmişi ve kod yamaları penceresini açar</td>
+      <td>Ana Pencere</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + P</strong></td>
+      <td>Deponun çekme istekleri (Pull Requests) merkezini açar</td>
+      <td>Ana Pencere</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + I</strong></td>
+      <td>Deponun sorunlarını (Issues) listeler</td>
+      <td>Ana Pencere</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + Shift + I</strong></td>
+      <td>Depoda yeni sorun oluşturma penceresini açar</td>
+      <td>Ana Pencere</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + R</strong></td>
+      <td>Deponun sürümlerini (Releases) listeler</td>
+      <td>Ana Pencere</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + Shift + R</strong></td>
+      <td>Yeni sürüm yayınlama ve paket yükleme penceresini açar</td>
+      <td>Ana Pencere</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + Shift + S</strong></td>
+      <td>Seçili eklentiyi resmi NVDA Eklenti Mağazası'na gönderme penceresini açar</td>
+      <td>Ana Pencere / Depolar Ağacı</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + Shift + B</strong></td>
+      <td>GitHub bildirimlerini listeler</td>
+      <td>Ana Pencere</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + Shift + F</strong></td>
+      <td>Tüm GitHub üzerinde küresel depo arama ve keşif penceresini açar</td>
+      <td>Ana Pencere</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + Shift + C</strong></td>
+      <td>Seçili sorunun GitHub web bağlantısını panoya kopyalar</td>
+      <td>Sorunlar Listesi</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + I</strong></td>
+      <td>Seçili deponun sorunlarını listeler</td>
+      <td>Depo Keşfetme Penceresi</td>
+    </tr>
+    <tr>
+      <td><strong>Uygulamalar (veya Shift + F10)</strong></td>
+      <td>Bulunulan alana göre (Depo, Dal, Dosya, Sorun veya Arama Sonucu) bağlam menüsünü açar</td>
+      <td>Depolar Ağacı / İçerik Listesi / Sorunlar Listesi / Depo Keşfetme</td>
+    </tr>
+    <tr>
+      <td><strong>Boşluk (Space)</strong></td>
+      <td>Seçili bildirimi okundu olarak işaretler</td>
+      <td>Bildirimler Listesi</td>
+    </tr>
+    <tr>
+      <td><strong>Escape</strong></td>
+      <td>Arama kutusunu temizler veya açılan alt pencereleri kapatır</td>
+      <td>Arama / Alt Pencereler</td>
+    </tr>
+  </tbody>
 </table>
 
-<h2 id="klasorler">7. Klasörler ve E-posta Okuma İşlemleri</h2>
-
-<p>Engelsiz Mail ana penceresinde Gmail hesabınızdaki temel klasörler (Gelen Kutusu, Tüm Postalar, Gönderilen E-postalar, Taslaklar, Çöp Kutusu, Spam) ve kullanıcı etiketleri yer alır. Ok tuşlarıyla klasörler arasında gezinirken klasördeki toplam ve okunmamış e-posta sayısı anında duyurulur.</p>
-
-<h3>7.1. E-posta Okuma ve HTML Görünümü</h3>
-
-<p>Bir e-posta üzerinde <kbd>Enter</kbd> tuşuna basıldığında e-posta okuma penceresi açılır. Okuma penceresinde üstbilgiler (Kimden, Kime, Bilgi, Tarih, Konu, Ek sayısı) ve e-posta gövdesi yer alır.</p>
-
-<p><strong>HTML Web Görünümü ve NVDA Tarama Kipi:</strong> E-postalar artık zengin HTML yapısıyla tam bir web sayfası gibi açılabilir. NVDA otomatik olarak sanal imleç (tarama kipi) moduna geçer. Böylece web sayfalarında olduğu gibi <kbd>H</kbd> ile başlıklar, <kbd>T</kbd> ile tablolar, <kbd>L</kbd> ile listeler, <kbd>K</kbd> ile bağlantılar arasında hızla gezinebilirsiniz.</p>
-
-<p><strong><kbd>F7</kbd> Hızlı Geçiş Tuşu:</strong> E-posta okuma penceresindeyken <kbd>F7</kbd> tuşuna bastığınızda, sistem anında zengin HTML görünümü ile klasik sade düz metin görünümü arasında geçiş yapar. NVDA sesli olarak *"HTML görünümüne geçildi"* veya *"Düz metin görünümüne geçildi"* bildiriminde bulunur. Tercihiniz hatırlanır ve sonraki e-postalarda otomatik uygulanır.</p>
-
-<p><strong>Harici Bağlantı Güvenliği:</strong> HTML görünümündeki bir web bağlantısına tıkladığınızda veya Enter'a bastığınızda, sayfa eklenti penceresi içinde değil, Windows'un varsayılan internet tarayıcısında güvenle açılır. Yalnızca <code>http</code>, <code>https</code> ve <code>mailto</code> bağlantıları açılır.</p>
-
-<p><strong>Metin Görünümünde Bağlantılar (<kbd>L</kbd>, <kbd>T</kbd>, <kbd>C</kbd>):</strong> Metin görünümünde bağlantılar düz metin olarak durur; bağlantı üzerinde <kbd>Enter</kbd> veya tıklama bir şey yapmaz. Bunun yerine: <kbd>L</kbd> bir sonraki bağlantıya, <kbd>Shift+L</kbd> bir öncekine gider ve adresi okur. İmleç bir bağlantının üzerindeyken <kbd>T</kbd> tuşuna basarsanız bağlantı Windows'un varsayılan internet tarayıcısında açılır, <kbd>C</kbd> tuşuna basarsanız adresi panoya kopyalar. Bu tuşlarla yalnızca <code>http</code> ve <code>https</code> bağlantıları açılır.</p>
-
-<p><strong>E-posta İçeriğini Olduğu Gibi Göster:</strong> E-postalardaki resimlerin ve harici içeriğin nasıl işleneceğini Ayarlar menüsündeki <em>E-posta içeriğini olduğu gibi göster</em> seçeneğiyle belirleyebilirsiniz. Seçenek kapalıyken (varsayılan) resimler, harici stiller ve benzeri içerik gizlenir; böylece e-postayı açmak göndericiye izleme isteği göndermez. Açıkken resimler ve biçim, gönderenin tasarladığı gibi internetten yüklenir. Betikler, çerçeveler ve formlar her iki durumda da engellenir. Ayar, bir sonraki e-postayı açışınızda uygulanır.</p>
-
-<h2 id="eposta-yazma">8. Yeni E-posta Yazma, Biçimlendirme, Hizalama, Başlıklar, Liste, Resim ve Tablo İşlemleri</h2>
-
-<p>Yeni bir e-posta oluşturmak için ana penceredeyken <kbd>Ctrl + N</kbd> tuşuna basabilir veya Dosya menüsünden <em>Yeni e-posta yaz</em> seçeneğini kullanabilirsiniz.</p>
-
-<p>Pencerede Kime, Bilgi (<kbd>Alt+B</kbd>), Gizli (<kbd>Alt+G</kbd>), Konu, E-posta metni ve Ekler alanları bulunur. Bu alanlar arasında <kbd>Tab</kbd> tuşuyla dolaşabilirsiniz.</p>
-
-<h3>8.1. Zengin Metin ve Karakter Biçimlendirme</h3>
-
-<p>Engelsiz Mail'de e-posta yazarken hiçbir ham kod (`&lt;b&gt;`, `&lt;i&gt;` vb.) görmez ve duymazsınız. Metin alanı tıpkı Microsoft Word veya modern bir kelime işlemci sadeliğinde çalışır:</p>
-
-<ul>
-    <li><strong>Kalın Metin (<kbd>Ctrl+B</kbd>):</strong> Bir sözcüğü veya cümleyi seçip <kbd>Ctrl+B</kbd> yaptığınızda NVDA *"Kalın yapıldı."* duyurusunu yapar. Seçim yokken basıldığında sonraki yazılacak harfler için kalın stilini açar veya kapatır.</li>
-    <li><strong>İtalik Metin (<kbd>Ctrl+I</kbd>):</strong> Seçili metni italik yapar veya kapatır. NVDA *"İtalik yapıldı."* / *"İtalik kaldırıldı."* der.</li>
-    <li><strong>Altı Çizili Metin (<kbd>Ctrl+U</kbd>):</strong> Seçili metnin altını çizer veya kaldırır. NVDA *"Altı çizili yapıldı."* duyurusunu yapar.</li>
-    <li><strong>Biçim Sorgulama (<kbd>NVDA+F</kbd>):</strong> Biçimlendirdiğiniz bir kelimenin üzerindeyken <kbd>NVDA+F</kbd> tuşuna bastığınızda, ekran okuyucu kelimenin kalın, italik veya altı çizili olduğunu size net biçimde okur.</li>
-</ul>
-
-<h3>8.2. Bağlantı (Köprü) Ekleme, Düzenleme ve Kaldırma (<kbd>Ctrl+K</kbd>)</h3>
-
-<p>E-posta metninin içine web adresi köprüsü yerleştirmek için:</p>
-<ol>
-    <li>Köprü yapmak istediğiniz metni seçin (veya boş bir yerde imleci konumlandırın) ve <kbd>Ctrl+K</kbd> tuşuna basın.</li>
-    <li>Açılan pencerede <strong>Görünen metin</strong> ve <strong>Web adresi (URL)</strong> alanlarını doldurup <kbd>Enter</kbd>'a basın.</li>
-    <li>Metin alanına yalnızca verdiğiniz kelime eklenir; hiçbir HTML kodu görünmez.</li>
-    <li><strong>Bağlantıyı Düzenleme ve İnceleme:</strong> Eklediğiniz bir bağlantının üzerindeyken tekrar <kbd>Ctrl+K</kbd> tuşuna bastığınızda, pencere doğrudan <em>"Bağlantıyı Düzenle"</em> başlığıyla açılır ve kayıtlı URL dolu gelir. <kbd>Tab</kbd> tuşuna bastığınızda ilk sırada gelen <strong>"Bağlantıyı Kaldır"</strong> düğmesiyle köprüyü tek hamlede kaldırıp düz metne döndürebilirsiniz.</li>
-</ol>
-
-<h3>8.3. Panodan Resim Yapıştırma (<kbd>Ctrl+V</kbd>)</h3>
-
-<p>E-postanın tam istediğiniz satırına resim eklemek için dosya ekleme menüleriyle uğraşmanıza gerek yoktur:</p>
-<ol>
-    <li>İnternet tarayıcısında bir resmin üzerinde sağ tıklayıp *"Resmi kopyala"* deyin, Paint'ten kopyalayın, ekran görüntüsü alın veya Dosya Gezgini'nde bir resim dosyasını (PNG, JPG, JPEG, GIF, BMP, WEBP) seçip <kbd>Ctrl+C</kbd> ile kopyalayın.</li>
-    <li>Engelsiz Mail metin alanında resmi koymak istediğiniz noktaya gelip <kbd>Ctrl+V</kbd> tuşuna basın.</li>
-    <li>Sistem panoda resim olduğunu anında algılar ve karşınıza <strong>"Resim Açıklaması"</strong> penceresi gelir.</li>
-    <li>Ekran okuyucu kullanıcılarının resmi tanıması için bir açıklama (örneğin: <em>Kitap Kapağı</em>, <em>Okul Bahçesi</em>) yazıp <kbd>Enter</kbd>'a basın (boş bırakırsanız otomatik varsayılan isim atanır).</li>
-    <li>İmlecin olduğu yere temiz bir yer tutucu yerleşir: <code>[Resim: Kitap Kapağı]</code>.</li>
-    <li>E-posta gönderildiğinde resim doğrudan e-postanın içine gömülür (satır içi / inline CID) ve alıcı iletide resmi tam o satırda görür.</li>
-</ol>
-
-<h3>8.4. Tablo Oluşturma ve Panodan Tablo Yapıştırma</h3>
-
-<p>Engelsiz Mail iki farklı tablo yöntemini destekler:</p>
-<ol>
-    <li><strong>Sıfırdan Tablo Oluşturma (<kbd>Ctrl+Shift+T</kbd> veya Bağlam Menüsü):</strong> Metin alanındayken <kbd>Ctrl+Shift+T</kbd> kısayoluna basın (veya Uygulama tuşuna basıp <em>Tablo Ekle...</em> seçeneğini seçin). Açılan pencerede satır sayısını, sütun sayısını ve başlık satırı onay kutusunu belirleyip Tamam'a basın. İmlecin olduğu yere NVDA ile ok tuşlarıyla dikey çizgiler arasında gezebileceğiniz temiz bir şablon yerleşir:
-    <pre><code>[Tablo Başlangıcı]
-| Başlık 1 | Başlık 2 |
-| Hücre 1  | Hücre 2  |
-| Hücre 3  | Hücre 4  |
-[Tablo Bitişi]</code></pre>
-    İçini dilediğiniz gibi düzenleyebilir, yeni satırlar yazabilirsiniz.</li>
-    <li><strong>Panodan Tablo Yapıştırma (<kbd>Ctrl+V</kbd>):</strong> Excel'den, Google E-Tablolar'dan veya web sayfalarından kopyaladığınız tablo hücrelerini metin alanında <kbd>Ctrl+V</kbd> yaptığınızda sistem sekmeli tablo yapısını anında tanır, tabloya dönüştürür ve NVDA *"Tablo yapıştırıldı."* bildirimini yapar.</li>
-    <li><strong>Gönderim:</strong> E-postayı gönderdiğinizde bu şablon alıcıya kenarlıklı, dolgulu ve ilk satırı başlık vurgulu şık bir HTML tablo olarak ulaşır.</li>
-</ol>
-
-<h3>8.5. Metin Hizalama (Sola, Ortala, Sağa Yasla)</h3>
-
-<p>Seçili metni veya imlecin üzerinde bulunduğu satırı/paragrafı kelime işlemci sadeliğinde hızla hizalayabilirsiniz:</p>
-
-<ul>
-    <li><strong>Sola Hizala (<kbd>Ctrl+L</kbd>):</strong> Metni varsayılan sola hizalı düzene döndürür. NVDA *"Sola hizalandı."* duyurusunu yapar.</li>
-    <li><strong>Ortala (<kbd>Ctrl+E</kbd>):</strong> Metni ortalar. Özellikle şiir dizeleri, duyuru başlıkları veya önemli duyuru metinleri için idealdir. NVDA *"Ortalandı."* duyurusu yapar.</li>
-    <li><strong>Sağa Yasla (<kbd>Ctrl+R</kbd>):</strong> Metni sağa yaslar. Tarih, imza veya özel dipnotlar için kullanılır. NVDA *"Sağa yaslandı."* seslendirmesini yapar.</li>
-    <li><strong>Bağlam Menüsü:</strong> Kısayolları hatırlamak istemeyenler için sağ tık veya <kbd>Uygulama Tuşu</kbd> ile açılan menüye <em>"Hizala"</em> alt menüsü eklenmiştir.</li>
-    <li><strong>HTML Çıktısı:</strong> Gönderilen iletide ortalanmış satırlar <code>&lt;p style="text-align: center;"&gt;</code>, sağa yaslanmış satırlar ise <code>&lt;p style="text-align: right;"&gt;</code> olarak alıcıya tam görsel uyumla ulaşır.</li>
-</ul>
-
-<h3>8.6. Başlık Seviyeleri (Başlık 1 - Başlık 6 ve Normal Metin)</h3>
-
-<p>E-postanızda bölümleri hiyerarşik başlıklara dönüştürerek ekran okuyucu kullanıcıları ve tüm alıcılar için erişilebilir kılabilirsiniz:</p>
-
-<ul>
-    <li><strong>Başlık Kısayolları (<kbd>Ctrl+Alt+1</kbd> ... <kbd>Ctrl+Alt+6</kbd>):</strong> İmlecin bulunduğu satırı doğrudan Başlık 1 (en büyük ana başlık) ile Başlık 6 arasında dilediğiniz başlık seviyesine yükseltir. NVDA anında *"Başlık 1 yapıldı."* .. *"Başlık 6 yapıldı."* seslendirmesini yapar. (Klavyedeki Numpad 1..6 tuşları da desteklenir.)</li>
-    <li><strong>Normal Metne Dönüştürme (<kbd>Ctrl+Alt+0</kbd>):</strong> Başlık stilini kaldırıp satırı normal paragrafa dönüştürür. NVDA *"Normal metin yapıldı."* der.</li>
-    <li><strong>Bağlam Menüsü:</strong> Metin alanında sağ tık veya Uygulama Tuşuna basılarak açılan menüden <em>"Başlıklar"</em> alt menüsüyle tüm başlık seviyeleri seçilebilir.</li>
-    <li><strong>Semantik HTML ve Sanal İmleç:</strong> Gönderilen e-posta standart <code>&lt;h1&gt;</code> - <code>&lt;h6&gt;</code> etiketleriyle yapılandırılır. Alıcı e-postayı okurken NVDA sanal imlecinde <kbd>H</kbd> tuşuna basarak doğrudan bu başlıklar arasında hızlıca gezinebilir. Bir başlık aynı zamanda ortalanmışsa (örneğin <kbd>Ctrl+Alt+1</kbd> ve <kbd>Ctrl+E</kbd>), hem başlık düzeyi hem de hizalama stili birleştirilerek alıcıya sunulur.</li>
-</ul>
-
-<h3>8.7. Liste Oluşturma (Madde İşaretli ve Numaralı Liste)</h3>
-
-<p>Alt alta yazdığınız maddeleri veya seçili satırları tek tuşla listeye dönüştürebilirsiniz:</p>
-
-<ul>
-    <li><strong>Döngüsel Liste Kısayolu (<kbd>Ctrl+Shift+L</kbd>):</strong>
-        <ul>
-            <li><strong>1. Basış:</strong> Seçili satırları madde işaretli listeye çevirir (satır başlarına <code>• </code> ekler). NVDA *"Madde işaretli liste yapıldı."* der.</li>
-            <li><strong>2. Basış:</strong> Listeyi numaralı listeye dönüştürür (<code>1. </code>, <code>2. </code>, <code>3. </code> ekler). NVDA *"Numaralı liste yapıldı."* der.</li>
-            <li><strong>3. Basış:</strong> Listeyi kaldırıp satırları normal metne döndürür. NVDA *"Liste kaldırıldı."* der.</li>
-        </ul>
-    </li>
-    <li><strong>Bağlam Menüsü:</strong> Sağ tık veya Uygulama Tuşu ile açılan menüden <em>"Liste"</em> alt menüsü kullanılarak Madde İşaretli Liste, Numaralı Liste veya Listeyi Kaldır doğrudan seçilebilir.</li>
-    <li><strong>Ekran Okuyucu ve HTML Uyumu:</strong> Yazarken satır başındaki <code>• </code> veya <code>1. </code> sayesinde NVDA satırları okurken doğal olarak madde imini ve sayıyı duyurur. E-posta gönderildiğinde madde işaretli satırlar <code>&lt;ul&gt;&lt;li&gt;...&lt;/li&gt;&lt;/ul&gt;</code>, numaralı satırlar ise <code>&lt;ol&gt;&lt;li&gt;...&lt;/li&gt;&lt;/ol&gt;</code> olarak alıcıya ulaşır. Alıcı e-postayı okurken NVDA sanal imlecinde <kbd>L</kbd> tuşuyla doğrudan listeye atlayabilir, <kbd>I</kbd> tuşuyla maddeler arasında gezinebilir. Düz metin okuyucularda ise maddeler temiz bir metin düzeninde korunur.</li>
-</ul>
-
-
-<h3>8.8. E-posta Çevirisi ve Mailimi Düzenle (Yazım ve Noktalama)</h3>
-
-<p>Engelsiz Mail, hem gelen e-postaları anlamanız hem de yabancı dilde e-posta yazabilmeniz için dahili çeviri ve yapay zekâ destekli yazım düzeltme araçları sunar.</p>
-
-<p><strong>Çeviri Ayarları (Ayarlar &gt; Çeviri...):</strong></p>
-<ul>
-    <li><strong>Kaynak dil:</strong> Varsayılan olarak <strong>Otomatik</strong> seçilidir; dilerseniz belirli bir kaynak dil belirleyebilirsiniz.</li>
-    <li><strong>Hedef dil:</strong> Varsayılan olarak NVDA'nın aktif arayüz diline göre otomatik belirlenir; dilediğiniz başka bir dili seçebilirsiniz.</li>
-    <li><strong>Çeviri türü:</strong> Ek kurulum gerektirmeyen <strong>Google Translate</strong> veya daha doğal, bağlama uygun ve kaynak metindeki yazım yanlışlarını düzelterek çeviri yapan <strong>AI Çeviri (Gemini)</strong> seçeneklerinden birini belirleyebilirsiniz.</li>
-    <li><strong>Gemini API anahtarı ve Bağlantıyı Test Et:</strong> Yalnızca <strong>AI Çeviri (Gemini)</strong> seçiliyken görünür. Kendi Gemini API anahtarınızı girip <strong>Bağlantıyı Test Et</strong> düğmesiyle çalıştığını doğrulayabilirsiniz. Anahtarınız bilgisayarınızda şifreli (Windows DPAPI) olarak saklanır.</li>
-</ul>
-
-<p><strong>Gelen ve Okunan E-postalarda Çeviri:</strong></p>
-<ul>
-    <li>İleti listesinde bir e-postanın üzerindeyken <kbd>Alt+C</kbd> kısayoluyla veya bağlam menüsündeki <strong>E-postayı Çevir</strong> seçeneğiyle iletiyi açmadan tamamını çevirebilirsiniz.</li>
-    <li>E-posta okuma penceresinde (hem Metin hem HTML görünümünde) seçili alanı çevirmek için <kbd>Alt+C</kbd>, e-postanın tamamını çevirmek için <kbd>Alt+Shift+C</kbd> kısayolunu veya bağlam menüsünü kullanabilirsiniz.</li>
-    <li>Çeviri arka planda tamamlandığında odak doğrudan salt okunur sonuç alanına geçer; <kbd>Tab</kbd> ile <strong>Kopyala</strong> ve <strong>Kapat</strong> düğmelerine ulaşabilir veya <kbd>Esc</kbd> ile pencereyi kapatabilirsiniz.</li>
-</ul>
-
-<p><strong>E-posta Yazarken Çeviri ve Mailimi Düzenle:</strong></p>
-<ul>
-    <li>Yeni e-posta yazma penceresinde metin alanının bağlam menüsündeki <strong>Çevir</strong> alt menüsünden veya <kbd>Alt+C</kbd> (seçili metin) / <kbd>Alt+Shift+C</kbd> (tüm metin) kısayollarıyla hedef dili seçip yazınızı çevirebilirsiniz. Sonuç penceresindeki <strong>Metne Uygula</strong> düğmesiyle çeviriyi doğrudan yazınıza aktarabilirsiniz.</li>
-    <li><strong>Mailimi Düzenle (Yazım ve Noktalama):</strong> Bağlam menüsünden veya <kbd>Alt+Shift+D</kbd> kısayoluyla çalıştırılır. Kayıtlı Gemini API anahtarınızı kullanarak yazınızın diline ve içeriğine müdahale etmeden yalnızca yanlış kelimeleri ve noktalama işaretlerini düzeltir; sonucu önizleyip <strong>Metne Uygula</strong> ile e-postanıza uygulayabilirsiniz.</li>
-</ul>
-
-<h2 id="taslaklar">9. Taslak Yönetimi ve Otomatik Kayıt</h2>
-
-<p>Engelsiz Mail'de taslaklar yalnızca bilgisayarınızda tutulmaz; doğrudan Gmail sunucusuyla tam eşitlenir.</p>
-
-<h3>9.1. Arka Planda Otomatik Taslak Kaydı</h3>
-
-<p>Yeni bir e-posta yazarken veya bir taslağı düzenlerken; <strong>Ayarlar &gt; Taslak otomatik kayıt aralığı...</strong> seçeneğinde belirlediğiniz sürede (varsayılan: 60 saniye) yapılan değişiklikler odak bozulmadan arka planda sessizce Gmail'in resmî <strong>Taslaklar</strong> klasörüne kaydedilir.</p>
-
-<p>Bu özellik sayesinde;</p>
-<ul>
-    <li>Yazı yazarken odağınız asla kaybolmaz, kesinti yaşamazsınız.</li>
-    <li>Aniden elektrik kesilmesi, bilgisayarın kapanması veya yanlışlıkla pencerenin kapatılması durumunda yazdığınız tek bir harf dahi kaybolmaz.</li>
-    <li>İçerik değişmediğinde sistem gereksiz yere sunucuya kayıt isteği göndermez.</li>
-</ul>
-
-<h3>9.2. Taslak Düzenleme, Gönderme ve Silme</h3>
-
-<p>Gmail Taslaklar klasörüne gidip bir taslak üzerinde <kbd>Enter</kbd> tuşuna bastığınızda, taslak tüm alıcıları, konusu, biçimlendirmeleri, ekleri ve metniyle birlikte düzenleme penceresinde açılır. <kbd>Ctrl+Enter</kbd> ile gönderildiğinde eski taslak sunucudan otomatik silinir; <strong>Taslağı sil</strong> düğmesiyle doğrudan çöp kutusuna taşınabilir.</p>
-
-<h2 id="arsiv">10. Arşiv ve Taşıma İşlemleri</h2>
-
-<p>Seçili veya işaretli e-postaları <kbd>Alt+R</kbd> kısayoluyla veya E-posta menüsünden <strong>Arşive gönder</strong> seçeneğiyle arşivleyebilirsiniz. <strong>E-posta &gt; Arşiv &gt; Arşiv klasörlerini yönet...</strong> seçeneğiyle yeni arşiv klasörleri açabilir, yeniden adlandırabilir veya silebilirsiniz.</p>
-
-<p>Bağlam menüsündeki (<kbd>Shift+F10</kbd>) <strong>Taşı</strong> seçeneğiyle bir e-postayı dilediğiniz kullanıcı klasörüne veya Gelen Kutusuna aktarabilirsiniz.</p>
-
-<h2 id="ekler">11. Ekler</h2>
-
-<p>Yeni e-posta, yanıt ve iletme pencerelerinde <strong>Dosya ekle</strong> düğmesiyle bilgisayarınızdan dosya seçerek e-postaya iliştirebilirsiniz. Gönderim için tek bir ek en fazla 10 MB, toplam ek boyutu en fazla 10 MB olabilir.</p>
-
-<p>Gelen bir e-postada ekli dosya varsa okuma penceresinde <strong>Ekleri kaydet</strong> düğmesi belirir. Düğmeye basıldığında eklenti İndirilenler klasörünüzün altında e-posta konusuna özel bir klasör oluşturarak dosyaları güvenle kaydeder.</p>
-
-<h2 id="baglanti-denetimi">12. Bağlantıyı Denetle (<kbd>F9</kbd>)</h2>
-
-<p>Hesap menüsündeki <strong>Bağlantıyı denetle...</strong> seçeneği veya <kbd>F9</kbd> kısayolu; internet erişiminizi, Gmail IMAP ve SMTP bağlantılarınızı, uygulama şifrenizi ve port durumlarını tek tek test ederek ayrıntılı bir rapor sunar. Olası bağlantı sorunlarında kullanıcıya yol gösterir.</p>
-
-<h2 id="kaydet-eml">13. Kaydetme ve EML Açma</h2>
-
-<p>Seçili bir e-postayı <kbd>Ctrl+S</kbd> tuşuna basarak bilgisayarınıza EML (orijinal posta biçimi) veya TXT (okunabilir metin) olarak kaydedebilirsiniz. Daha önce kaydettiğiniz bir EML dosyasını <kbd>Ctrl+O</kbd> tuşuyla seçerek doğrudan Gmail hesabınızın Gelen Kutusuna yükleyebilirsiniz.</p>
-
-<h2 id="bildirim-onizleme">14. Bildirimler ve Ön İzleme</h2>
-
-<p><strong>Ön İzleme:</strong> Ayarlar menüsünden açıldığında, e-posta listesinde dolaşırken konunun ardından e-postanın ilk birkaç cümlesi de ön izleme olarak okunur.</p>
-
-<p><strong>Canlı Bildirimler (IMAP IDLE):</strong> Engelsiz Mail arka planda çalışırken Gelen Kutusunu canlı izler. Yeni bir e-posta geldiği anda bekleme süresi olmadan sesle veya konuşma mesajıyla size anında haber verir. Bildirim sesi olarak varsayılan sesleri veya dilediğiniz bir WAV ses dosyasını kullanabilirsiniz.</p>
-
-<h2 id="gorunum">15. Görünüm Ayarları</h2>
-
-<p>Görünüm menüsünden eklenti pencerelerindeki yazı tipini, yazı boyutunu, yazı stilini, metin ve arka plan renklerini kişiselleştirebilir veya Windows sistem renklerini kullanabilirsiniz. Bu ayarlar görme kalıntısı olan az gören kullanıcılar için büyük rahatlık sağlar.</p>
-
-<h2 id="oneri-gorus">16. Öneri ve Görüş Bildirme</h2>
-
-<p>Yardım menüsündeki <strong>Öneri ve görüş bildir...</strong> seçeneğiyle doğrudan eklenti içinden geliştirici Mehmet Aykurt'a soru, öneri, hata bildirimi veya memnuniyet mesajlarınızı iletebilirsiniz.</p>
-<p>Tüm klavye kısayollarına hızlıca ulaşmak için <strong>Yardım &gt; Eklenti kısayolları</strong> seçeneğini kullanabilirsiniz (<a href="kisayollar.html">Eklenti Kısayolları</a>).</p>
-<p>Ayrıca <strong>Yardım &gt; Güncellemeleri denetle...</strong> seçeneğiyle istediğiniz zaman yeni sürüm ve hata düzeltmesi içeren ara sürümleri kontrol edebilir; yeni sürüm varsa yenilikleri okuyup <strong>İndir</strong> veya <strong>Bağlantıyı Kopyala</strong> düğmelerini kullanabilirsiniz.</p>
-
-<h2 id="kisayol-degistirme">17. Eklenti Açma Kısayolunu Değiştirme</h2>
-
-<p>Varsayılan <kbd>NVDA + Shift + M</kbd> açma kısayolunu değiştirmek için:</p>
-<ol>
-    <li>NVDA menüsü &gt; Tercihler &gt; <strong>Girdi Hareketleri</strong> penceresini açın.</li>
-    <li><strong>Engelsiz Mail</strong> kategorisini genişletin.</li>
-    <li><em>"Engelsiz Mail penceresini açar"</em> öğesini seçip <strong>Ekle</strong> düğmesiyle dilediğiniz yeni kısayolu tanımlayın.</li>
-</ol>
-
-<h2 id="sinirlar">18. Bilinen Sınırlar ve Dikkat Edilecek Hususlar</h2>
-
-<ul>
-    <li>Engelsiz Mail, Gmail altyapısıyla çalışır; Google hesabınızda 2 Adımlı Doğrulama ve Uygulama Şifresi tanımlı olmalıdır.</li>
-    <li>Gönderilecek tek ek ve toplam ek boyutu en fazla 10 MB'dir.</li>
-    <li>İnternet bağlantısı kesildiğinde bildirimler duraklar, bağlantı geldiğinde otomatik yeniden bağlanır.</li>
-</ul>
-
-<h2 id="iletisim">19. Lisans, İletişim ve Geliştirici Bilgisi</h2>
-
-<div class="license-box">
-<p><strong>Engelsiz Mail NVDA Eklentisi</strong><br>
-Telif Hakkı &copy; 2026 Mehmet Aykurt.<br>
-Bu yazılım, Özgür Yazılım Vakfı tarafından yayımlanan <strong>GNU Genel Kamu Lisansı (GPLv2)</strong> sürüm 2.0 veya sonraki sürümleri kapsamında dağıtılmaktadır.</p>
-
-<p><strong>Geliştirici İletişim Bilgileri:</strong><br>
-Geliştirici: Mehmet Aykurt<br>
-Web Sitesi: <a href="https://mehmetaykurt.com.tr">https://mehmetaykurt.com.tr</a><br>
-E-posta: <a href="mailto:m.aykurt38@gmail.com">m.aykurt38@gmail.com</a><br>
-Telegram: <a href="https://t.me/mehmetaykurt">@mehmetaykurt</a><br>
-Kaynak Kod Deposu: <a href="https://github.com/MehmetAykurt/engelsiz-mail">https://github.com/MehmetAykurt/engelsiz-mail</a></p>
+<div class="license-box" role="region" aria-label="Telif Hakkı ve Lisans Bildirimi">
+  <h2 id="lisans">Telif Hakkı ve Lisans</h2>
+  <p>Mehmet Aykurt tarafından geliştirilmiştir.</p>
+  <p><strong>Telif Hakkı &copy; 2026 Mehmet Aykurt &lt;m.aykurt38@gmail.com&gt;. Tüm hakları saklıdır.</strong></p>
 </div>
 
 </main>
