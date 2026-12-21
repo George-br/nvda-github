@@ -1,6 +1,6 @@
 {
-  "surum": "2026.12.21.1",
-  "link": "https://github.com/MehmetAykurt/engelsiz-mail/releases/download/2026.12.21.1/engelsiz-mail-2026.12.21.1.nvda-addon",
-  "sha256": "aed75111cda5268b2235eecd3073dc807d0977760ae35138f2952f7a47ae470b",
-  "aciklama": "Ara sürüm: Metin görünümünde URL parametrelerinin bozulması ve emoji sonrası bağlantı seçim kayması giderildi, görünmez karakter temizliği ile bağlantı hata bildirimleri iyileştirildi ve T kısayolundaki çift bildirim düzeltildi."
+  "surum": "2026.12.14",
+  "link": "https://github.com/MehmetAykurt/nvda-github/releases/download/2026.12.14/github-2026.12.14.nvda-addon",
+  "sha256": "bdc463105b8747af22ca261114339f982fa65fc7846233919c31cc3120876fc2",
+  "aciklama": "Depolar ağacına Depolarım, Çatallanan Depolar ve Yıldızlanan Depolar kategorileri ile Araçlar menüsüne dahili İki Aşamalı Kimlik Doğrulayıcı (2FA / TOTP) eklendi."
 }
