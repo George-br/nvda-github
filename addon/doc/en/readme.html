@@ -3,484 +3,556 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GitHub NVDA Add-on User Guide</title>
+<title>Engelsiz Mail NVDA Add-on - User Guide</title>
 <style>
 body { max-width: 52rem; margin: 2rem auto; padding: 0 1rem; font-family: system-ui, sans-serif; line-height: 1.7; color: #202020; background: #fff; }
-h1, h2, h3 { line-height: 1.35; } h2 { margin-top: 2rem; }
+h1, h2, h3, h4 { line-height: 1.35; } h2 { margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: 0.25rem; }
 a { color: #00478f; text-underline-offset: .2em; }
 a:focus-visible { outline: 3px solid #202020; outline-offset: 4px; }
-li { margin-bottom: .6rem; } kbd { font-family: inherit; font-weight: bold; }
+li { margin-bottom: .6rem; } kbd { font-family: inherit; font-weight: bold; border: 1px solid #999; border-radius: 0.2rem; padding: 0.05rem 0.3rem; background: #f7f7f7; }
 table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
 caption { text-align: left; font-weight: bold; margin-bottom: .6rem; }
 th, td { text-align: left; vertical-align: top; padding: .65rem; border: 1px solid #777; }
 th { background: #f1f1f1; } section { scroll-margin-top: 1rem; }
 code { background-color: #f2f4f7; padding: 2px 6px; border-radius: 4px; font-size: 0.95em; }
+.not { border-left: 4px solid #555; padding-left: 1rem; margin: 1rem 0; background-color: #f9f9f9; padding: 0.5rem 1rem; }
+.uyari { border-left: 4px solid #8a5a00; padding-left: 1rem; margin: 1rem 0; background-color: #fff9ee; padding: 0.5rem 1rem; }
 .license-box { background-color: #fff8c5; border: 1px solid #d4a72c; border-left: 5px solid #9a6700; border-radius: 6px; padding: 18px 20px; margin-top: 40px; }
 @media print { body { max-width: none; margin: 0; color: #000; } h2, h3 { break-after: avoid; } }
 </style>
 </head>
 <body>
 <header>
-<h1>GitHub NVDA Add-on User Guide</h1>
-<p>Add-on version: 2026.12.14<br>NVDA Version: 2026.3</p>
+<h1>Engelsiz Mail NVDA Add-on - User Guide</h1>
+<p>Add-on version: 2026.12.21.1<br>NVDA Version: 2026.3</p>
 <p><strong>Developer</strong><br>
-<a href="https://mehmetaykurt.com.tr">Mehmet Aykurt</a></p>
-<p>For suggestions, feedback and comments:<br>
+<a href="https://mehmetaykurt.com.tr">Mehmet Aykurt</a><br>
+Official NVDA Add-on Store Reviewer and Turkey Representative</p>
+<p>For suggestions, feedback, and comments:<br>
 Email: <a href="mailto:m.aykurt38@gmail.com">m.aykurt38@gmail.com</a><br>
 Telegram: <a href="https://t.me/mehmetaykurt">@mehmetaykurt</a></p>
 <h2>About</h2>
 <p>This add-on:<br>
 <br>
-Completely eliminates the complex, cluttered, and difficult-to-navigate web interface of GitHub to deliver a seamless desktop experience for screen reader users.<br>
+Has been developed to deliver a modern, rapid, and entirely accessible email client experience for blind and visually impaired NVDA screen reader users.<br>
 <br>
-Secure Account Connection (OAuth Device Flow),<br>
-Categorized Repository Management (My Repositories, Forked Repositories, Starred Repositories; Search, Create, Archive, Safe Deletion),<br>
-Branch Management (Switch, Create, Delete),<br>
-File and Folder Operations (View, In-addon Editing, ZIP Download, Upload Files and Folders, Rename, Move, Copy, Delete),<br>
-Commit History and Diff Review,<br>
-Pull Requests Hub and Merging,<br>
-Issue and Task Tracking (Templates, Attachments, Direct Actions, Copy Link),<br>
-Releases and Asset Distribution,<br>
-Exploring Public Repositories (Star, Fork, Direct Issue Reporting),<br>
-Notification Center,<br>
-Built-in Two-Factor Authenticator (2FA / TOTP Code Generator),<br>
-Brings these and other essential GitHub capabilities directly to NVDA.<br>
+Completely eliminating the complex, cluttered, and cumbersome layout of standard webmail interfaces; it brings essential desktop email features directly into NVDA: reading and searching messages, composing rich formatted emails, replying, forwarding, background auto-saving of drafts, contact and signature management, archiving, moving, permanent deletion, conversation grouping, instant folder announcements of total and unread message counts, one-key switching between rich HTML web view and plain text (<kbd>F7</kbd>), inline image pasting directly at the cursor, creating tables with customizable rows and columns or pasting spreadsheets from Excel.<br>
 <br>
-You can open the add-on via NVDA Menu / Tools / GitHub or the NVDA+G shortcut;<br>
-For feature requests or feedback, please contact m.aykurt38@gmail.com.</p>
-<p><a href="../tr/readme.html" lang="tr" hreflang="tr">Türkçe kullanım kılavuzu</a></p>
+You can open the Engelsiz Mail main window using the shortcut <kbd>NVDA + Shift + M</kbd> or through the NVDA menu &gt; Tools &gt; Engelsiz Mail;<br>
+For feature requests, suggestions, or bug reports, please write to <a href="mailto:m.aykurt38@gmail.com">m.aykurt38@gmail.com</a>.</p>
+<p><a href="kisayollar.html">Add-on Shortcuts</a> | <a href="ne-yeni.html">What's New</a> | <a href="../tr/readme.html" lang="tr" hreflang="tr">Türkçe kullanım kılavuzu</a></p>
 </header>
+
 <nav aria-label="Contents">
 <h2>Contents</h2>
-<ul>
-<li><a href="#security">1. Account Connection and Security Architecture</a></li>
-<li><a href="#main-window">2. Main Window and General Navigation</a></li>
-<li><a href="#chapter-1">3. Chapter 1: Repository, Branch, and Settings Management</a></li>
-<li><a href="#chapter-2">4. Chapter 2: File and Folder Operations</a></li>
-<li><a href="#chapter-3">5. Chapter 3: Commit History and Unified Diff Review (Ctrl+H)</a></li>
-<li><a href="#chapter-4">6. Chapter 4: Pull Requests Hub and Merging (Ctrl+P)</a></li>
-<li><a href="#chapter-5">7. Chapter 5: Issues and Task Tracking (Ctrl+I)</a></li>
-<li><a href="#chapter-6">8. Chapter 6: Releases and Package Distribution (Ctrl+R)</a></li>
-<li><a href="#chapter-7">9. Chapter 7: Explore GitHub Repositories, Starring, and Forking (Ctrl+Shift+F)</a></li>
-<li><a href="#chapter-8">10. Chapter 8: GitHub Notifications (Ctrl+Shift+B)</a></li>
-<li><a href="#chapter-9">11. Chapter 9: Authenticator (2FA / TOTP)</a></li>
-<li><a href="#shortcuts">12. Keyboard Shortcuts Summary</a></li>
-<li><a href="#license">13. Copyright and License</a></li>
-</ul>
+<ol>
+    <li><a href="#amac">1. Purpose of the Add-on</a></li>
+    <li><a href="#one-cikanlar">2. Highlights of the Current Version</a></li>
+    <li><a href="#guvenlik">3. Security and Privacy</a></li>
+    <li><a href="#baglanti">4. Connecting a Google Account</a></li>
+    <li><a href="#ana-pencere">5. Main Window and Menu Structure</a></li>
+    <li><a href="#kisayollar">6. Keyboard Shortcuts</a></li>
+    <li><a href="#klasorler">7. Folders and Email Reading Operations</a></li>
+    <li><a href="#eposta-yazma">8. Composing Email, Formatting, Alignment, Headings, Lists, Images, and Tables</a></li>
+    <li><a href="#taslaklar">9. Draft Management and Automatic Saving</a></li>
+    <li><a href="#arsiv">10. Archive and Move Operations</a></li>
+    <li><a href="#ekler">11. Attachments</a></li>
+    <li><a href="#baglanti-denetimi">12. Check Connection</a></li>
+    <li><a href="#kaydet-eml">13. Saving and Opening EML Files</a></li>
+    <li><a href="#bildirim-onizleme">14. Notifications and Preview</a></li>
+    <li><a href="#gorunum">15. Appearance Settings</a></li>
+    <li><a href="#oneri-gorus">16. Sending Suggestions and Feedback</a></li>
+    <li><a href="#kisayol-degistirme">17. Customizing the Opening Shortcut</a></li>
+    <li><a href="#sinirlar">18. Known Limitations and Important Notes</a></li>
+    <li><a href="#iletisim">19. License, Contact, and Developer Information</a></li>
+</ol>
 </nav>
+
 <main>
-<h2 id="security">Account Connection and Security Architecture</h2>
-<p>The add-on implements GitHub's official <strong>OAuth Device Authorization Flow</strong> standard:</p>
-<ul>
-  <li><strong>No Password Sharing:</strong> You never type your GitHub password into the add-on.</li>
-  <li><strong>One-Time Verification Code:</strong> The connection dialog provides an 8-character verification code. Copy it using the <em>Copy code</em> button, open the approval page in your browser with <em>Open GitHub approval page</em>, paste the code, and approve. The add-on completes sign-in automatically.</li>
-  <li><strong>Windows Credential Manager Storage:</strong> The granted access token is never stored in plain text on your hard drive. It is encrypted and saved securely inside the <em>Windows Credential Manager</em>.</li>
-  <li><strong>Comprehensive Scopes:</strong> Essential scopes including <code>repo</code> and <code>delete_repo</code> are configured automatically to support repository management, file editing, issues, releases, pull requests, and safe deletion.</li>
-  <li><strong>Disconnect Anytime:</strong> Remove the local saved key anytime via <em>Account &gt; Remove local connection</em> from the main menu. This only logs out your local computer; your GitHub account and repositories remain completely unaffected.</li>
-</ul>
 
-<h3>Step-by-Step Account Connection Walkthrough</h3>
-<p>When the add-on is launched for the first time or after removing a local connection, follow these sequential steps:</p>
+<h2 id="amac">1. Purpose of the Add-on</h2>
+
+<p>The core objective of Engelsiz Mail is to enable blind NVDA users to perform all email workflows in their Gmail accounts through a clean, fast, intuitive, and fully keyboard-accessible interface.</p>
+
+<p>The add-on is designed to:</p>
+
 <ol>
-  <li><strong>Account Setup Prompt:</strong> When pressing <code>NVDA + G</code> without an active account, a confirmation dialog appears: <em>"No GitHub account has been added. Would you like to add an account now?"</em>. Focus is directly on the <strong>Yes</strong> button; press <strong>Enter</strong> to open the setup wizard.</li>
-  <li><strong>Obtaining and Copying Device Code:</strong> The <em>"Connect GitHub account"</em> dialog opens. With the public Client ID pre-configured, focus is directly on the <strong>"Start connection"</strong> (Alt+S) button; press <strong>Enter</strong>. The add-on requests an 8-character one-time device code from GitHub, placing focus directly on the code field once received. Press <strong>Tab</strong> once to reach <strong>"Copy code"</strong> (Alt+Y) and press <strong>Enter</strong> to copy it to clipboard. Press <strong>Tab</strong> once more to reach <strong>"Open GitHub approval page"</strong> (Alt+O) and press <strong>Enter</strong> to open GitHub's official verification page in your default browser.</li>
-  <li><strong>Browser: Account Confirmation and Entering Code:</strong> If you are already signed in to GitHub in your browser, the <em>Device Activation</em> screen displays your profile; click <strong>"Continue as &lt;Username&gt;"</strong> (or sign in if prompted). Next, the <em>Authorize device</em> page appears with focus in the input box; press <code>Ctrl + V</code> to paste the 8-character code, press <strong>Tab</strong> to reach <strong>"Continue"</strong>, and press <strong>Enter</strong>.</li>
-  <li><strong>Authorizing Application Permissions:</strong> The authorization page displays the requested permissions (repository management, file and branch operations, releases, pull requests, and repository deletion). Navigate with <strong>Tab</strong> and click <strong>"Authorize &lt;Username&gt;"</strong>.</li>
-  <li><strong>GitHub Security Confirmation (Sudo Mode / 2FA):</strong> Because elevated permissions are requested, GitHub enforces elevated security (sudo mode) displaying <em>Confirm access</em>. Enter your two-factor authentication code (Authenticator app, SMS, or email) or account password and click <strong>"Confirm"</strong>.</li>
-  <li><strong>Setup Complete and Repositories Loaded:</strong> The browser announces <em>"Congratulations, you're all set! Your device is now connected."</em> and can be closed. In the background, the add-on immediately detects the authorization and automatically closes the connection dialog. The main window title bar updates to <em>"GitHub — Connected account: &lt;Username&gt;"</em>. NVDA announces <em>"Loading repositories…"</em> followed by <em>"X repositories listed."</em>, and focus lands directly in the instant search box. The add-on is fully operational.</li>
+    <li>Provide rapid and streamlined keyboard access to email folders.</li>
+    <li>Announce total and unread message counts in folders clearly.</li>
+    <li>Allow reading incoming emails both in original HTML web view (using NVDA browse mode) and clean plain text view with a single key (<kbd>F7</kbd>).</li>
+    <li>Enable bold, italic, and underline character formatting with standard word processor simplicity without exposing raw HTML tags.</li>
+    <li>Insert hyperlinks (<kbd>Ctrl+K</kbd>), clipboard images (<kbd>Ctrl+V</kbd>), and structured tables at the current cursor position.</li>
+    <li>Silently auto-save drafts to Gmail's Drafts folder in the background to prevent data loss in case of unexpected shutdowns.</li>
+    <li>Facilitate recipient selection via an integrated address book and contact management.</li>
+    <li>Provide clear, unambiguous workflows for draft, archive, move, and deletion actions.</li>
+    <li>Offer an optional inline preview in the email message list.</li>
+    <li>Deliver real-time audio and spoken notifications when new messages arrive via IMAP IDLE.</li>
+    <li>Make saving emails as TXT or EML and opening saved EML files effortless.</li>
+    <li>Provide detailed connection diagnostics to guide users through troubleshooting.</li>
+    <li>Offer customizable appearance settings tailored to individual visual preferences.</li>
 </ol>
 
-<h2 id="main-window">Main Window and General Navigation</h2>
-<p>Open or focus the add-on from anywhere in Windows with:</p>
-<p><code>NVDA + G</code> (or <em>NVDA Menu &gt; Tools &gt; GitHub…</em>)</p>
+<h2 id="one-cikanlar">2. Highlights of the Current Version</h2>
 
-<p>When the main window opens, the title bar announces your connected GitHub username. The interface is engineered for optimal screen reader ergonomics and keyboard efficiency, arranged in the following Tab order:</p>
+<p>In the current version:</p>
+<ul>
+    <li><strong>HTML Email Reading View:</strong> Incoming emails can now be read in their authentic web layout accompanied by NVDA's virtual cursor (browse mode). Navigate effortlessly across headings (<kbd>H</kbd>), tables (<kbd>T</kbd>), lists (<kbd>L</kbd>), and links (<kbd>K</kbd>).</li>
+    <li><strong><kbd>F7</kbd> Instant View Toggle:</strong> While reading an email, pressing <kbd>F7</kbd> instantly flips between rich HTML web view and clean plain text view.</li>
+    <li><strong>Natural Rich Text Composing:</strong> Compose emails with true WYSIWYG styling without seeing or hearing raw markup. Use <kbd>Ctrl+B</kbd> for bold, <kbd>Ctrl+I</kbd> for italic, and <kbd>Ctrl+U</kbd> for underline; verify typography anytime with <kbd>NVDA+F</kbd>.</li>
+    <li><strong>Advanced Hyperlink Management (<kbd>Ctrl+K</kbd>):</strong> Add web links at the cursor, inspect or modify existing URLs, or remove links back to plain text with a single click.</li>
+    <li><strong>Clipboard Image Pasting (<kbd>Ctrl+V</kbd>):</strong> Paste images directly from the clipboard (browser, Paint, screenshots, or File Explorer). An accessible description prompt allows screen reader users to assign descriptive alt text, and the image is embedded inline at that exact line.</li>
+    <li><strong>Table Generation and Pasting:</strong> Insert structured tables from scratch with custom row and column counts (<kbd>Ctrl+Shift+T</kbd> / context menu) or paste tabular data directly from Excel and web pages. It renders as a full, styled HTML table on the recipient's screen.</li>
+    <li><strong>Text Alignment (Left, Center, Right):</strong> Align selected lines or current paragraph to the left with <kbd>Ctrl+L</kbd>, center with <kbd>Ctrl+E</kbd>, and right with <kbd>Ctrl+R</kbd>, accompanied by NVDA speech announcements and clean inline styling.</li>
+    <li><strong>Heading Levels (Heading 1 - Heading 6):</strong> Promote lines to hierarchical headings using <kbd>Ctrl+Alt+1</kbd> .. <kbd>Ctrl+Alt+6</kbd> and revert to regular body text with <kbd>Ctrl+Alt+0</kbd>; transforms into semantic `&lt;h1&gt;`-`&lt;h6&gt;` elements allowing rapid navigation with <kbd>H</kbd> in browse mode.</li>
+    <li><strong>Bulleted and Numbered Lists:</strong> Cycle selected lines through bulleted list (`•`), numbered list (`1.`), or normal text with <kbd>Ctrl+Shift+L</kbd>; rendered as standard accessible `&lt;ul&gt;` and `&lt;ol&gt;` lists for recipients.</li>
+    <li><strong>Background Auto-Saving of Drafts:</strong> While typing, changes are periodically synced to Gmail's server Drafts folder in the background without stealing keyboard focus or interrupting the user.</li>
+    <li><strong>Smart Multipart MIME Delivery:</strong> Unformatted emails are dispatched as plain text, while messages with formatting, images, or tables are packaged as RFC-compliant multipart MIME bundles.</li>
+    <li><strong>Enhanced Appearance Options:</strong> Select default message reading mode (HTML or Plain Text) from the View menu.</li>
+    <li><strong>Date and Time in the Email List:</strong> The email list now displays natural date and time information (Today, Yesterday, weekday, or date) after the sender and subject.</li>
+    <li><strong>Add Sender to Contacts &amp; Not Spam:</strong> Add senders directly to Contacts from the context menu without opening the email, and safely move messages out of Spam to the Inbox via "Not spam (Move to Inbox)".</li>
+    <li><strong>Local Email Templates (<kbd>Alt+T</kbd>):</strong> Save reusable emails with optional recipient fields as local templates, refine them anytime, and compose new messages without deleting the template.</li>
+</ul>
+
+<h2 id="guvenlik">3. Security and Privacy</h2>
+
+<p>Engelsiz Mail never transmits your email address, Google app password, contact history, email contents, or attachments to any third-party server. All communication is established directly between your computer and official Google servers over encrypted TLS/SSL channels.</p>
+
+<p>The add-on requires a dedicated <strong>Google App Password</strong> instead of your primary Google password. An App Password is a 16-character access key generated for Google accounts with 2-Step Verification enabled. The saved credentials on your local machine are encrypted using Windows DPAPI (Data Protection API) tied specifically to your user account.</p>
+
+<p>Cached email headers, the contents of emails you have read, and downloaded attachments are stored in the local database and attachment folder and are not encrypted; they are protected only by your Windows user account's file permissions. On shared computers, choose to delete the local cache when you delete your account details, or reset the local database from the Settings menu.</p>
+
+<h2 id="baglanti">4. Connecting a Google Account</h2>
+
+<p>To use Engelsiz Mail, 2-Step Verification must be enabled on your Google account and an app password must be created. The add-on connects to Gmail over secure IMAP (port 993) and SMTP (port 465 SSL / 587 STARTTLS).</p>
+
+<p>Step-by-step setup:</p>
 <ol>
-  <li><strong>Search Repositories (Ctrl+F):</strong> An instant search input to filter your repositories across all categories by name.</li>
-  <li><strong>Repositories Tree (Left Pane):</strong> A hierarchical tree view organizing your repositories into three expandable and collapsible categories:
-    <ul>
-      <li><strong>My Repositories:</strong> Non-forked repositories you own or contribute to.</li>
-      <li><strong>Forked Repositories:</strong> Repositories you have forked from other accounts to your GitHub profile.</li>
-      <li><strong>Starred Repositories:</strong> Open-source projects you have starred on GitHub.</li>
-    </ul>
-    Each category displays its repository count in parentheses. Press <strong>Right Arrow</strong> to expand a category, <strong>Left Arrow</strong> to collapse it, and <strong>Up/Down Arrow</strong> keys to move smoothly between categories and repositories.</li>
-  <li><strong>Branch Selector (Ctrl+B):</strong> A choice dropdown to switch between repository branches.</li>
-  <li><strong>Contents List (Right Pane):</strong> A detailed list displaying the files and folders (Name, Type) of the selected repository and branch.</li>
-  <li><strong>Menu Button (Alt+M):</strong> Opens the main menu organized into 5 clean submenus (<strong>Account</strong>, <strong>Repository</strong>, <strong>Branch</strong>, <strong>File</strong>, and <strong>Tools</strong>).</li>
-  <li><strong>Close Button (Alt+K or Alt+C):</strong> Safely closes the main window.</li>
+    <li>Sign in to your Google Account in your web browser and open the <strong>Security</strong> section.</li>
+    <li>Verify that <strong>2-Step Verification</strong> is turned on.</li>
+    <li>Type <em>"App passwords"</em> in the search box to navigate to the App Passwords configuration page.</li>
+    <li>Enter <em>"Engelsiz Mail"</em> as the app name and click <strong>Create</strong>.</li>
+    <li>Copy the 16-character password generated by Google.</li>
+    <li>In Engelsiz Mail, press <kbd>Alt + B</kbd> to open the <strong>Account Connection</strong> dialog.</li>
+    <li>Enter your email address and paste the 16-character app password, then click <strong>Connect</strong>.</li>
 </ol>
 
-<p><strong>Essential Navigation Keys:</strong></p>
-<ul>
-  <li><strong>Tab / Shift+Tab:</strong> Cycles smoothly between Search box, Repository tree, Branch selector, Contents list, Menu, and Close buttons.</li>
-  <li><strong>Right Arrow / Left Arrow (in Repositories Tree):</strong> Expands or collapses the <em>My Repositories</em>, <em>Forked Repositories</em>, and <em>Starred Repositories</em> category branches.</li>
-  <li><strong>Enter (on Folder):</strong> Enters folder and displays its contents.</li>
-  <li><strong>Backspace:</strong> Navigates up to parent directory and refocuses on the exited folder.</li>
-  <li><strong>F5:</strong> Refreshes repositories (including your repositories, forks, and starred projects) or folder contents directly from GitHub.</li>
-  <li><strong>Alt+M:</strong> Opens the full actions menu.</li>
-  <li><strong>Alt+K (or Alt+C):</strong> Safely closes the dialog. (Escape is guarded in the main window to prevent accidental closure).</li>
-  <li><strong>Applications Key (or Shift+F10):</strong> Opens a clean, context-specific menu scoped to the current focus (repository actions on repositories, branch operations on the branch selector, file/folder actions on contents).</li>
-</ul>
+<h2 id="ana-pencere">5. Main Window and Menu Structure</h2>
 
-<h2 id="chapter-1">Chapter 1: Repository, Branch, and Settings Management</h2>
-<p>Manage your repositories with complete control from the tree view or the main menu:</p>
+<p>When the Engelsiz Mail main window opens, the title bar announces your connected Gmail address. The interface is optimized for screen reader ergonomics in the following Tab order:</p>
 
-<h3>1. Instant Repository Search (Ctrl+F)</h3>
-<p>Press <code>Ctrl+F</code> to focus the search box. Typing keywords filters repositories across <strong>My Repositories</strong>, <strong>Forked Repositories</strong>, and <strong>Starred Repositories</strong> in real time, automatically expanding categories with matches and announcing the total matching count. Case-insensitive and Unicode-friendly search ensures seamless matching. Press Down Arrow or Enter to enter the filtered tree, or Escape to clear.</p>
-
-<h3>2. Creating a New Repository (Ctrl+Shift+N)</h3>
-<p>Open the creation dialog with <code>Ctrl+Shift+N</code>. Set repository name (e.g. <code>my-new-project</code>), optional description, visibility (<strong>Public</strong> or <strong>Private</strong>), choose whether to initialize with a README, and optionally choose an open-source license from the dropdown selector (such as <strong>GNU General Public License v2.0 (GPL-2.0)</strong>, <strong>GNU GPL v3.0</strong>, <strong>MIT License</strong>, <strong>Apache 2.0</strong>, <strong>BSD</strong>, or <strong>The Unlicense</strong>; default is <em>None</em>). Once submitted, the repository is created on GitHub within seconds and highlighted in your tree.</p>
-
-<h3>3. Repository Settings, Archiving, and Safe Deletion</h3>
-<p>Manage and delete repositories via the <em>Repository</em> menu or context menu (Shift+F10):</p>
-<ul>
-  <li><strong>Description and Visibility:</strong> Update repository summary and switch between <strong>Public</strong> and <strong>Private</strong> in <em>Repository settings…</em>.</li>
-  <li><strong>Archive Repository:</strong> Check <em>Archive this repository (make it read-only)</em> to lock changes.</li>
-  <li><strong>Safe Deletion:</strong> You can delete a repository either directly via <strong>Delete repository…</strong> in the <em>Repository</em> and context menus, or via the <em>Danger Zone</em> button in <em>Repository settings…</em>. The confirmation dialog requests the repository name to prevent accidental loss; you can type the name and press <strong>Enter</strong> or click <em>I understand, delete this repository</em>. Name matching is case-insensitive, immediately unlocking the delete action.</li>
-</ul>
-
-<h3>4. Inspecting Repository Details</h3>
-<p>Select <em>Repository details…</em> from the menu or context menu to review repository name, owner, description, default branch, visibility, archive state, star count, fork count, open issues count, web URL, and Git clone URL. Copy all metadata to your clipboard with <em>Copy details</em>.</p>
-
-<h3>5. Copy Repository Address and Open on GitHub</h3>
-<p>Choose <em>Copy repository address</em> to copy the HTTPS URL directly to clipboard, or choose <em>Open repository on GitHub</em> to view the project in your default web browser.</p>
-
-<h3>6. Downloading Repository as ZIP</h3>
-<p>Choose <em>Download repository (ZIP)…</em> to download the entire repository tree of the current branch as a clean ZIP archive.</p>
-
-<h3>7. Branch Management (Ctrl+B, Create Branch, Delete Branch)</h3>
-<p>Selecting a repository automatically loads all its branches in the background. Press <strong>Tab</strong> from the repositories tree or press <code>Ctrl+B</code> directly to reach the branch selection dropdown and switch branches using Up/Down arrow keys; the contents list and file operations immediately update for that branch.</p>
-<ul>
-  <li><strong>Branch Context Menu (Shift+F10):</strong> While focused on the Branch selector, press <strong>Shift+F10</strong> or the Applications key to access branch-specific actions: <em>New branch…</em>, <em>Delete current branch…</em>, and <em>Refresh branches</em>.</li>
-  <li><strong>Create Branch:</strong> Select <em>New branch…</em> from the branch context menu (Shift+F10) or from the <em>Branch</em> menu to branch off from any existing branch. Full Git ref rules are enforced.</li>
-  <li><strong>Delete Branch:</strong> Select <em>Delete current branch…</em> from the branch context menu (Shift+F10) or from the <em>Branch</em> menu to remove a branch. The default repository branch is strictly protected from deletion.</li>
-</ul>
-
-<h2 id="chapter-2">Chapter 2: File and Folder Operations</h2>
-<p>Perform direct file management on the selected repository branch:</p>
-
-<h3>1. Viewing and Reading File Content (Enter)</h3>
-<p>Pressing <strong>Enter</strong> on any code, script, or text document opens its full content in a native accessible text viewer. Read line-by-line with arrow keys, copy all content to clipboard with <strong>Alt+A</strong>, click <em>Edit file…</em> to switch into editor mode, or close with <strong>Alt+C</strong> (or <strong>Alt+K</strong>) or <strong>Escape</strong>. Binary files prompt you with an option to download directly.</p>
-
-<h3>2. Editing Files In-Addon (Ctrl+E)</h3>
-<p>Press <code>Ctrl+E</code> on any file in the contents list (or click <em>Edit file…</em> in the file viewer) to edit the file directly within NVDA. Make changes in the multiline accessible editor, enter a custom commit message, and press <code>Ctrl+S</code> or click <strong>Save</strong> to commit the updated file to GitHub immediately. Features a 5 MB file size safeguard and automatic SHA synchronization across consecutive edits.</p>
-
-<h3>3. Downloading Files and Folders (Ctrl+S)</h3>
-<p>Pressing <code>Ctrl+S</code> on any item in the contents list:</p>
-<ul>
-  <li><strong>If a file is selected:</strong> Saves the file directly to your computer with its original name.</li>
-  <li><strong>If a folder is selected:</strong> The add-on recursively packages all files and directories into a single <em>folder-name.zip</em> archive.</li>
-</ul>
-
-<h3>4. Creating a New File (Ctrl+N)</h3>
-<p>Press <code>Ctrl+N</code> to enter file name (e.g. <code>notes.txt</code>), commit message, and content, committing the new file directly to GitHub.</p>
-
-<h3>5. Uploading Files from Computer (Single or Multiple - Ctrl+U)</h3>
-<p>Press <code>Ctrl+U</code>, open the context menu (Shift+F10), or select <em>File &gt; Upload file(s) from computer…</em> to upload a single file or select <strong>multiple files</strong> at once using standard Windows selection keys. The upload window remains open with a live progress bar, file counters, speech announcements, and a Cancel button. Upon completion, a summary report confirms the upload destination and count, and closing the dialog refreshes the directory listing.</p>
-
-<h3>6. Uploading Folders from Computer (Ctrl+Shift+U)</h3>
-<p>To upload an entire directory with all its subfolders and nested files to your GitHub repository, press <code>Ctrl+Shift+U</code> or choose <em>File &gt; Upload folder from computer…</em>. Select the target folder from your PC; the add-on scans the full directory tree and confirms the total file count. During upload, the window displays live progress, speaks current file paths to your screen reader, and provides a Cancel button to abort anytime. When finished, a completion dialog summarizes how many folders and files were uploaded, and pressing Close automatically updates your repository contents.</p>
-
-<h3>7. Renaming and Moving Files or Folders (F2)</h3>
-<p>Press <strong>F2</strong> on any file or folder in the contents list, open the context menu (Shift+F10), or select <em>File &gt; Rename or move…</em> to rename the item or move it to a different directory in the repository:</p>
-<ul>
-  <li><strong>Renaming a File or Folder:</strong> To change only the item name (e.g. from <code>notes.txt</code> to <code>notes-v2.txt</code>, or folder <code>addon</code> to <code>extraSettingsAddon</code>), edit the name in the prompt and submit. When renaming a folder, all nested files and subdirectories are automatically moved to the new location.</li>
-  <li><strong>Moving to Another Folder:</strong> To move the file or folder into a new or existing directory, prepend the target directory path (e.g. <code>archive/notes.txt</code> or moving folder <code>addon</code> to <code>src/addon</code>). Moving a folder into itself or a subfolder of itself is safely guarded and disallowed.</li>
-</ul>
-<p>The add-on preserves the exact file contents and directory hierarchy at the new destination, cleanly removes the old path, and refreshes the directory listing upon completion.</p>
-
-<h3>8. Copying Files and Folders (Ctrl+Shift+C)</h3>
-<p>To duplicate an existing repository file or folder to a new path without removing the original source, press <code>Ctrl+Shift+C</code>, open the context menu (Shift+F10), or choose <em>File &gt; Copy file or folder…</em>:</p>
-<ul>
-  <li><strong>Copying a File:</strong> Select a file (e.g. <code>notes.txt</code>) and copy it to a new location (e.g. <code>addon/notes.txt</code>) or simply enter a destination folder with a trailing slash (e.g. <code>addon/</code>). The original file remains untouched while an exact duplicate is created at the target path.</li>
-  <li><strong>Copying a Folder:</strong> Duplicate an entire folder (e.g. <code>doc</code>) with all its nested files and subdirectories to a new directory (e.g. <code>addon/doc</code>). The source folder is preserved intact. Copying a folder into itself or a subfolder of itself is disallowed for safety.</li>
-</ul>
-<p>Live progress is reported to your screen reader as each file is copied, and the contents list refreshes once the operation finishes.</p>
-
-<h3>9. Copying Item Path to Clipboard</h3>
-<p>Choose <em>Copy item path</em> from the context menu to copy the repository-relative path (e.g. <code>src/utils/helper.py</code>) to your clipboard.</p>
-
-<h3>10. Deleting a File (Delete)</h3>
-<p>Press <strong>Delete</strong> on any file to open the deletion confirmation dialog and commit its removal.</p>
-
-<h2 id="chapter-3">Chapter 3: Commit History and Unified Diff Review (Ctrl+H)</h2>
-<p>Track all code changes and project history directly inside NVDA:</p>
-<ul>
-  <li><strong>Browsing Commits (Ctrl+H):</strong> Press <code>Ctrl+H</code> or select <em>Tools &gt; Commit history…</em> to list commits on the selected branch with short SHA, commit message, author, and date. Press <strong>F5</strong> to refresh.</li>
-  <li><strong>Commit Details and Diffs (Enter):</strong> Pressing <strong>Enter</strong> on a commit displays the full message, modified files, addition/deletion line statistics (+/-), and full unified diff patches in an accessible text box.</li>
-  <li><strong>Copy Details:</strong> Click <em>Copy details</em> to copy the entire diff patch and metadata to your clipboard.</li>
-</ul>
-
-<h2 id="chapter-4">Chapter 4: Pull Requests Hub and Merging (Ctrl+P)</h2>
-<p>Complete collaboration workflow without a web browser:</p>
-<ul>
-  <li><strong>Listing Pull Requests (Ctrl+P):</strong> Press <code>Ctrl+P</code> or select <em>Tools &gt; Pull requests…</em> to view pull requests with status (Open, Closed, Merged), author, branches, and creation date. Filter by Open, Closed, or All. Press <strong>F5</strong> to refresh.</li>
-  <li><strong>Opening a New Pull Request (Ctrl+N):</strong> Select source branch (head) and target branch (base), specify title and description, and submit the PR in seconds. Automatically verifies that at least two branches exist in the repository.</li>
-  <li><strong>Reviewing PR Details and Code Diffs (Enter):</strong> Pressing <strong>Enter</strong> displays the PR body, changed files with full patch diffs, and chronological comment history.</li>
-  <li><strong>Discussion and State:</strong> Post comments, close, or reopen pull requests directly from the dialog.</li>
-  <li><strong>Merging Pull Requests:</strong> Click <em>Merge pull request…</em> on any open PR to merge contributions directly into your target branch with user-friendly conflict detection.</li>
-</ul>
-
-<h2 id="chapter-5">Chapter 5: Issues and Task Tracking (Ctrl+I)</h2>
-<p>Track issues, feedback, and milestones:</p>
-<ul>
-  <li><strong>Listing Issues and Direct State Toggling (Ctrl+I):</strong> Press <code>Ctrl+I</code> or select <em>Tools &gt; Issues…</em> to list open or closed issues with instant filtering. Directly close an open issue or reopen a closed issue from the list without entering the details dialog using the <strong>"Close issue"</strong> / <strong>"Reopen issue"</strong> button. Press <strong>F5</strong> to refresh.</li>
-  <li><strong>Copying Issue Link (Ctrl+Shift+C):</strong> Instantly copies the selected issue's GitHub web URL to your clipboard.</li>
-  <li><strong>Issues Context Menu (Shift+F10 or Applications Key):</strong> Opens a contextual menu for the selected issue offering: View issue, Close / Reopen issue, Copy issue link (<code>Ctrl+Shift+C</code>), and Open on web.</li>
-  <li><strong>Opening a New Issue and Template Support (Ctrl+Shift+I or Ctrl+N in dialog):</strong> Creating a new issue automatically discovers repository issue templates (both Markdown and GitHub YAML forms) and populates the body cleanly.</li>
-  <li><strong>Collapsible File and Log Attachments:</strong> Attach logs, crash dumps, or text files directly via the <em>"Add file…"</em> button; files are embedded as accessible collapsible (<code>&lt;details&gt;&lt;summary&gt;</code>) Markdown blocks.</li>
-  <li><strong>Viewing Issue Details and Comments (Enter):</strong> View author info, creation date, issue description, and complete comment history in an accessible text box.</li>
-  <li><strong>Adding Comments and State Toggling in Details:</strong> Post new comments and update issue state directly from the details view.</li>
-</ul>
-
-<h2 id="chapter-6">Chapter 6: Releases and Package Distribution (Ctrl+R)</h2>
-<p>Designed for NVDA add-on authors and open-source releases:</p>
-<ul>
-  <li><strong>Browsing Releases (Ctrl+R):</strong> Press <code>Ctrl+R</code> or select <em>Tools &gt; Releases…</em> to inspect published releases, release tags, and changelogs. Press <strong>F5</strong> to refresh.</li>
-  <li><strong>Publishing a New Release (Ctrl+Shift+R or Ctrl+N in dialog):</strong> Specify release tag, title, description notes, and attach an add-on bundle (e.g. <code>.nvda-addon</code>) to publish on GitHub in a single step.</li>
-  <li><strong>Release Details, Asset Downloads, and SHA256 Copy (Enter):</strong> Read full changelog notes, download compiled packages directly to your PC with <em>Download file…</em>, copy the direct file download URL with <em>Copy download link</em> (Ctrl+C), or compute and copy the file's SHA256 checksum in seconds with <em>Copy SHA256 hash</em> (Alt+S or Ctrl+Shift+S) without needing to download the file to disk—essential for registering add-ons in JSON submission manifests. A context menu (<strong>Shift+F10</strong>) is also available directly on the downloadable files list.</li>
-  <li><strong>Editing and Deleting Releases:</strong> Update tag, title, and release notes via <em>Edit release…</em>, or delete obsolete releases via <em>Delete release…</em>.</li>
-  <li><strong>Submit Add-on to NVDA Store… (Ctrl+Shift+S):</strong> Submit your NVDA add-on or new version directly to the official NVDA Add-on Store (<code>nvaccess/addon-datastore</code>). Automatically discovers the <code>.nvda-addon</code> asset download link, source repository URL, and version from your latest release, prefilling the official issue template form. You can complete submission in your browser with prefilled data and automated store bot review, or copy the template markdown to your clipboard.</li>
-</ul>
-
-<h2 id="chapter-7">Chapter 7: Explore GitHub Repositories, Starring, and Forking (Ctrl+Shift+F)</h2>
-<p>Explore the entire public GitHub universe:</p>
-<ul>
-  <li><strong>Global Repository Search (Ctrl+Shift+F):</strong> Search all public GitHub repositories by keywords via <em>Tools &gt; Explore GitHub repositories…</em> or <code>Ctrl+Shift+F</code>.</li>
-  <li><strong>Inspecting Repositories (Enter):</strong> Review repository names, star counts, fork counts, primary programming languages, and descriptions. Press Enter to view full details and clone URLs.</li>
-  <li><strong>Directly Report an Issue (Ctrl+N) or View Issues (Ctrl+I):</strong> Click <strong>"New issue…"</strong> (<code>Ctrl+N</code>) to submit a bug report directly to any explored repository without visiting the website, complete with templates and attachment support. Click <strong>"Issues…"</strong> (<code>Ctrl+I</code>) to explore its existing issues.</li>
-  <li><strong>Search Results Context Menu (Shift+F10 or Applications Key):</strong> Context menu on any search result providing quick access to Repository details, Issues, New issue, Star/Unstar, Fork, and Open on web.</li>
-  <li><strong>Star / Unstar:</strong> Star interesting projects or toggle star status with one click.</li>
-  <li><strong>Forking:</strong> Click <em>Fork to my account…</em> to clone any open-source project directly to your GitHub profile.</li>
-</ul>
-
-<h2 id="chapter-8">Chapter 8: GitHub Notifications (Ctrl+Shift+B)</h2>
-<p>Stay updated with all activity on your repositories:</p>
-<ul>
-  <li><strong>Opening Notifications (Ctrl+Shift+B):</strong> Select <em>Tools &gt; Notifications…</em> or press <code>Ctrl+Shift+B</code> to list incoming notifications with filters for <em>Only unread</em> or <em>All</em>. Press <strong>F5</strong> to refresh.</li>
-  <li><strong>Intelligent In-Addon Routing (Enter):</strong> Pressing <strong>Enter</strong> or clicking <strong>View notification…</strong> opens pull requests directly in the Pull Requests hub, issues in the Issues dialog, and releases in the Releases dialog, automatically marking them as read.</li>
-  <li><strong>Marking as Read:</strong> Press <strong>Space</strong> to mark a notification as read, or click <strong>Mark all as read</strong> to clear the list.</li>
-  <li><strong>Open on Web:</strong> Open the discussion on GitHub in your web browser if desired.</li>
-</ul>
-
-<h2 id="chapter-9">Chapter 9: Authenticator (2FA / TOTP)</h2>
-<p>Generate 6-digit one-time two-factor authentication (2FA / TOTP) codes required when signing in to GitHub or confirming sensitive actions (sudo mode) directly inside NVDA, without needing a separate phone app.</p>
-
-<p>Open it from the main window via <em>Alt+M &gt; Tools &gt; Authenticator…</em>. It is available even if no GitHub account is currently connected to the add-on.</p>
-
-<h3>1. Step-by-Step Initial Setup (Linking GitHub 2FA)</h3>
-<p>When no setup key is saved yet, the dialog opens in setup mode. Follow these steps to link it with your GitHub account:</p>
 <ol>
-  <li>Open <em>Tools &gt; Authenticator…</em> from the main menu.</li>
-  <li>Press <strong>"Open GitHub 2FA settings in browser"</strong> (Alt+O). Your default web browser opens GitHub's security settings page (<code>https://github.com/settings/security</code>).</li>
-  <li>Under <strong>Two-factor authentication</strong>, enable or edit the <strong>Authenticator app</strong> method.</li>
-  <li>Next to or below the QR code, click the <strong>"setup key"</strong> link and copy the Base32 secret key (or an <code>otpauth://</code> URI).</li>
-  <li>Return to the Authenticator dialog in NVDA, paste the key into <strong>"Setup key or otpauth link:"</strong>, and press <strong>"Save"</strong> (Alt+S).</li>
-  <li>The add-on immediately generates your 6-digit verification code and switches to the active code view. Press <strong>"Copy"</strong> (Alt+O), paste the code into GitHub's verification prompt in your browser, and complete setup.</li>
+    <li><strong>Folders List:</strong> Displays Inbox, All Mail, Sent Mail, Drafts, Trash, Spam, and custom user labels. While navigating with arrow keys, total and unread message counts are announced.</li>
+    <li><strong>Email Message List:</strong> Lists messages within the selected folder showing From, Subject, and Date. If preview is enabled, the snippet text is also read aloud.</li>
+    <li><strong>Menu Bar (Alt key):</strong> Organized main menus (<strong>File</strong>, <strong>Account</strong>, <strong>Email</strong>, <strong>View</strong>, <strong>Settings</strong>, and <strong>Help</strong>).</li>
 </ol>
-<p><strong>Important:</strong> At the end of 2FA setup, GitHub provides one-time <em>recovery codes</em>. Be sure to store them in a safe place in case you change computers or lose your key.</p>
 
-<h3>2. Daily Usage and Dialog Controls</h3>
-<p>Once configured, opening <em>Tools &gt; Authenticator…</em> takes you straight to the live code view. Controls appear in this Tab order:</p>
+<h3>5.1. View Menu</h3>
+
 <ul>
-  <li><strong>Verification code:</strong> A read-only field showing the current 6-digit code, which can be reviewed character by character with arrow keys.</li>
-  <li><strong>Time remaining:</strong> Live countdown showing how many seconds remain until the next code is generated (codes rotate every 30 seconds).</li>
-  <li><strong>Copy (Alt+O):</strong> Copies the current 6-digit code to the clipboard immediately with speech confirmation.</li>
-  <li><strong>Auto-send code to clipboard when refreshed (Alt+S):</strong> <em>Unchecked by default</em>. When checked, each time the 30-second period rolls over and a new code is generated, the new code is automatically copied to your clipboard and NVDA announces <em>"New verification code copied to clipboard."</em></li>
-  <li><strong>Remove key… (Alt+R):</strong> Prompts for confirmation, deletes the saved setup key from this computer, and returns the dialog to setup mode. This does not disable 2FA on your GitHub account.</li>
-  <li><strong>Close (Alt+C or Alt+K):</strong> Closes the Authenticator dialog and stops the live timer.</li>
+    <li><strong>Email view:</strong> Submenu to choose whether incoming emails open in HTML web view or classic plain text view by default. Contains <em>Plain text view</em> and <em>HTML view</em>.</li>
+    <li><strong>Font...:</strong> Changes the font family used across Engelsiz Mail windows.</li>
+    <li><strong>Font size...:</strong> Adjusts the font size.</li>
+    <li><strong>Font style...:</strong> Selects regular, bold, italic, or bold italic styling.</li>
+    <li><strong>Text color...:</strong> Changes text color inside the add-on windows.</li>
+    <li><strong>Background color...:</strong> Changes window background color.</li>
+    <li><strong>Use system colors:</strong> Adopts Windows high contrast and theme colors.</li>
+    <li><strong>Reset to default view:</strong> Restores visual styles to defaults.</li>
 </ul>
 
-<h3>3. Security and Limitations</h3>
+<h3>5.2. Settings Menu</h3>
+
 <ul>
-  <li><strong>Encrypted Storage:</strong> Your setup key is never written in plain text to <code>settings.json</code> or disk. It is encrypted and stored in the <em>Windows Credential Manager</em>, with only a reference ID kept in settings.</li>
-  <li><strong>Standard Offline TOTP:</strong> Codes are generated locally using RFC 6238 (SHA-1, 6 digits, 30-second window) based on your system clock—no internet connection is required. Ensure your Windows clock is accurate.</li>
-  <li><strong>Scope:</strong> This tool generates standard <em>Authenticator app (TOTP)</em> codes only. It does not replace SMS codes, GitHub Mobile approval prompts, or Passkeys/hardware security keys.</li>
+    <li><strong>Message count...:</strong> Sets how many emails are loaded per folder (between 1 and 100; default: 25).</li>
+    <li><strong>Draft auto-save interval...:</strong> Configures how frequently composer changes are silently synced to Gmail Drafts (1-60 seconds; default: 60 seconds).</li>
+    <li><strong>Translation...:</strong> Configures source language, target language, translation provider (Google Translate or AI Translation), and your Gemini API key.</li>
+    <li><strong>Notifications...:</strong> Configures new-email alerts, audio chimes, speech announcements, and custom sound effects.</li>
+    <li><strong>Preview:</strong> Toggles short message snippet announcements in the email list.</li>
+    <li><strong>Group conversations:</strong> Groups related email threads onto a single list item.</li>
+    <li><strong>Show email content as is:</strong> When off (the default), images and external content in emails are hidden, so opening an email does not send a tracking request to the sender. When on, images and formatting are loaded from the internet. Scripts and frames are blocked in both cases.</li>
+    <li><strong>Deletion:</strong> Configures confirmation dialogs prior to moving items to Trash or permanently purging.</li>
+    <li><strong>Automatically save sent recipients:</strong> Saves outgoing email addresses into your local contact history.</li>
+    <li><strong>Close add-on with Escape key:</strong> Enables or disables closing the main window with the Escape key.</li>
+    <li><strong>Import/Export...:</strong> Backs up or restores account settings and history via a single ZIP archive.</li>
+    <li><strong>Reset local database...:</strong> Clears the local SQLite cache and rebuilds message indexes from the server.</li>
 </ul>
 
-<h2 id="shortcuts">Keyboard Shortcuts Summary</h2>
+<h2 id="kisayollar">6. Keyboard Shortcuts</h2>
 
 <table>
-  <thead>
-    <tr>
-      <th>Shortcut Key</th>
-      <th>Function and Description</th>
-      <th>Context</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>NVDA + G</strong></td>
-      <td>Opens or focuses the GitHub add-on</td>
-      <td>Global (Everywhere)</td>
-    </tr>
-    <tr>
-      <td><strong>Alt + M</strong></td>
-      <td>Opens the main menu</td>
-      <td>Main Window</td>
-    </tr>
-    <tr>
-      <td><strong>Alt + K (or Alt + C)</strong></td>
-      <td>Safely closes the active dialog</td>
-      <td>All Windows</td>
-    </tr>
-    <tr>
-      <td><strong>F5</strong></td>
-      <td>Refreshes repositories, folder contents, commits, issues, releases, or notifications from GitHub</td>
-      <td>Main Window / Issues / Releases / Notifications / Pull Requests / Commit History</td>
-    </tr>
-    <tr>
-      <td><strong>Tab / Shift + Tab</strong></td>
-      <td>Navigates between panes and controls</td>
-      <td>All Windows</td>
-    </tr>
-    <tr>
-      <td><strong>Right Arrow / Left Arrow</strong></td>
-      <td>Expands or collapses My Repositories, Forked Repositories, and Starred Repositories categories</td>
-      <td>Repositories Tree</td>
-    </tr>
-    <tr>
-      <td><strong>Enter</strong></td>
-      <td>Enters folder / Views file / Opens notification or detail</td>
-      <td>Lists and Trees</td>
-    </tr>
-    <tr>
-      <td><strong>Backspace</strong></td>
-      <td>Navigates up to the parent directory</td>
-      <td>Contents List</td>
-    </tr>
-    <tr>
-      <td><strong>Ctrl + F</strong></td>
-      <td>Focuses repository search box</td>
-      <td>Main Window</td>
-    </tr>
-    <tr>
-      <td><strong>Ctrl + B</strong></td>
-      <td>Focuses branch selection dropdown</td>
-      <td>Main Window</td>
-    </tr>
-    <tr>
-      <td><strong>Ctrl + Shift + N</strong></td>
-      <td>Opens new repository creation dialog</td>
-      <td>Main Window</td>
-    </tr>
-    <tr>
-      <td><strong>Ctrl + E</strong></td>
-      <td>Edits selected file directly inside the add-on</td>
-      <td>Contents List / File Viewer</td>
-    </tr>
-    <tr>
-      <td><strong>Ctrl + S</strong></td>
-      <td>Downloads selected file / folder (as ZIP) or saves editor changes</td>
-      <td>Contents List / File Editor</td>
-    </tr>
-    <tr>
-      <td><strong>Ctrl + N</strong></td>
-      <td>Creates a new file (or PR / Issue / Release in sub-dialogs)</td>
-      <td>Main Window / Contents / PRs / Issues / Releases</td>
-    </tr>
-    <tr>
-      <td><strong>Ctrl + U</strong></td>
-      <td>Uploads selected file or multiple files from computer to current folder</td>
-      <td>Main Window / Contents List</td>
-    </tr>
-    <tr>
-      <td><strong>Ctrl + Shift + U</strong></td>
-      <td>Uploads an entire folder with all nested files to repository</td>
-      <td>Main Window / Contents List</td>
-    </tr>
-    <tr>
-      <td><strong>F2</strong></td>
-      <td>Renames or moves selected file or folder to another path</td>
-      <td>Contents List</td>
-    </tr>
-    <tr>
-      <td><strong>Ctrl + Shift + C</strong></td>
-      <td>Copies selected file or folder to another path in repository</td>
-      <td>Contents List</td>
-    </tr>
-    <tr>
-      <td><strong>Delete</strong></td>
-      <td>Deletes selected file from repository</td>
-      <td>Contents List</td>
-    </tr>
-    <tr>
-      <td><strong>Ctrl + H</strong></td>
-      <td>Opens Commit history and code diffs hub</td>
-      <td>Main Window</td>
-    </tr>
-    <tr>
-      <td><strong>Ctrl + P</strong></td>
-      <td>Opens Pull Requests hub</td>
-      <td>Main Window</td>
-    </tr>
-    <tr>
-      <td><strong>Ctrl + I</strong></td>
-      <td>Opens Issues hub</td>
-      <td>Main Window</td>
-    </tr>
-    <tr>
-      <td><strong>Ctrl + Shift + I</strong></td>
-      <td>Opens New Issue dialog directly</td>
-      <td>Main Window</td>
-    </tr>
-    <tr>
-      <td><strong>Ctrl + R</strong></td>
-      <td>Opens Releases hub</td>
-      <td>Main Window</td>
-    </tr>
-    <tr>
-      <td><strong>Ctrl + Shift + R</strong></td>
-      <td>Opens New Release publishing dialog directly</td>
-      <td>Main Window</td>
-    </tr>
-    <tr>
-      <td><strong>Ctrl + Shift + S</strong></td>
-      <td>Opens NVDA Add-on Store submission dialog for selected repository</td>
-      <td>Main Window / Repositories Tree</td>
-    </tr>
-    <tr>
-      <td><strong>Ctrl + Shift + B</strong></td>
-      <td>Opens GitHub notifications</td>
-      <td>Main Window</td>
-    </tr>
-    <tr>
-      <td><strong>Ctrl + Shift + F</strong></td>
-      <td>Opens Global GitHub repository search and exploration</td>
-      <td>Main Window</td>
-    </tr>
-    <tr>
-      <td><strong>Ctrl + Shift + C</strong></td>
-      <td>Copies selected issue's GitHub web link to clipboard</td>
-      <td>Issues List</td>
-    </tr>
-    <tr>
-      <td><strong>Ctrl + I</strong></td>
-      <td>Opens issues list for selected repository</td>
-      <td>Explore Repositories Window</td>
-    </tr>
-    <tr>
-      <td><strong>Applications (or Shift + F10)</strong></td>
-      <td>Opens context-specific menu for selected repository, branch, file, issue, or search result</td>
-      <td>Repositories Tree / Contents List / Issues List / Explore Repositories</td>
-    </tr>
-    <tr>
-      <td><strong>Space</strong></td>
-      <td>Marks selected notification as read</td>
-      <td>Notifications List</td>
-    </tr>
-    <tr>
-      <td><strong>Escape</strong></td>
-      <td>Clears search box or closes sub-dialogs safely</td>
-      <td>Search Box / Sub-Dialogs</td>
-    </tr>
-  </tbody>
+    <caption>Essential and Advanced Keyboard Shortcuts</caption>
+    <thead>
+        <tr>
+            <th>Shortcut</th>
+            <th>Location</th>
+            <th>Function</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><kbd>NVDA</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd></td>
+            <td>Everywhere</td>
+            <td>Opens the Engelsiz Mail main window or brings it to the foreground.</td>
+        </tr>
+        <tr>
+            <td><kbd>Ctrl</kbd> + <kbd>N</kbd></td>
+            <td>Main Window</td>
+            <td>Opens a new compose window.</td>
+        </tr>
+        <tr>
+            <td><kbd>Enter</kbd></td>
+            <td>Email List</td>
+            <td>Opens the selected email in the reader; if in Drafts, opens it in compose mode.</td>
+        </tr>
+        <tr>
+            <td><kbd>F7</kbd></td>
+            <td>Email Reader</td>
+            <td>Instantly toggles between rich HTML view and plain text view.</td>
+        </tr>
+        <tr>
+            <td><kbd>Ctrl</kbd> + <kbd>R</kbd></td>
+            <td>Email List / Reader</td>
+            <td>Replies to the focused email.</td>
+        </tr>
+        <tr>
+            <td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd></td>
+            <td>Email List / Reader</td>
+            <td>Forwards the focused email.</td>
+        </tr>
+        <tr>
+            <td><kbd>Ctrl</kbd> + <kbd>B</kbd></td>
+            <td>Compose Message Body</td>
+            <td>Toggles bold formatting on the selected text or for upcoming text.</td>
+        </tr>
+        <tr>
+            <td><kbd>Ctrl</kbd> + <kbd>I</kbd></td>
+            <td>Compose Message Body</td>
+            <td>Toggles italic formatting on the selected text or for upcoming text.</td>
+        </tr>
+        <tr>
+            <td><kbd>Ctrl</kbd> + <kbd>U</kbd></td>
+            <td>Compose Message Body</td>
+            <td>Toggles underline formatting on the selected text or for upcoming text.</td>
+        </tr>
+        <tr>
+            <td><kbd>Ctrl</kbd> + <kbd>L</kbd></td>
+            <td>Compose Message Body</td>
+            <td>Aligns selected lines or current paragraph to the left.</td>
+        </tr>
+        <tr>
+            <td><kbd>Ctrl</kbd> + <kbd>E</kbd></td>
+            <td>Compose Message Body</td>
+            <td>Centers selected lines or current paragraph.</td>
+        </tr>
+        <tr>
+            <td><kbd>Ctrl</kbd> + <kbd>R</kbd></td>
+            <td>Compose Message Body</td>
+            <td>Aligns selected lines or current paragraph to the right.</td>
+        </tr>
+        <tr>
+            <td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>1</kbd> ... <kbd>6</kbd></td>
+            <td>Compose Message Body</td>
+            <td>Converts current line to Heading 1 through Heading 6.</td>
+        </tr>
+        <tr>
+            <td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>0</kbd></td>
+            <td>Compose Message Body</td>
+            <td>Clears heading formatting and reverts line to normal paragraph.</td>
+        </tr>
+        <tr>
+            <td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd></td>
+            <td>Compose Message Body</td>
+            <td>Cycles selected lines through bulleted list, numbered list, or normal text.</td>
+        </tr>
+        <tr>
+            <td><kbd>Ctrl</kbd> + <kbd>K</kbd></td>
+            <td>Compose Message Body</td>
+            <td>Opens the dialog to insert a new link or edit/remove an existing link.</td>
+        </tr>
+        <tr>
+            <td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd></td>
+            <td>Compose Message Body</td>
+            <td>Opens the table creation dialog with customizable rows and columns.</td>
+        </tr>
+        <tr>
+            <td><kbd>Ctrl</kbd> + <kbd>V</kbd></td>
+            <td>Compose Message Body</td>
+            <td>Pastes clipboard image (with description prompt), spreadsheet table, or plain text.</td>
+        </tr>
+        <tr>
+            <td><kbd>Shift</kbd> + <kbd>F10</kbd> or <kbd>Applications Key</kbd></td>
+            <td>Compose Message Body</td>
+            <td>Opens the context menu containing table, link, font formatting, and clipboard options.</td>
+        </tr>
+        <tr>
+            <td><kbd>Ctrl</kbd> + <kbd>Enter</kbd></td>
+            <td>Compose Window</td>
+            <td>Sends the composed email to recipients.</td>
+        </tr>
+        <tr>
+            <td><kbd>Ctrl</kbd> + <kbd>F</kbd></td>
+            <td>Main Window</td>
+            <td>Opens the search dialog across emails.</td>
+        </tr>
+        <tr>
+            <td><kbd>Ctrl</kbd> + <kbd>S</kbd></td>
+            <td>Main Window</td>
+            <td>Saves the focused email to disk as EML or TXT.</td>
+        </tr>
+        <tr>
+            <td><kbd>Ctrl</kbd> + <kbd>O</kbd></td>
+            <td>Main Window</td>
+            <td>Uploads an EML file from disk to your Gmail account.</td>
+        </tr>
+        <tr>
+            <td><kbd>F5</kbd></td>
+            <td>Main Window</td>
+            <td>Refreshes the current folder and message list from the server.</td>
+        </tr>
+        <tr>
+            <td><kbd>F9</kbd></td>
+            <td>Main Window</td>
+            <td>Performs comprehensive network and server connection diagnostics.</td>
+        </tr>
+        <tr>
+            <td><kbd>Delete</kbd></td>
+            <td>Email List</td>
+            <td>Moves selected email to Trash.</td>
+        </tr>
+        <tr>
+            <td><kbd>Shift</kbd> + <kbd>Delete</kbd></td>
+            <td>Email List</td>
+            <td>Permanently deletes selected email.</td>
+        </tr>
+        <tr>
+            <td><kbd>Esc</kbd></td>
+            <td>All Windows</td>
+            <td>Safely closes the current dialog or returns up one level in the main window.</td>
+        </tr>
+    </tbody>
 </table>
 
-<div class="license-box" role="region" aria-label="Copyright and License Notice">
-  <h2 id="license">Copyright and License</h2>
-  <p>Developed by Mehmet Aykurt.</p>
-  <p><strong>Copyright &copy; 2026 Mehmet Aykurt &lt;m.aykurt38@gmail.com&gt;. All rights reserved.</strong></p>
+<h2 id="klasorler">7. Folders and Email Reading Operations</h2>
+
+<p>The folders pane gives quick access to Gmail system folders (Inbox, All Mail, Sent Mail, Drafts, Trash, Spam) and custom labels. While navigating with arrow keys, NVDA reports the total and unread count for each folder.</p>
+
+<h3>7.1. Email Reading and HTML View</h3>
+
+<p>Pressing <kbd>Enter</kbd> on a message opens the reader dialog. The header fields (From, To, Cc, Date, Subject, Attachments count) precede the message body.</p>
+
+<p><strong>HTML Web View and NVDA Browse Mode:</strong> Messages can now be read in their original rich layout just like a web page. NVDA automatically switches into virtual buffer (browse mode), allowing quick navigation via single-letter keys: <kbd>H</kbd> for headings, <kbd>T</kbd> for tables, <kbd>L</kbd> for lists, and <kbd>K</kbd> for hyperlinks.</p>
+
+<p><strong><kbd>F7</kbd> Rapid View Toggle:</strong> Pressing <kbd>F7</kbd> inside the reader instantly flips between HTML web view and clean plain text view. NVDA announces <em>"Switched to HTML view"</em> or <em>"Switched to plain text view"</em>. Your preference is remembered across subsequent reads.</p>
+
+<p><strong>External Link Security:</strong> Clicking or pressing Enter on hyperlinks inside the HTML view opens the destination securely inside your default Windows internet browser, never inside the add-on window. Only <code>http</code>, <code>https</code>, and <code>mailto</code> links are opened.</p>
+
+<p><strong>Links in the Plain Text View (<kbd>L</kbd>, <kbd>T</kbd>, <kbd>C</kbd>):</strong> In the plain text view, links appear as ordinary text, and pressing <kbd>Enter</kbd> or clicking on a link does nothing. Use these keys instead: <kbd>L</kbd> moves to the next link and <kbd>Shift+L</kbd> to the previous one, and the address is read aloud. While the cursor is on a link, press <kbd>T</kbd> to open it in your default Windows internet browser, or <kbd>C</kbd> to copy its address to the clipboard. These keys open only <code>http</code> and <code>https</code> links.</p>
+
+<p><strong>Show email content as is:</strong> You can control how images and external content in emails are handled from the Settings menu with the <em>Show email content as is</em> option. When it is off (the default), images, external styles, and similar content are hidden, so opening an email never sends a tracking request to the sender. When it is on, images and formatting are loaded from the internet as the sender designed them. Scripts, frames, and forms are blocked in both cases. The setting applies the next time you open an email.</p>
+
+<h2 id="eposta-yazma">8. Composing Email, Formatting, Alignment, Headings, Lists, Images, and Tables</h2>
+
+<p>Press <kbd>Ctrl + N</kbd> or choose <em>File &gt; New email</em> from the menu to open the compose window.</p>
+
+<p>The window contains To, Cc (<kbd>Alt+B</kbd>), Bcc (<kbd>Alt+G</kbd>), Subject, Message body, and Attachments fields, traversed with the <kbd>Tab</kbd> key.</p>
+
+<h3>8.1. Rich Text and Character Formatting</h3>
+
+<p>While typing, you never encounter raw HTML markup (`&lt;b&gt;`, `&lt;i&gt;`, etc.). The text editor behaves just like Microsoft Word:</p>
+
+<ul>
+    <li><strong>Bold Text (<kbd>Ctrl+B</kbd>):</strong> Select text and press <kbd>Ctrl+B</kbd> to toggle bold; NVDA announces the change. Pressing without selection sets the mode for upcoming text.</li>
+    <li><strong>Italic Text (<kbd>Ctrl+I</kbd>):</strong> Applies or removes italic formatting.</li>
+    <li><strong>Underline Text (<kbd>Ctrl+U</kbd>):</strong> Applies or removes underline formatting.</li>
+    <li><strong>Format Inspection (<kbd>NVDA+F</kbd>):</strong> Pressing <kbd>NVDA+F</kbd> on any word announces its exact font style, bold, italic, or underline status.</li>
+</ul>
+
+<h3>8.2. Hyperlink Insertion, Editing, and Removal (<kbd>Ctrl+K</kbd>)</h3>
+
+<p>To insert a hyperlink:</p>
+<ol>
+    <li>Select text (or place the cursor anywhere) and press <kbd>Ctrl+K</kbd>.</li>
+    <li>Fill in the <strong>Display text</strong> and <strong>Web address (URL)</strong> fields, then press <kbd>Enter</kbd>.</li>
+    <li>Only the human-readable text appears in the editor; no raw HTML is exposed.</li>
+    <li><strong>Editing and Inspecting Links:</strong> Pressing <kbd>Ctrl+K</kbd> while the cursor is inside an existing link opens the dialog in <em>"Edit Link"</em> mode with the URL pre-populated. Pressing <kbd>Tab</kbd> brings you directly to the <strong>"Remove Link"</strong> button to revert it back to normal text with one tap.</li>
+</ol>
+
+<h3>8.3. Clipboard Image Pasting (<kbd>Ctrl+V</kbd>)</h3>
+
+<p>You no longer need to browse through file dialogs to embed images in your message:</p>
+<ol>
+    <li>Copy an image from a web browser (via right-click <em>Copy Image</em>), Paint, take a screenshot (<kbd>PrintScreen</kbd>), or copy an image file (PNG, JPG, JPEG, GIF, BMP, WEBP) from File Explorer with <kbd>Ctrl+C</kbd>.</li>
+    <li>Place your cursor where the image belongs in Engelsiz Mail and press <kbd>Ctrl+V</kbd>.</li>
+    <li>The system detects the image on the clipboard and displays the <strong>"Image Description"</strong> dialog.</li>
+    <li>Enter an accessible description (e.g. <em>Book Cover</em>, <em>School Yard</em>) for screen readers and press <kbd>Enter</kbd> (leaving it blank assigns a default label).</li>
+    <li>A clean inline placeholder appears at the cursor: <code>[Image: Book Cover]</code>.</li>
+    <li>When sent, the image is embedded directly into the email body as an inline MIME attachment (CID), rendered seamlessly on the recipient's screen.</li>
+</ol>
+
+<h3>8.4. Table Generation and Pasting</h3>
+
+<p>Engelsiz Mail supports two intuitive table workflows:</p>
+<ol>
+    <li><strong>Create Table from Scratch (<kbd>Ctrl+Shift+T</kbd> or Context Menu):</strong> Press <kbd>Ctrl+Shift+T</kbd> (or press the Applications key and choose <em>Insert Table...</em>). Specify row count, column count, and whether to include a header row. A clean, screen-reader-friendly template is placed at your cursor:
+    <pre><code>[Table Start]
+| Header 1 | Header 2 |
+| Cell 1   | Cell 2   |
+| Cell 3   | Cell 4   |
+[Table End]</code></pre>
+    You can freely navigate and edit cells using arrow keys or add new rows.</li>
+    <li><strong>Paste Table from Clipboard (<kbd>Ctrl+V</kbd>):</strong> When copying cells from Microsoft Excel, Google Sheets, or web tables, pressing <kbd>Ctrl+V</kbd> automatically detects tabular data, converts it into an accessible table template, and NVDA announces <em>"Table pasted."</em>.</li>
+    <li><strong>Delivery:</strong> Upon dispatch, this template is translated into a fully styled, bordered HTML table for the recipient.</li>
+</ol>
+
+<h3>8.5. Text Alignment (Left, Center, Right)</h3>
+
+<p>You can quickly align selected text or the current line/paragraph with standard word processor simplicity:</p>
+
+<ul>
+    <li><strong>Align Left (<kbd>Ctrl+L</kbd>):</strong> Reverts text to standard left-aligned layout. NVDA announces <em>"Aligned left."</em>.</li>
+    <li><strong>Center (<kbd>Ctrl+E</kbd>):</strong> Centers text. Especially ideal for poetic stanzas, event announcements, or headlines. NVDA announces <em>"Centered."</em>.</li>
+    <li><strong>Align Right (<kbd>Ctrl+R</kbd>):</strong> Aligns text to the right margin. Useful for dates, signatures, or footnotes. NVDA announces <em>"Aligned right."</em>.</li>
+    <li><strong>Context Menu:</strong> For users who prefer menu navigation, an <em>"Align"</em> submenu is available in the right-click or <kbd>Applications Key</kbd> context menu.</li>
+    <li><strong>HTML Output:</strong> In the sent message, centered lines are rendered as <code>&lt;p style="text-align: center;"&gt;</code> and right-aligned lines as <code>&lt;p style="text-align: right;"&gt;</code>, ensuring perfect visual fidelity for the recipient.</li>
+</ul>
+
+<h3>8.6. Heading Levels (Heading 1 - Heading 6 and Normal Text)</h3>
+
+<p>Structure your email into hierarchical sections to make it fully accessible for screen reader users and webmail readers:</p>
+
+<ul>
+    <li><strong>Heading Shortcuts (<kbd>Ctrl+Alt+1</kbd> ... <kbd>Ctrl+Alt+6</kbd>):</strong> Promotes the current line directly to any heading level from Heading 1 (primary title) down to Heading 6. NVDA immediately announces <em>"Heading 1 applied."</em> .. <em>"Heading 6 applied."</em>. (Numpad 1..6 keys are also supported.)</li>
+    <li><strong>Revert to Normal Text (<kbd>Ctrl+Alt+0</kbd>):</strong> Clears heading styling and converts the line back to a standard paragraph. NVDA announces <em>"Normal text applied."</em>.</li>
+    <li><strong>Context Menu:</strong> All heading levels can be applied via the <em>"Headings"</em> submenu inside the editor context menu.</li>
+    <li><strong>Semantic HTML and Virtual Cursor:</strong> Sent emails are structured with standard <code>&lt;h1&gt;</code> - <code>&lt;h6&gt;</code> tags. When reading, NVDA users can instantly jump between these headings using the <kbd>H</kbd> key in browse mode. If a heading is also centered (e.g. <kbd>Ctrl+Alt+1</kbd> and <kbd>Ctrl+E</kbd>), both the heading tag and the alignment style are combined cleanly.</li>
+</ul>
+
+<h3>8.7. Creating Lists (Bulleted and Numbered Lists)</h3>
+
+<p>Convert sequential items or selected lines into formatted lists with a single keystroke:</p>
+
+<ul>
+    <li><strong>Cycling List Shortcut (<kbd>Ctrl+Shift+L</kbd>):</strong>
+        <ul>
+            <li><strong>1st Press:</strong> Converts selected lines to a bulleted list (prefixes lines with <code>• </code>). NVDA announces <em>"Bulleted list applied."</em>.</li>
+            <li><strong>2nd Press:</strong> Converts the list to a numbered list (prefixes lines with <code>1. </code>, <code>2. </code>, <code>3. </code>). NVDA announces <em>"Numbered list applied."</em>.</li>
+            <li><strong>3rd Press:</strong> Clears the list prefixes and reverts back to plain text. NVDA announces <em>"List removed."</em>.</li>
+        </ul>
+    </li>
+    <li><strong>Context Menu:</strong> Use the <em>"List"</em> submenu from the context menu to directly pick Bulleted List, Numbered List, or Remove List.</li>
+    <li><strong>Screen Reader and HTML Compatibility:</strong> While drafting, literal <code>• </code> or <code>1. </code> prefixes allow NVDA to speak bullets and numbers naturally while reading line by line. In the dispatched email, bulleted lines are rendered as <code>&lt;ul&gt;&lt;li&gt;...&lt;/li&gt;&lt;/ul&gt;</code> and numbered lines as <code>&lt;ol&gt;&lt;li&gt;...&lt;/li&gt;&lt;/ol&gt;</code>. In NVDA browse mode, recipients can jump straight to lists with <kbd>L</kbd> and navigate list items with <kbd>I</kbd>. For plain text clients, bullets and numbering remain cleanly formatted.</li>
+</ul>
+
+
+<h3>8.8. Email Translation and Proofread My Email (Spelling &amp; Punctuation)</h3>
+
+<p>Engelsiz Mail includes built-in email translation and AI-assisted proofreading so you can both understand incoming foreign emails and write clear outgoing messages.</p>
+
+<p><strong>Translation Settings (Settings &gt; Translation...):</strong></p>
+<ul>
+    <li><strong>Source language:</strong> Defaults to <strong>Auto</strong>, or you can pick a specific language.</li>
+    <li><strong>Target language:</strong> Automatically defaults to NVDA's active interface language and can be changed at any time.</li>
+    <li><strong>Translation provider:</strong> Choose <strong>Google Translate</strong> (ready to use with no setup) or <strong>AI Translation (Gemini)</strong> for more natural, context-aware translations that also fix spelling and punctuation mistakes in the source text.</li>
+    <li><strong>Gemini API key &amp; Test Connection:</strong> Shown only when <strong>AI Translation (Gemini)</strong> is selected. Enter your own Gemini API key and use <strong>Test Connection</strong> to verify it. Your key is stored encrypted on your computer using Windows DPAPI.</li>
+</ul>
+
+<p><strong>Translating Incoming and Opened Emails:</strong></p>
+<ul>
+    <li>On any email in the message list, press <kbd>Alt+C</kbd> or choose <strong>Translate Email</strong> from the context menu to translate the full message without opening it.</li>
+    <li>In the reading window (both Text and HTML views), press <kbd>Alt+C</kbd> to translate selected text, or <kbd>Alt+Shift+C</kbd> to translate the entire email (also available in the context menu).</li>
+    <li>When translation finishes in the background, focus moves directly to a read-only result box; press <kbd>Tab</kbd> for <strong>Copy</strong> and <strong>Close</strong>, or <kbd>Esc</kbd> to close.</li>
+</ul>
+
+<p><strong>Translating Outgoing Emails and Proofread My Email:</strong></p>
+<ul>
+    <li>In the compose window, use the <strong>Translate</strong> submenu in the text context menu or press <kbd>Alt+C</kbd> (selected text) / <kbd>Alt+Shift+C</kbd> (full text), pick the target language, and click <strong>Apply to Text</strong> in the result window if you want to insert the translation.</li>
+    <li><strong>Proofread My Email (Spelling &amp; Punctuation):</strong> Available via the compose context menu or <kbd>Alt+Shift+D</kbd>. Using your Gemini API key, it fixes only spelling and punctuation mistakes without changing the language or content of your email, letting you review and click <strong>Apply to Text</strong>.</li>
+</ul>
+
+<h2 id="taslaklar">9. Draft Management and Automatic Saving</h2>
+
+<p>Drafts in Engelsiz Mail are not merely kept locally; they are synchronized directly with your Gmail server account.</p>
+
+<h3>9.1. Background Draft Auto-Save</h3>
+
+<p>While drafting or editing a message, changes are silently synced to Gmail's server <strong>Drafts</strong> folder at the interval defined under <strong>Settings &gt; Draft auto-save interval...</strong> (default: 60 seconds).</p>
+
+<p>Key advantages:</p>
+<ul>
+    <li>Typing focus is completely preserved without any interruption or cursor jumps.</li>
+    <li>Your work is safeguarded against unexpected power outages, system restarts, or accidental closures.</li>
+    <li>When no modifications are made, redundant network sync requests are skipped.</li>
+</ul>
+
+<h3>9.2. Editing, Sending, and Deleting Drafts</h3>
+
+<p>Opening a draft from the Drafts folder opens the compose window with all recipients, subject, text formatting, inline images, and attachments fully restored. Sending with <kbd>Ctrl+Enter</kbd> automatically removes the obsolete draft from the server; the <strong>Delete draft</strong> button moves it directly to Trash.</p>
+
+<h2 id="arsiv">10. Archive and Move Operations</h2>
+
+<p>Selected emails can be archived with <kbd>Alt+R</kbd> or via <em>Email &gt; Send to archive</em>. Manage custom archive folders with <strong>Email &gt; Archive &gt; Manage archive folders...</strong>.</p>
+
+<p>Use the context menu (<kbd>Shift+F10</kbd>) <strong>Move</strong> action to transfer messages between any custom label or the Inbox.</p>
+
+<h2 id="ekler">11. Attachments</h2>
+
+<p>In compose, reply, and forward windows, use the <strong>Attach file</strong> button to attach local files. Single and total attachment limits are 10 MB per email.</p>
+
+<p>When an incoming message includes attachments, the reader window displays a <strong>Save attachments</strong> button, saving files into a dedicated subject-named folder inside your Downloads directory.</p>
+
+<h2 id="baglanti-denetimi">12. Check Connection (<kbd>F9</kbd>)</h2>
+
+<p>The <strong>Check connection...</strong> option on the Account menu (<kbd>F9</kbd>) tests internet reachability, Gmail IMAP/SMTP services, app password validity, and port connectivity, generating a comprehensive report to help resolve any configuration issues.</p>
+
+<h2 id="kaydet-eml">13. Saving and Opening EML Files</h2>
+
+<p>Save any selected email to disk as EML or TXT with <kbd>Ctrl+S</kbd>. Import and upload an existing EML file into your Gmail Inbox with <kbd>Ctrl+O</kbd>.</p>
+
+<h2 id="bildirim-onizleme">14. Notifications and Preview</h2>
+
+<p><strong>Preview:</strong> When turned on in Settings, navigating the email list reads the first few sentences of each message following the subject line.</p>
+
+<p><strong>Live Notifications (IMAP IDLE):</strong> Engelsiz Mail listens to your Inbox in real time in the background. Incoming emails trigger instant audio chimes and speech notifications without polling delays. You may use built-in alerts or select custom WAV audio files.</p>
+
+<h2 id="gorunum">15. Appearance Settings</h2>
+
+<p>Customize the interface typography, font sizes, styles, text colors, and window backgrounds via the View menu. Full support for Windows High Contrast and system themes ensures accessibility for low-vision users.</p>
+
+<h2 id="oneri-gorus">16. Sending Suggestions and Feedback</h2>
+
+<p>Under the Help menu, use <strong>Send suggestions and feedback...</strong> to send feature requests, thoughts, bug reports, or appreciations directly to the developer Mehmet Aykurt.</p>
+<p>To quickly review all keyboard shortcuts, use <strong>Help &gt; Add-on shortcuts</strong> (<a href="kisayollar.html">Add-on Shortcuts</a>).</p>
+<p>You can also use <strong>Help &gt; Check for updates...</strong> whenever you want to check for new or interim releases; if an update is available, you can review what's new and use the <strong>Download</strong> or <strong>Copy Link</strong> buttons.</p>
+
+<h2 id="kisayol-degistirme">17. Customizing the Opening Shortcut</h2>
+
+<p>To change the default <kbd>NVDA + Shift + M</kbd> shortcut:</p>
+<ol>
+    <li>Open NVDA Menu &gt; Preferences &gt; <strong>Input Gestures</strong>.</li>
+    <li>Expand the <strong>Engelsiz Mail</strong> category.</li>
+    <li>Select <em>"Opens Engelsiz Mail main window"</em>, click <strong>Add</strong>, and press your preferred key combination.</li>
+</ol>
+
+<h2 id="sinirlar">18. Known Limitations and Important Notes</h2>
+
+<ul>
+    <li>Engelsiz Mail connects via the Gmail infrastructure; 2-Step Verification and an App Password are required on your Google account.</li>
+    <li>Single and cumulative attachment sizes are capped at 10 MB.</li>
+    <li>If internet connectivity drops, background notifications pause and reconnect automatically once connection is restored.</li>
+</ul>
+
+<h2 id="iletisim">19. License, Contact, and Developer Information</h2>
+
+<div class="license-box">
+<p><strong>Engelsiz Mail NVDA Add-on</strong><br>
+Copyright &copy; 2026 Mehmet Aykurt.<br>
+This software is distributed under the terms of the <strong>GNU General Public License (GPLv2)</strong> version 2.0 or later as published by the Free Software Foundation.</p>
+
+<p><strong>Developer Contact Information:</strong><br>
+Developer: Mehmet Aykurt<br>
+Website: <a href="https://mehmetaykurt.com.tr">https://mehmetaykurt.com.tr</a><br>
+Email: <a href="mailto:m.aykurt38@gmail.com">m.aykurt38@gmail.com</a><br>
+Telegram: <a href="https://t.me/mehmetaykurt">@mehmetaykurt</a><br>
+Source Code Repository: <a href="https://github.com/MehmetAykurt/engelsiz-mail">https://github.com/MehmetAykurt/engelsiz-mail</a></p>
 </div>
 
 </main>
