@@ -1,46 +1,46 @@
-# GitHub İçin NVDA Entegrasyonu
+# NVDA Integration for GitHub
 
-Dünyanın en büyük kod ve dosya barındırma platformu olan GitHub'ın web sitesindeki karmaşık, dağınık ve ekran okuyucuyla takibi zor olan yapısını tamamen ortadan kaldırarak görme engelli kullanıcılara kusursuz bir masaüstü deneyimi sunar.
-
----
-
-## Eklentinin Sunduğu Özellikler
-
-- Hesaba Güvenli Bağlanma
-- Depo Yönetimi
-- Depo İstatistikleri ve Sürüm İndirilme Sayıları
-- Çatallanan Depoları Görüntüleme
-- Yıldızlanan Depoları Görüntüleme
-- Çalışma Dalları Yönetimi
-- Dosya ve Klasör İşlemleri
-- Erişilebilir Dahili Dosya Düzenleyici
-- İşleme Geçmişi ve Değişiklik İnceleme
-- Çekme İstekleri ve Kod Birleştirme
-- Sorun, Hata ve Görev Takibi
-- Sürümler ve Kurulum Paketi Dağıtımı
-- NVDA Eklenti Mağazası'na Eklenti Gönder
-- Bildirim Merkezi
-- Açık Kaynak Projeleri Keşfetme ve Arama
-- İki Aşamalı Kimlik Doğrulayıcı (2FA / TOTP)
+Completely eliminates the complex, cluttered, and hard-to-navigate web interface of GitHub—the world's largest code and file hosting platform—to deliver a seamless desktop experience for blind and visually impaired users.
 
 ---
 
-## Kullanım
+## Features
 
-Eklenti arayüzüne aşağıdaki yöntemlerle hızlıca erişebilirsiniz:
-- **Kısayol Tuşu:** `NVDA+G`
-- **NVDA Menüsü:** `NVDA Menüsü -> Araçlar -> GitHub`
+- Secure Account Connection
+- Repository Management
+- Repository Statistics and Release Download Counts
+- Viewing Forked Repositories
+- Viewing Starred Repositories
+- Branch Management
+- File and Folder Operations
+- Accessible Built-in File Editor
+- Commit History and Diff Review
+- Pull Requests and Code Merging
+- Issue, Bug, and Task Tracking
+- Releases and Package Distribution
+- Submit Add-on to the NVDA Add-on Store
+- Notification Center
+- Discovering and Searching Open-Source Projects
+- Two-Factor Authenticator (2FA / TOTP)
 
 ---
 
-## Geri Bildirim ve İletişim
+## Usage
 
-Görüşleriniz, hata bildirimleriniz ve eklentiye eklenmesini istediğiniz yeni özellik önerileriniz için:
-- **E-posta:** [m.aykurt38@gmail.com](mailto:m.aykurt38@gmail.com)
-- **GitHub Sorunları:** [Sorun Bildir (Issues)](https://github.com/MehmetAykurt/nvda-github/issues)
+You can quickly access the add-on interface in either of the following ways:
+- **Shortcut Key:** `NVDA+G`
+- **NVDA Menu:** `NVDA Menu -> Tools -> GitHub`
 
 ---
 
-## Lisans
+## Feedback and Contact
 
-Bu proje **GNU General Public License v2 (GPL-2.0)** ile lisanslanmıştır.
+For feedback, bug reports, and feature requests:
+- **Email:** [m.aykurt38@gmail.com](mailto:m.aykurt38@gmail.com)
+- **GitHub Issues:** [Report an Issue](https://github.com/MehmetAykurt/nvda-github/issues)
+
+---
+
+## License
+
+This project is licensed under the **GNU General Public License v2 (GPL-2.0)**.
