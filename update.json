@@ -1,6 +1,6 @@
 {
-  "surum": "2026.12.14",
-  "link": "https://github.com/MehmetAykurt/nvda-github/releases/download/2026.12.14/github-2026.12.14.nvda-addon",
-  "sha256": "bdc463105b8747af22ca261114339f982fa65fc7846233919c31cc3120876fc2",
-  "aciklama": "Depolar ağacına Depolarım, Çatallanan Depolar ve Yıldızlanan Depolar kategorileri ile Araçlar menüsüne dahili İki Aşamalı Kimlik Doğrulayıcı (2FA / TOTP) eklendi."
+  "surum": "2026.12.22",
+  "link": "https://github.com/MehmetAykurt/nvda-github/releases/download/2026.12.22/github-2026.12.22.nvda-addon",
+  "sha256": "89febc1ac2d3b481d8ec5d3b49e26a46bc758db100bad99a633cfad15a97ffec",
+  "aciklama": "Depolar için İstatistiksel Bilgiler (sürüm indirilmeleri, son 14 gün trafiği ve dil dağılımı) ile dosya/klasör yüklemede değişmeyen dosyaları otomatik atlama desteği eklendi."
 }

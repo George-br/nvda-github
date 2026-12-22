@@ -22,7 +22,7 @@ from .auth import AuthError, checkCancelled
 from .credentials import CredentialError
 from .downloader import USER_AGENT, _build_opener
 from .errors import errorMessage
-from .issue_ops import IssueDetailDialog, NewCommentDialog, addIssueComment, getIssueComments, setIssueState
+from .issue_ops import IssueDetailDialog, NewCommentDialog, getIssueComments
 from .pr_ops import PullRequestDetailDialog, getPullRequestFiles, mergePullRequest, setPullRequestState
 from .release_ops import ReleaseDetailDialog
 from .settings import SettingsError
@@ -168,7 +168,7 @@ def markNotificationRead(token, thread_id, cancel=None):
     opener = _build_opener()
 
     try:
-        with opener.open(req, timeout=30) as response:
+        with opener.open(req, timeout=30):
             pass
     except urllib.error.HTTPError as exc:
         if exc.code == 401:
@@ -198,7 +198,7 @@ def markAllNotificationsRead(token, cancel=None):
     opener = _build_opener()
 
     try:
-        with opener.open(req, timeout=30) as response:
+        with opener.open(req, timeout=30):
             pass
     except urllib.error.HTTPError as exc:
         if exc.code == 401:
@@ -473,7 +473,7 @@ class NotificationsDialog(wx.Dialog):
 
                 wx.CallAfter(on_ok)
             except Exception as err:
-                def on_err():
+                def on_err(err=err):
                     if isinstance(err, (AuthError, CredentialError, SettingsError, OSError)):
                         ui.message(errorMessage(err))
                     else:
@@ -501,7 +501,7 @@ class NotificationsDialog(wx.Dialog):
 
                 wx.CallAfter(on_ok)
             except Exception as err:
-                def on_err():
+                def on_err(err=err):
                     if isinstance(err, (AuthError, CredentialError, SettingsError, OSError)):
                         ui.message(errorMessage(err))
                     else:
@@ -644,7 +644,7 @@ class NotificationsDialog(wx.Dialog):
 
                                 wx.CallAfter(on_ok)
                             except Exception as err:
-                                def on_err():
+                                def on_err(err=err):
                                     if parent_dlg and not parent_dlg._closing:
                                         parent_dlg.comment_btn.Enable(True)
                                     if isinstance(err, (AuthError, CredentialError, SettingsError, OSError)):
@@ -673,7 +673,7 @@ class NotificationsDialog(wx.Dialog):
 
                                 wx.CallAfter(on_ok)
                             except Exception as err:
-                                def on_err():
+                                def on_err(err=err):
                                     if parent_dlg and not parent_dlg._closing:
                                         parent_dlg.toggle_state_btn.Enable(True)
                                     if isinstance(err, (AuthError, CredentialError, SettingsError, OSError)):
@@ -871,7 +871,7 @@ class NotificationsDialog(wx.Dialog):
                                         parent_dlg._onClose()
                                 wx.CallAfter(on_ok)
                             except Exception as err:
-                                def on_err():
+                                def on_err(err=err):
                                     if parent_dlg and not parent_dlg._closing:
                                         parent_dlg.comment_btn.Enable(True)
                                     if isinstance(err, (AuthError, CredentialError, SettingsError, OSError)):
@@ -910,7 +910,7 @@ class NotificationsDialog(wx.Dialog):
 
                                 wx.CallAfter(on_merge_ok)
                             except Exception as err:
-                                def on_merge_err():
+                                def on_merge_err(err=err):
                                     if parent_dlg and not parent_dlg._closing:
                                         parent_dlg.merge_btn.Enable(True)
                                     if isinstance(err, (AuthError, CredentialError, SettingsError, OSError)):
@@ -943,7 +943,7 @@ class NotificationsDialog(wx.Dialog):
 
                                 wx.CallAfter(on_ok)
                             except Exception as err:
-                                def on_err():
+                                def on_err(err=err):
                                     if parent_dlg and not parent_dlg._closing:
                                         parent_dlg.toggle_state_btn.Enable(True)
                                     if isinstance(err, (AuthError, CredentialError, SettingsError, OSError)):

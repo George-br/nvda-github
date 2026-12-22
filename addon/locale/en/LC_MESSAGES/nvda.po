@@ -2012,3 +2012,120 @@ msgstr "The authenticator key could not be removed."
 
 msgid "Authenticator key removed."
 msgstr "Authenticator key removed."
+
+msgid "  • %s: %d downloads"
+msgstr "  • %s: %d downloads"
+
+msgid "  • %s: %d views (%d unique)"
+msgstr "  • %s: %d views (%d unique)"
+
+msgid "&Refresh"
+msgstr "&Refresh"
+
+msgid "- %s [%s]: %d downloads"
+msgstr "- %s [%s]: %d downloads"
+
+msgid "All Releases (Newest to Oldest)"
+msgstr "All Releases (Newest to Oldest)"
+
+msgid "C&opy statistics"
+msgstr "C&opy statistics"
+
+msgid "Clones: %d total (%d unique cloners)"
+msgstr "Clones: %d total (%d unique cloners)"
+
+msgid "Could not copy to clipboard."
+msgstr "Could not copy to clipboard."
+
+msgid "Could not load repository statistics: %s"
+msgstr "Could not load repository statistics: %s"
+
+msgid "Created: %s"
+msgstr "Created: %s"
+
+msgid "Forks: %d"
+msgstr "Forks: %d"
+
+msgid "General Overview"
+msgstr "General Overview"
+
+msgid "Language Breakdown"
+msgstr "Language Breakdown"
+
+msgid "Last 14 Days Traffic"
+msgstr "Last 14 Days Traffic"
+
+msgid "Last updated: %s"
+msgstr "Last updated: %s"
+
+msgid "Latest release: %s (%s) — %d downloads"
+msgstr "Latest release: %s (%s) — %d downloads"
+
+msgid "Loading repository statistics…"
+msgstr "Loading repository statistics…"
+
+msgid "No changes detected. All %d files in folder '%s' are already up to date on GitHub."
+msgstr "No changes detected. All %d files in folder '%s' are already up to date on GitHub."
+
+msgid "No changes detected. All %d selected files are already up to date on GitHub."
+msgstr "No changes detected. All %d selected files are already up to date on GitHub."
+
+msgid "No changes detected. File '%s' is already up to date on GitHub."
+msgstr "No changes detected. File '%s' is already up to date on GitHub."
+
+msgid "No language data available."
+msgstr "No language data available."
+
+msgid "No published releases found in this repository."
+msgstr "No published releases found in this repository."
+
+msgid "Open issues: %d"
+msgstr "Open issues: %d"
+
+msgid "Release Downloads"
+msgstr "Release Downloads"
+
+msgid "Repository size: %s"
+msgstr "Repository size: %s"
+
+msgid "Repository statistics"
+msgstr "Repository statistics"
+
+msgid "Repository statistics copied to clipboard."
+msgstr "Repository statistics copied to clipboard."
+
+msgid "Repository statistics loaded."
+msgstr "Repository statistics loaded."
+
+msgid "Repository statistics — %s"
+msgstr "Repository statistics — %s"
+
+msgid "Stars: %d"
+msgstr "Stars: %d"
+
+msgid "Stat&istics…"
+msgstr "Stat&istics…"
+
+msgid "Top referrers:"
+msgstr "Top referrers:"
+
+msgid "Total downloads across all releases: %d"
+msgstr "Total downloads across all releases: %d"
+
+msgid "Total releases: %d"
+msgstr "Total releases: %d"
+
+msgid "Traffic statistics are only available for repositories where you have push access."
+msgstr "Traffic statistics are only available for repositories where you have push access."
+
+msgid "Upload complete. %d files uploaded, %d unchanged files skipped in: %s."
+msgstr "Upload complete. %d files uploaded, %d unchanged files skipped in: %s."
+
+msgid "Upload complete. Folder '%s': %d files uploaded, %d unchanged files skipped in: %s."
+msgstr "Upload complete. Folder '%s': %d files uploaded, %d unchanged files skipped in: %s."
+
+msgid "Views: %d total (%d unique visitors)"
+msgstr "Views: %d total (%d unique visitors)"
+
+msgid "Watchers (subscribers): %d"
+msgstr "Watchers (subscribers): %d"

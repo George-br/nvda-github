@@ -20,7 +20,7 @@ import wx
 
 from .auth import AuthError, checkCancelled
 from .credentials import CredentialError
-from .downloader import USER_AGENT, _build_opener, computeReleaseAssetSha256, downloadFile, downloadReleaseAsset
+from .downloader import USER_AGENT, _build_opener, computeReleaseAssetSha256, downloadReleaseAsset
 from .errors import errorMessage
 from .settings import SettingsError
 
@@ -612,7 +612,7 @@ class ReleaseDetailDialog(wx.Dialog):
 
                 wx.CallAfter(on_success)
             except Exception as err:
-                def on_error():
+                def on_error(err=err):
                     if self._closing or not self:
                         return
                     if isinstance(err, (AuthError, CredentialError, SettingsError, OSError)):
@@ -1097,7 +1097,7 @@ class ReleasesDialog(wx.Dialog):
 
                 wx.CallAfter(on_ok)
             except Exception as err:
-                def on_err():
+                def on_err(err=err):
                     if isinstance(err, (AuthError, CredentialError, SettingsError, OSError)):
                         ui.message(errorMessage(err))
                     else:
@@ -1135,7 +1135,7 @@ class ReleasesDialog(wx.Dialog):
 
                 wx.CallAfter(on_ok)
             except Exception as err:
-                def on_err():
+                def on_err(err=err):
                     if isinstance(err, (AuthError, CredentialError, SettingsError, OSError)):
                         ui.message(errorMessage(err))
                     else:

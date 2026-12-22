@@ -446,7 +446,7 @@ class CommitsDialog(wx.Dialog):
 
                 wx.CallAfter(show_detail)
             except Exception as e:
-                def on_err():
+                def on_err(e=e):
                     if self._closing or not self:
                         return
                     if isinstance(e, (AuthError, CredentialError, SettingsError, OSError)):

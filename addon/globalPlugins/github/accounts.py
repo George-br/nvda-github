@@ -17,13 +17,14 @@ from .downloader import (
     downloadReleaseAsset,
     downloadRepositoryZip,
 )
-from .file_ops import createOrUpdateFile, deleteFile, getFileSha, getRawFileContent
+from .file_ops import createOrUpdateFile, deleteFile, getBranchTreeShas, getFileSha, getRawFileContent
 from .issue_ops import addIssueComment, createIssue, getIssueComments, getIssueTemplates, listIssues, setIssueState
 from .notification_ops import fetchResource, listNotifications, markAllNotificationsRead, markNotificationRead
 from .pr_ops import createPullRequest, getPullRequest, getPullRequestFiles, listPullRequests, mergePullRequest, setPullRequestState
 from .release_ops import createRelease, deleteRelease, listReleases, updateRelease, uploadReleaseAsset
 from .repo_ops import createBranch, createRepository, deleteBranch, deleteRepository, listBranches, updateRepository
 from .search_ops import forkRepository, isRepoStarred, searchRepositories, starRepository
+from .stats_ops import fetchRepositoryStatistics
 from .totp_ops import generateTotp, parseTotpSecret
 from .viewer import fetchFileContent
 
@@ -235,6 +236,18 @@ class AccountService:
         return self._runWithToken(
             cancel,
             lambda bundle: getFileSha(bundle["access_token"], fullName, filePath, cancel=cancel, ref=ref),
+        )
+
+    def getBranchTreeShas(self, fullName, branch=None, cancel=None):
+        return self._runWithToken(
+            cancel,
+            lambda bundle: getBranchTreeShas(bundle["access_token"], fullName, branch=branch, cancel=cancel),
+        )
+
+    def loadRepositoryStatistics(self, fullName, cancel=None):
+        return self._runWithToken(
+            cancel,
+            lambda bundle: fetchRepositoryStatistics(bundle["access_token"], fullName, cancel=cancel),
         )
 
     def loadBranches(self, fullName, cancel=None):

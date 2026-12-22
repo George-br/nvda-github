@@ -824,7 +824,7 @@ class PullRequestsDialog(wx.Dialog):
 
                             wx.CallAfter(on_comment_ok)
                         except Exception as err:
-                            def on_comment_err():
+                            def on_comment_err(err=err):
                                 if parent_dlg and not parent_dlg._closing:
                                     parent_dlg.comment_btn.Enable(True)
                                 if isinstance(err, (AuthError, CredentialError, SettingsError, OSError)):
@@ -864,7 +864,7 @@ class PullRequestsDialog(wx.Dialog):
 
                             wx.CallAfter(on_merge_ok)
                         except Exception as err:
-                            def on_merge_err():
+                            def on_merge_err(err=err):
                                 if parent_dlg and not parent_dlg._closing:
                                     parent_dlg.merge_btn.Enable(True)
                                 if isinstance(err, (AuthError, CredentialError, SettingsError, OSError)):
@@ -899,7 +899,7 @@ class PullRequestsDialog(wx.Dialog):
 
                             wx.CallAfter(on_state_ok)
                         except Exception as err:
-                            def on_state_err():
+                            def on_state_err(err=err):
                                 if parent_dlg and not parent_dlg._closing:
                                     parent_dlg.toggle_state_btn.Enable(True)
                                 if isinstance(err, (AuthError, CredentialError, SettingsError, OSError)):
@@ -990,7 +990,7 @@ class PullRequestsDialog(wx.Dialog):
 
                         wx.CallAfter(on_created)
                     except Exception as err:
-                        def on_create_err():
+                        def on_create_err(err=err):
                             if isinstance(err, (AuthError, CredentialError, SettingsError, OSError)):
                                 self._setStatus(errorMessage(err))
                                 ui.message(errorMessage(err))

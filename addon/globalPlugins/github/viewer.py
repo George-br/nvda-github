@@ -7,7 +7,6 @@
 import addonHandler
 addonHandler.initTranslation()
 
-import os
 import re
 import socket
 import urllib.error

@@ -8,6 +8,7 @@ import addonHandler
 addonHandler.initTranslation()
 
 import base64
+import hashlib
 import json
 import os
 import re
@@ -28,6 +29,66 @@ from .errors import errorMessage
 def _check_cancelled(cancel):
     if cancel is not None:
         checkCancelled(cancel)
+
+
+def computeGitBlobSha(content_bytes):
+    """Computes the exact Git blob SHA-1 hash used by GitHub Contents and Trees APIs."""
+    if isinstance(content_bytes, str):
+        content_bytes = content_bytes.encode("utf-8")
+    header = f"blob {len(content_bytes)}\0".encode("ascii")
+    return hashlib.sha1(header + content_bytes, usedforsecurity=False).hexdigest()
+
+
+def getBranchTreeShas(token, full_name, branch=None, cancel=None):
+    """Fetches a {path: sha} map for all blobs in a branch using a single Git Trees API call.
+
+    Returns {} for empty repositories, or None if the tree is truncated or unavailable
+    (signalling the caller to fall back to per-file SHA checks).
+    """
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", full_name):
+        raise AuthError("invalid_response")
+    _check_cancelled(cancel)
+
+    ref = branch or "HEAD"
+    quoted_ref = urllib.parse.quote(ref, safe="")
+    url = f"https://api.github.com/repos/{full_name}/git/trees/{quoted_ref}?recursive=1"
+    headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": "application/vnd.github.v3+json",
+        "Authorization": f"Bearer {token}",
+    }
+    req = urllib.request.Request(url, headers=headers)
+    opener = _build_opener()
+    try:
+        with opener.open(req, timeout=30) as response:
+            data = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        if exc.code in (404, 409):
+            return {}
+        if exc.code == 401:
+            raise AuthError("unauthorized") from None
+        if exc.code in (403, 429):
+            raise AuthError("limited") from None
+        return None
+    except (urllib.error.URLError, OSError, socket.timeout, ValueError, UnicodeError):
+        return None
+
+    if not isinstance(data, dict) or data.get("truncated"):
+        return None
+    tree = data.get("tree")
+    if not isinstance(tree, list):
+        return None
+
+    result = {}
+    for item in tree:
+        if (
+            isinstance(item, dict)
+            and item.get("type") == "blob"
+            and isinstance(item.get("path"), str)
+            and isinstance(item.get("sha"), str)
+        ):
+            result[item["path"]] = item["sha"]
+    return result
 
 
 def getFileSha(token, full_name, file_path, cancel=None, ref=None):
@@ -311,6 +372,7 @@ class UploadConfirmDialog(wx.Dialog):
         self._is_cancelled = False
         self.cancel_event = threading.Event()
         self.uploaded_count = 0
+        self.skipped_count = 0
 
         if file_count > 1:
             title = _("Upload files — %s") % repo_name
@@ -418,6 +480,11 @@ class UploadConfirmDialog(wx.Dialog):
                 sha = self.known_sha if (total == 1 and self.known_sha) else self.service.getFileSha(
                     self.repo_name, target, cancel=self.cancel_event, ref=self.branch
                 )
+                local_sha = computeGitBlobSha(data)
+                if isinstance(sha, str) and sha and sha == local_sha:
+                    self.skipped_count += 1
+                    wx.CallAfter(self._onWorkerGaugeOnly, idx)
+                    continue
                 self.service.createOrUpdateFile(
                     self.repo_name, target, data, commit_msg, sha=sha, cancel=self.cancel_event, branch=self.branch
                 )
@@ -430,6 +497,11 @@ class UploadConfirmDialog(wx.Dialog):
                 wx.CallAfter(self._onWorkerCancelled)
             else:
                 wx.CallAfter(self._onWorkerFailure, error)
+
+    def _onWorkerGaugeOnly(self, current):
+        if self._is_completed or self._is_cancelled:
+            return
+        self.gauge.SetValue(current)
 
     def _onWorkerProgress(self, current, total, msg):
         if self._is_completed or self._is_cancelled:
@@ -444,7 +516,18 @@ class UploadConfirmDialog(wx.Dialog):
         self.gauge.SetValue(self.file_count)
 
         target_display = f"/{self.current_dir.strip('/')}" if self.current_dir.strip("/") else "/"
-        if self.file_count > 1:
+        if self.uploaded_count == 0 and self.skipped_count > 0:
+            if self.file_count > 1:
+                msg = _("No changes detected. All %d selected files are already up to date on GitHub.") % self.skipped_count
+            else:
+                msg = _("No changes detected. File '%s' is already up to date on GitHub.") % self.filename
+        elif self.skipped_count > 0:
+            msg = _("Upload complete. %d files uploaded, %d unchanged files skipped in: %s.") % (
+                self.uploaded_count,
+                self.skipped_count,
+                target_display,
+            )
+        elif self.file_count > 1:
             msg = _("Upload complete. %d files have been uploaded to: %s.") % (self.file_count, target_display)
         else:
             msg = _("Upload complete. File '%s' has been uploaded to: %s.") % (self.filename, target_display)
@@ -536,6 +619,7 @@ class UploadFolderConfirmDialog(wx.Dialog):
         self._is_cancelled = False
         self.cancel_event = threading.Event()
         self.uploaded_count = 0
+        self.skipped_count = 0
 
         layout = wx.BoxSizer(wx.VERTICAL)
 
@@ -609,9 +693,39 @@ class UploadFolderConfirmDialog(wx.Dialog):
     def _uploadWorker(self, commit_msg, target_dir):
         total = len(self.files_to_upload)
         try:
+            remote_tree = None
+            if hasattr(self.service, "getBranchTreeShas"):
+                try:
+                    candidate = self.service.getBranchTreeShas(
+                        self.repo_name, branch=self.branch, cancel=self.cancel_event
+                    )
+                    if isinstance(candidate, dict):
+                        remote_tree = candidate
+                except AuthError:
+                    raise
+                except Exception:
+                    remote_tree = None
+
             for idx, (abs_path, rel_path) in enumerate(self.files_to_upload, start=1):
                 if self.cancel_event.is_set():
                     raise AuthError("cancelled")
+
+                target_file_path = f"{target_dir}/{rel_path}".strip("/")
+                with open(abs_path, "rb") as f:
+                    data = f.read()
+
+                if remote_tree is not None:
+                    sha = remote_tree.get(target_file_path)
+                else:
+                    sha = self.service.getFileSha(
+                        self.repo_name, target_file_path, cancel=self.cancel_event, ref=self.branch
+                    )
+
+                local_sha = computeGitBlobSha(data)
+                if isinstance(sha, str) and sha and sha == local_sha:
+                    self.skipped_count += 1
+                    wx.CallAfter(self._onWorkerGaugeOnly, idx)
+                    continue
 
                 progress_msg = _("Uploading folder '%s' (%d of %d): %s…") % (
                     self.folder_name,
@@ -621,13 +735,6 @@ class UploadFolderConfirmDialog(wx.Dialog):
                 )
                 wx.CallAfter(self._onWorkerProgress, idx - 1, total, progress_msg)
 
-                target_file_path = f"{target_dir}/{rel_path}"
-                with open(abs_path, "rb") as f:
-                    data = f.read()
-
-                sha = self.service.getFileSha(
-                    self.repo_name, target_file_path, cancel=self.cancel_event, ref=self.branch
-                )
                 self.service.createOrUpdateFile(
                     self.repo_name,
                     target_file_path,
@@ -647,6 +754,11 @@ class UploadFolderConfirmDialog(wx.Dialog):
             else:
                 wx.CallAfter(self._onWorkerFailure, error)
 
+    def _onWorkerGaugeOnly(self, current):
+        if self._is_completed or self._is_cancelled:
+            return
+        self.gauge.SetValue(current)
+
     def _onWorkerProgress(self, current, total, msg):
         if self._is_completed or self._is_cancelled:
             return
@@ -660,11 +772,24 @@ class UploadFolderConfirmDialog(wx.Dialog):
         self.gauge.SetValue(self.file_count)
 
         target_display = f"/{target_dir.strip('/')}" if target_dir.strip("/") else "/"
-        msg = _("Upload complete. Folder '%s' (%d files) has been uploaded to: %s.") % (
-            self.folder_name,
-            self.file_count,
-            target_display,
-        )
+        if self.uploaded_count == 0 and self.skipped_count > 0:
+            msg = _("No changes detected. All %d files in folder '%s' are already up to date on GitHub.") % (
+                self.skipped_count,
+                self.folder_name,
+            )
+        elif self.skipped_count > 0:
+            msg = _("Upload complete. Folder '%s': %d files uploaded, %d unchanged files skipped in: %s.") % (
+                self.folder_name,
+                self.uploaded_count,
+                self.skipped_count,
+                target_display,
+            )
+        else:
+            msg = _("Upload complete. Folder '%s' (%d files) has been uploaded to: %s.") % (
+                self.folder_name,
+                self.file_count,
+                target_display,
+            )
         self.status_label.SetLabel(msg)
         self.cancel_btn.Enable()
         self.cancel_btn.SetLabel(_("&Close"))

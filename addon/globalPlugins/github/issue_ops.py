@@ -1199,7 +1199,7 @@ class IssuesDialog(wx.Dialog):
 
                 wx.CallAfter(on_ok)
             except Exception as err:
-                def on_err():
+                def on_err(err=err):
                     if not self._closing and self:
                         self.toggle_state_btn.Enable(True)
                     if isinstance(err, (AuthError, CredentialError, SettingsError, OSError)):
@@ -1324,7 +1324,7 @@ class IssuesDialog(wx.Dialog):
 
                             wx.CallAfter(on_comment_ok)
                         except Exception as err:
-                            def on_comment_err():
+                            def on_comment_err(err=err):
                                 if parent_dlg and not parent_dlg._closing:
                                     parent_dlg.comment_btn.Enable(True)
                                 if isinstance(err, (AuthError, CredentialError, SettingsError, OSError)):
@@ -1355,7 +1355,7 @@ class IssuesDialog(wx.Dialog):
 
                             wx.CallAfter(on_state_ok)
                         except Exception as err:
-                            def on_state_err():
+                            def on_state_err(err=err):
                                 if parent_dlg and not parent_dlg._closing:
                                     parent_dlg.toggle_state_btn.Enable(True)
                                 if isinstance(err, (AuthError, CredentialError, SettingsError, OSError)):
@@ -1404,7 +1404,7 @@ class IssuesDialog(wx.Dialog):
 
                 wx.CallAfter(on_created)
             except Exception as err:
-                def on_create_err():
+                def on_create_err(err=err):
                     if isinstance(err, (AuthError, CredentialError, SettingsError, OSError)):
                         ui.message(errorMessage(err))
                     else:

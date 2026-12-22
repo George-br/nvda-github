@@ -22,7 +22,7 @@ code { background-color: #f2f4f7; padding: 2px 6px; border-radius: 4px; font-siz
 <body>
 <header>
 <h1>GitHub NVDA Add-on User Guide</h1>
-<p>Add-on version: 2026.12.14<br>NVDA Version: 2026.3</p>
+<p>Add-on version: 2026.12.22<br>NVDA Version: 2026.3</p>
 <p><strong>Developer</strong><br>
 <a href="https://mehmetaykurt.com.tr">Mehmet Aykurt</a></p>
 <p>For suggestions, feedback and comments:<br>
@@ -139,7 +139,8 @@ For feature requests or feedback, please contact m.aykurt38@gmail.com.</p>
   <li><strong>Safe Deletion:</strong> You can delete a repository either directly via <strong>Delete repository…</strong> in the <em>Repository</em> and context menus, or via the <em>Danger Zone</em> button in <em>Repository settings…</em>. The confirmation dialog requests the repository name to prevent accidental loss; you can type the name and press <strong>Enter</strong> or click <em>I understand, delete this repository</em>. Name matching is case-insensitive, immediately unlocking the delete action.</li>
 </ul>
 
-<h3>4. Inspecting Repository Details</h3>
+<h3>4. Inspecting Repository Details and Statistics</h3>
+<p>From the Repositories tree context menu (<strong>Shift+F10</strong>) or <em>Repository &gt; Statistics…</em>, inspect comprehensive repository statistics in one accessible screen: stars, forks, watchers (subscribers), open issues, and repository size; total release count, combined downloads across all releases, latest release summary, and full newest-to-oldest per-release and per-asset download counts; last 14 days traffic (views, clones, and top referrers for repositories with push access); and language breakdown. Press <strong>F5</strong> to refresh or click <em>Copy statistics</em> to copy the full report.</p>
 <p>Select <em>Repository details…</em> from the menu or context menu to review repository name, owner, description, default branch, visibility, archive state, star count, fork count, open issues count, web URL, and Git clone URL. Copy all metadata to your clipboard with <em>Copy details</em>.</p>
 
 <h3>5. Copy Repository Address and Open on GitHub</h3>
@@ -176,10 +177,10 @@ For feature requests or feedback, please contact m.aykurt38@gmail.com.</p>
 <p>Press <code>Ctrl+N</code> to enter file name (e.g. <code>notes.txt</code>), commit message, and content, committing the new file directly to GitHub.</p>
 
 <h3>5. Uploading Files from Computer (Single or Multiple - Ctrl+U)</h3>
-<p>Press <code>Ctrl+U</code>, open the context menu (Shift+F10), or select <em>File &gt; Upload file(s) from computer…</em> to upload a single file or select <strong>multiple files</strong> at once using standard Windows selection keys. The upload window remains open with a live progress bar, file counters, speech announcements, and a Cancel button. Upon completion, a summary report confirms the upload destination and count, and closing the dialog refreshes the directory listing.</p>
+<p>Press <code>Ctrl+U</code>, open the context menu (Shift+F10), or select <em>File &gt; Upload file(s) from computer…</em> to upload a single file or select <strong>multiple files</strong> at once using standard Windows selection keys. The upload window remains open with a live progress bar, file counters, speech announcements, and a Cancel button. Before uploading, the add-on automatically compares each local file's Git blob SHA-1 hash with GitHub and skips identical unchanged files, uploading only new or modified files. Upon completion, a summary report confirms how many files were uploaded and skipped, and closing the dialog refreshes the directory listing.</p>
 
 <h3>6. Uploading Folders from Computer (Ctrl+Shift+U)</h3>
-<p>To upload an entire directory with all its subfolders and nested files to your GitHub repository, press <code>Ctrl+Shift+U</code> or choose <em>File &gt; Upload folder from computer…</em>. Select the target folder from your PC; the add-on scans the full directory tree and confirms the total file count. During upload, the window displays live progress, speaks current file paths to your screen reader, and provides a Cancel button to abort anytime. When finished, a completion dialog summarizes how many folders and files were uploaded, and pressing Close automatically updates your repository contents.</p>
+<p>To upload an entire directory with all its subfolders and nested files to your GitHub repository, press <code>Ctrl+Shift+U</code> or choose <em>File &gt; Upload folder from computer…</em>. Select the target folder from your PC; the add-on scans the full directory tree and confirms the total file count. During upload, the window displays live progress, speaks current file paths to your screen reader, and provides a Cancel button to abort anytime. During folder upload, remote file hashes are fetched in a single request so unchanged files are automatically skipped and only new or modified files are uploaded. When finished, a completion dialog summarizes how many files were uploaded and skipped, and pressing Close automatically updates your repository contents.</p>
 
 <h3>7. Renaming and Moving Files or Folders (F2)</h3>
 <p>Press <strong>F2</strong> on any file or folder in the contents list, open the context menu (Shift+F10), or select <em>File &gt; Rename or move…</em> to rename the item or move it to a different directory in the repository:</p>

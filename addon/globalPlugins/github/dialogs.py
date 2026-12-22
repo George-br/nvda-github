@@ -28,7 +28,7 @@ from .file_ops import (
     UploadConfirmDialog,
     UploadFolderConfirmDialog,
 )
-from .issue_ops import IssuesDialog, NewIssueDialog, createIssue
+from .issue_ops import IssuesDialog, NewIssueDialog
 from .notification_ops import NotificationsDialog
 from .pr_ops import PullRequestsDialog
 from .release_ops import NewReleaseDialog, ReleasesDialog
@@ -42,6 +42,7 @@ from .repo_ops import (
 from .search_ops import GlobalSearchDialog
 from .settings import SettingsError
 from .store_ops import SubmitAddonDialog
+from .stats_ops import RepositoryStatsDialog
 from .totp_ops import AuthenticatorDialog
 from .viewer import FileEditorDialog, FileViewerDialog
 
@@ -159,6 +160,7 @@ class GitHubDialog(MessageMixin, wx.Dialog):
 
         for label, handler in (
             (_("&Download repository (ZIP)…"), self._onDownloadRepository),
+            (_("Stat&istics…"), self._onRepoStatistics),
             (_("&Repository settings…"), self._onRepoSettings),
             (_("&Delete repository…"), self._onDeleteRepository),
             (_("&Copy repository address"), self._copyRepository),
@@ -176,6 +178,7 @@ class GitHubDialog(MessageMixin, wx.Dialog):
             (_("&Go to branch") + "\tCtrl+B", self._onFocusBranch),
             (_("&Go to contents"), self._focusContents),
             (_("&Download repository (ZIP)…"), self._onDownloadRepository),
+            (_("Stat&istics…"), self._onRepoStatistics),
             (_("&Repository settings…"), self._onRepoSettings),
             (_("&Delete repository…"), self._onDeleteRepository),
             (_("&Copy repository address"), self._copyRepository),
@@ -1190,7 +1193,7 @@ class GitHubDialog(MessageMixin, wx.Dialog):
 
                 wx.CallAfter(on_ok)
             except Exception as err:
-                def on_err():
+                def on_err(err=err):
                     if self._closing:
                         return
                     if isinstance(err, (AuthError, CredentialError, SettingsError, OSError)):
@@ -1409,6 +1412,14 @@ class GitHubDialog(MessageMixin, wx.Dialog):
             return
         self._runChildModal(PullRequestsDialog(self, repo["full_name"], self.service))
 
+    def _onRepoStatistics(self, event=None):
+        if self._closing or self._busy or self._child is not None:
+            return
+        repo = self._selectedRepository()
+        if not repo:
+            return
+        self._runChildModal(RepositoryStatsDialog(self, self.service, repo["full_name"]))
+
     def _onRepoSettings(self, event=None):
         if self._closing or self._busy or self._child is not None:
             return
@@ -1622,9 +1633,11 @@ class GitHubDialog(MessageMixin, wx.Dialog):
 
         branch = self._currentBranch or None
         if isFolder:
-            task = lambda cancel, report: self.service.downloadContentFolder(repository["full_name"], item["path"], targetPath, cancel, ref=branch)
+            def task(cancel, report):
+                return self.service.downloadContentFolder(repository["full_name"], item["path"], targetPath, cancel, ref=branch)
         else:
-            task = lambda cancel, report: self.service.downloadContentFile(repository["full_name"], item["path"], targetPath, cancel, ref=branch)
+            def task(cancel, report):
+                return self.service.downloadContentFile(repository["full_name"], item["path"], targetPath, cancel, ref=branch)
 
         runTask(self, task, success, failure, slot="_downloadCancel")
 

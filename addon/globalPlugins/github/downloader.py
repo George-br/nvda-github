@@ -5,7 +5,6 @@
 """Secure download operations for GitHub repositories, directories, and files."""
 
 import hashlib
-import json
 import os
 import re
 import socket

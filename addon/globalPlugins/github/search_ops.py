@@ -564,7 +564,7 @@ class GlobalSearchDialog(wx.Dialog):
 
                 wx.CallAfter(on_ok)
             except Exception as e:
-                def on_err():
+                def on_err(e=e):
                     if self._closing or not self:
                         return
                     if isinstance(e, (AuthError, CredentialError, SettingsError, OSError)):
@@ -646,7 +646,7 @@ class GlobalSearchDialog(wx.Dialog):
 
                 wx.CallAfter(on_ok)
             except Exception as e:
-                def on_err():
+                def on_err(e=e):
                     if isinstance(e, (AuthError, CredentialError, SettingsError, OSError)):
                         ui.message(errorMessage(e))
                     else:
@@ -695,7 +695,7 @@ class GlobalSearchDialog(wx.Dialog):
 
                 wx.CallAfter(on_ok)
             except Exception as e:
-                def on_err():
+                def on_err(e=e):
                     if isinstance(e, (AuthError, CredentialError, SettingsError, OSError)):
                         ui.message(errorMessage(e))
                     else:

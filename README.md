@@ -8,6 +8,7 @@ Dünyanın en büyük kod ve dosya barındırma platformu olan GitHub'ın web si
 
 - Hesaba Güvenli Bağlanma
 - Depo Yönetimi
+- Depo İstatistikleri ve Sürüm İndirilme Sayıları
 - Çatallanan Depoları Görüntüleme
 - Yıldızlanan Depoları Görüntüleme
 - Çalışma Dalları Yönetimi

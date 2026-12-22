@@ -22,7 +22,7 @@ code { background-color: #f2f4f7; padding: 2px 6px; border-radius: 4px; font-siz
 <body>
 <header>
 <h1>GitHub NVDA Eklentisi Kullanım Kılavuzu</h1>
-<p>Eklenti sürümü: 2026.12.14<br>NVDA Sürümü: 2026.3</p>
+<p>Eklenti sürümü: 2026.12.22<br>NVDA Sürümü: 2026.3</p>
 <p><strong>Geliştirici</strong><br>
 <a href="https://mehmetaykurt.com.tr">Mehmet Aykurt</a></p>
 <p>Her türlü öneri, görüş ve düşünceleriniz için:<br>
@@ -146,7 +146,8 @@ Eklenmesini istediğiniz özellikler veya geri bildirimleriniz için m.aykurt38@
   <li><strong>Güvenli Depo Silme:</strong> Hem <em>Depo</em> menüsündeki ve bağlam menüsündeki doğrudan <strong>Depoyu sil…</strong> seçeneğiyle hem de <em>Depo ayarları</em> içindeki <em>Tehlike Bölgesi</em> düğmesiyle projeyi kalıcı olarak silebilirsiniz. Kazara veri kaybını önlemek için güvenlik onay kutusu deponun adını yazmanızı ister; adı yazıp doğrudan <strong>Enter</strong> tuşuna basarak veya <em>Anladım, bu depoyu sil</em> düğmesiyle işlemi onaylayabilirsiniz. Büyük-küçük harf duyarsız kontrol sayesinde depo adı yazıldığı anda silme düğmesi anında açılır.</li>
 </ul>
 
-<h3>4. Depo Ayrıntılarını İnceleme</h3>
+<h3>4. Depo Ayrıntılarını İnceleme ve İstatistiksel Bilgiler</h3>
+<p>Depolar ağacında bir depo üzerindeyken bağlam menüsünden (<strong>Shift+F10</strong>) veya ana menüdeki <em>Depo &gt; İstatistiksel bilgiler…</em> seçeneğiyle deponun kapsamlı istatistiklerini tek ekranda inceleyebilirsiniz: yıldız, çatal, izleyici (abone), açık sorun ve depo boyutu özeti; tüm sürümlerin genel toplam indirilme sayısı, son sürüm özeti ve en yeniden eskiye tüm sürümlerin dosya bazlı indirilme sayıları; yazma yetkiniz olan kendi depolarınızda son 14 günlük görüntülenme, klonlama ve yönlendiren site istatistikleri ile dil dağılımı. <strong>F5</strong> ile verileri yenileyebilir, <em>İstatistikleri kopyala</em> düğmesiyle tüm raporu panoya aktarabilirsiniz.</p>
 <p><em>Depo</em> menüsünden veya bağlam menüsünden <em>Depo ayrıntıları…</em> seçeneğiyle projenin tam adı, sahibi, açıklaması, varsayılan dalı, görünürlüğü, arşiv durumu, yıldız ve çatal sayıları, açık sorun sayısı, web adresi ve Git klonlama adresi tek bir ekranda incelenebilir; <em>Ayrıntıları kopyala</em> düğmesiyle panoya aktarılabilir.</p>
 
 <h3>5. Depo Adresini Kopyalama ve GitHub'da Açma</h3>
@@ -183,10 +184,10 @@ Eklenmesini istediğiniz özellikler veya geri bildirimleriniz için m.aykurt38@
 <p><code>Ctrl+N</code> tuşuna bastığınızda yeni dosya penceresi açılır. Dosya adını (örn: <code>notlar.txt</code>), işleme iletisini ve dosya içeriğini yazıp <strong>Kaydet</strong> düğmesine bastığınızda dosya anında deponuza eklenir.</p>
 
 <h3>5. Bilgisayardan Dosya Yükleme (Tek veya Çoklu - Ctrl+U)</h3>
-<p><code>Ctrl+U</code> kısayolu, bağlam menüsü (Shift+F10) veya ana menüdeki <em>Dosya &gt; Bilgisayardan dosya(lar) yükle…</em> seçeneğiyle bilgisayarınızdan tek bir dosya ya da Shift / Ctrl tuşlarıyla <strong>birden fazla dosya</strong> seçerek depodaki geçerli klasöre tek hamlede yükleyebilirsiniz. Yükleme penceresi işlem süresince açık kalır; ilerleme çubuğu, yüklenen dosya sırası ve İptal butonuyla tam kontrol sağlar. Yükleme tamamlandığında kaç dosyanın nereye yüklendiğini bildiren bir özet mesajı sunulur ve Kapat butonuyla pencere kapatılarak liste güncellenir.</p>
+<p><code>Ctrl+U</code> kısayolu, bağlam menüsü (Shift+F10) veya ana menüdeki <em>Dosya &gt; Bilgisayardan dosya(lar) yükle…</em> seçeneğiyle bilgisayarınızdan tek bir dosya ya da Shift / Ctrl tuşlarıyla <strong>birden fazla dosya</strong> seçerek depodaki geçerli klasöre tek hamlede yükleyebilirsiniz. Yükleme penceresi işlem süresince açık kalır; ilerleme çubuğu, yüklenen dosya sırası ve İptal butonuyla tam kontrol sağlar. Eklenti, yükleme öncesinde yerel dosyaların Git parmak izini (SHA-1) GitHub'daki dosyalarla otomatik karşılaştırır; hiç değişmemiş dosyaları atlayarak yalnızca yeni veya değişen dosyaları gönderir. Yükleme tamamlandığında kaç dosyanın yüklendiğini ve kaç değişmeyen dosyanın atlandığını bildiren özet mesajı sunulur ve Kapat butonuyla pencere kapatılarak liste güncellenir.</p>
 
 <h3>6. Bilgisayardan Klasör Yükleme (Ctrl+Shift+U)</h3>
-<p>Bilgisayarınızdaki bir klasörü tüm alt klasörleri ve dosyalarıyla birlikte GitHub deponuza aktarmak için <code>Ctrl+Shift+U</code> kısayolunu veya ana menüdeki <em>Dosya &gt; Bilgisayardan klasör yükle…</em> seçeneğini kullanabilirsiniz. Bilgisayarınızdaki klasörü (örneğin <code>addon</code>) seçtiğinizde, eklenti tüm alt hiyerarşiyi otomatik olarak tarar ve toplam dosya sayısını bildirir. Yükleme başladığında pencere açık kalarak ekran okuyucuya anlık ilerlemeyi ve o an yüklenen dosyanın adını seslendirir. Dilediğiniz an İptal butonuna basarak işlemi durdurabilirsiniz. Yükleme bittiğinde klasör ve dosya sayısını içeren onay mesajı görüntülenir ve Kapat butonuna basıldığında deponuzun içeriği yenilenir.</p>
+<p>Bilgisayarınızdaki bir klasörü tüm alt klasörleri ve dosyalarıyla birlikte GitHub deponuza aktarmak için <code>Ctrl+Shift+U</code> kısayolunu veya ana menüdeki <em>Dosya &gt; Bilgisayardan klasör yükle…</em> seçeneğini kullanabilirsiniz. Bilgisayarınızdaki klasörü (örneğin <code>addon</code>) seçtiğinizde, eklenti tüm alt hiyerarşiyi otomatik olarak tarar ve toplam dosya sayısını bildirir. Yükleme başladığında pencere açık kalarak ekran okuyucuya anlık ilerlemeyi ve o an yüklenen dosyanın adını seslendirir. Dilediğiniz an İptal butonuna basarak işlemi durdurabilirsiniz. Klasör yüklemesi sırasında depodaki mevcut dosya parmak izleri tek istekte alınır; içeriği değişmemiş dosyalar otomatik atlanır ve yalnızca yeni veya güncellenmiş dosyalar gönderilir. Yükleme bittiğinde yüklenen ve atlanan dosya sayılarını içeren onay mesajı görüntülenir ve Kapat butonuna basıldığında deponuzun içeriği yenilenir.</p>
 
 <h3>7. Dosya ve Klasör Adı veya Yolunu Değiştirme (F2)</h3>
 <p>İçerik listesinde seçili herhangi bir dosya veya klasör üzerindeyken <strong>F2</strong> tuşuna basarak, bağlam menüsünden (Shift+F10) veya ana menüdeki <em>Dosya &gt; Ad veya yol değiştir…</em> seçeneğiyle dosya ya da klasörün adını değiştirebilir veya deponun içindeki başka bir konuma taşıyabilirsiniz:</p>
