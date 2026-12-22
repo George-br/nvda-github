@@ -12,6 +12,7 @@ import json
 import math
 import re
 import socket
+import ssl
 import time
 from urllib import error, parse, request
 
@@ -37,9 +38,20 @@ class _NoRedirect(request.HTTPRedirectHandler):
         return None
 
 
+def createSslContext():
+    """Return a verified SSL context compatible with corporate root CAs on Python 3.13+."""
+    ctx = ssl.create_default_context()
+    if hasattr(ssl, "VERIFY_X509_STRICT"):
+        ctx.verify_flags &= ~ssl.VERIFY_X509_STRICT
+    return ctx
+
+
 class Transport:
     def __init__(self):
-        self._opener = request.build_opener(_NoRedirect())
+        self._opener = request.build_opener(
+            _NoRedirect(),
+            request.HTTPSHandler(context=createSslContext()),
+        )
 
     def __call__(self, url, form=None, token=None, query=None):
         isContents = CONTENT_URL.fullmatch(url) is not None

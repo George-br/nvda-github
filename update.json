@@ -1,6 +1,6 @@
 {
   "surum": "2026.12.22",
   "link": "https://github.com/MehmetAykurt/nvda-github/releases/download/2026.12.22/github-2026.12.22.nvda-addon",
-  "sha256": "89febc1ac2d3b481d8ec5d3b49e26a46bc758db100bad99a633cfad15a97ffec",
+  "sha256": "084e700256fa079536ef8e1a355264f165b4a617e114846ceb2893976e85ad4a",
   "aciklama": "Depolar için İstatistiksel Bilgiler (sürüm indirilmeleri, son 14 gün trafiği ve dil dağılımı) ile dosya/klasör yüklemede değişmeyen dosyaları otomatik atlama desteği eklendi."
 }

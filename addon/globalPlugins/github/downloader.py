@@ -15,7 +15,7 @@ import urllib.request
 import zipfile
 
 from .application import USER_AGENT
-from .auth import AuthError, checkCancelled
+from .auth import AuthError, checkCancelled, createSslContext
 
 
 def _check_cancelled(cancel):
@@ -61,7 +61,10 @@ class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
 
 
 def _build_opener():
-    return urllib.request.build_opener(_SafeRedirectHandler())
+    return urllib.request.build_opener(
+        _SafeRedirectHandler(),
+        urllib.request.HTTPSHandler(context=createSslContext()),
+    )
 
 
 def _stream_to_file(opener, req, target_path, cancel=None):

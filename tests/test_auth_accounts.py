@@ -5,6 +5,7 @@
 """Unit tests for auth, accounts, credentials, plugin entry point, and Pass 3 audit fixes."""
 
 import os
+import ssl
 import sys
 import tempfile
 import threading
@@ -27,7 +28,7 @@ import wx
 import github as plugin_entry
 from github import dialogs, downloader, issue_ops, notification_ops, release_ops, viewer
 from github.accounts import AccountService
-from github.auth import AuthError, DeviceFlow
+from github.auth import AuthError, DeviceFlow, createSslContext
 from github.credentials import CredentialError, CredentialStore
 from github.settings import SettingsError, SettingsStore
 
@@ -484,6 +485,13 @@ class TestPass3FolderZipStreamingAndDocs(unittest.TestCase):
         result = service.getRawFileContent("owner/repo", "docs/file.txt")
         self.assertEqual(result, b"test data")
         mock_raw.assert_called_once_with("valid_token", "owner/repo", "docs/file.txt", cancel=None, ref=None)
+
+    def test_create_ssl_context_keeps_verification_and_clears_strict_flag(self):
+        ctx = createSslContext()
+        self.assertEqual(ctx.verify_mode, ssl.CERT_REQUIRED)
+        self.assertTrue(ctx.check_hostname)
+        if hasattr(ssl, "VERIFY_X509_STRICT"):
+            self.assertFalse(ctx.verify_flags & ssl.VERIFY_X509_STRICT)
 
 
 if __name__ == "__main__":
