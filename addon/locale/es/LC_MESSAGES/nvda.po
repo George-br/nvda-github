@@ -1,0 +1,2129 @@
+msgid ""
+msgstr "Project-Id-Version: GitHub\nLanguage: es\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "  • %s: %d downloads"
+msgstr "  • %s: %d descargas"
+
+msgid "  • %s: %d views (%d unique)"
+msgstr "  • %s: %d vistas (%d únicas)"
+
+msgid "%d files uploaded successfully."
+msgstr "%d archivos subidos correctamente."
+
+msgid "%s açılıyor…"
+msgstr "Abriendo %s…"
+
+msgid "%s commits listed."
+msgstr "%s confirmaciones listadas."
+
+msgid "%s issues listed."
+msgstr "%s incidencias listadas."
+
+msgid "%s items listed."
+msgstr "%s elementos listados."
+
+msgid "%s notifications listed."
+msgstr "%s notificaciones listadas."
+
+msgid "%s pull requests listed."
+msgstr "%s solicitudes de extracción listadas."
+
+msgid "%s releases listed."
+msgstr "%s versiones listadas."
+
+msgid "%s repositories found."
+msgstr "%s repositorios encontrados."
+
+msgid "%s repositories listed."
+msgstr "%s repositorios listados."
+
+msgid "&Account"
+msgstr "&Cuenta"
+
+msgid "&Add comment"
+msgstr "&Añadir comentario"
+
+msgid "&Add comment…"
+msgstr "&Añadir comentario…"
+
+msgid "&Add file…"
+msgstr "&Añadir archivo…"
+
+msgid "&Archive this repository (make it read-only)"
+msgstr "&Archivar este repositorio (hacerlo de solo lectura)"
+
+msgid "&Attach package file (optional):"
+msgstr "A&djuntar archivo de paquete (opcional):"
+
+msgid "&Authenticator…"
+msgstr "&Autenticador…"
+
+msgid "&Branch"
+msgstr "&Rama"
+
+msgid "&Branch:"
+msgstr "&Rama:"
+
+msgid "&Browse…"
+msgstr "&Examinar…"
+
+msgid "&Cancel"
+msgstr "&Cancelar"
+
+msgid "&Channel:"
+msgstr "&Canal:"
+
+msgid "&Close"
+msgstr "&Cerrar"
+
+msgid "&Close issue"
+msgstr "&Cerrar incidencia"
+
+msgid "&Close pull request"
+msgstr "&Cerrar solicitud de extracción"
+
+msgid "&Comment:"
+msgstr "&Comentario:"
+
+msgid "&Commit details…"
+msgstr "&Detalles de la confirmación…"
+
+msgid "&Commit history…"
+msgstr "&Historial de confirmaciones…"
+
+msgid "&Commit information:"
+msgstr "&Información de la confirmación:"
+
+msgid "&Commit message:"
+msgstr "&Mensaje de confirmación:"
+
+msgid "&Connect account"
+msgstr "&Conectar cuenta"
+
+msgid "&Copy"
+msgstr "&Copiar"
+
+msgid "&Copy all content"
+msgstr "&Copiar todo el contenido"
+
+msgid "&Copy code"
+msgstr "Co&piar código"
+
+msgid "&Copy details"
+msgstr "&Copiar detalles"
+
+msgid "&Copy file or folder…"
+msgstr "&Copiar archivo o carpeta…"
+
+msgid "&Copy issue link"
+msgstr "&Copiar enlace de la incidencia"
+
+msgid "&Copy item path"
+msgstr "&Copiar ruta del elemento"
+
+msgid "&Copy repository address"
+msgstr "&Copiar dirección del repositorio"
+
+msgid "&Copy template"
+msgstr "&Copiar plantilla"
+
+msgid "&Copy text"
+msgstr "&Copiar texto"
+
+msgid "&Create branch"
+msgstr "&Crear rama"
+
+msgid "&Create pull request"
+msgstr "&Crear solicitud de extracción"
+
+msgid "&Create repository"
+msgstr "&Crear repositorio"
+
+msgid "&Delete"
+msgstr "&Eliminar"
+
+msgid "&Delete current branch…"
+msgstr "&Eliminar rama actual…"
+
+msgid "&Delete file…"
+msgstr "&Eliminar archivo…"
+
+msgid "&Delete release…"
+msgstr "&Eliminar versión…"
+
+msgid "&Delete repository…"
+msgstr "&Eliminar repositorio…"
+
+msgid "&Description (optional):"
+msgstr "&Descripción (opcional):"
+
+msgid "&Destination file path:"
+msgstr "&Ruta del archivo de destino:"
+
+msgid "&Destination folder path:"
+msgstr "&Ruta de la carpeta de destino:"
+
+msgid "&Download URL (.nvda-addon):"
+msgstr "&URL de descarga (.nvda-addon):"
+
+msgid "&Download file…"
+msgstr "&Descargar archivo…"
+
+msgid "&Download file…\tCtrl+S"
+msgstr "&Descargar archivo…\tCtrl+S"
+
+msgid "&Download folder as ZIP…"
+msgstr "&Descargar carpeta como ZIP…"
+
+msgid "&Download folder as ZIP…\tCtrl+S"
+msgstr "&Descargar carpeta como ZIP…\tCtrl+S"
+
+msgid "&Download repository (ZIP)…"
+msgstr "&Descargar repositorio (ZIP)…"
+
+msgid "&Downloadable files (%s):"
+msgstr "&Archivos descargables (%s):"
+
+msgid "&Edit file…"
+msgstr "&Editar archivo…"
+
+msgid "&Edit release…"
+msgstr "&Editar versión…"
+
+msgid "&Explore GitHub repositories…"
+msgstr "&Explorar repositorios de GitHub…"
+
+msgid "&File"
+msgstr "&Archivo"
+
+msgid "&File content (%s):"
+msgstr "&Contenido del archivo (%s):"
+
+msgid "&File content:"
+msgstr "&Contenido del archivo:"
+
+msgid "&File name:"
+msgstr "&Nombre del archivo:"
+
+msgid "&Filter:"
+msgstr "&Filtro:"
+
+msgid "&Fork to my account…"
+msgstr "&Bifurcar a mi cuenta…"
+
+msgid "&Go to branch"
+msgstr "&Ir a la rama"
+
+msgid "&Go to contents"
+msgstr "&Ir al contenido"
+
+msgid "&Initialize this repository with a README.md"
+msgstr "&Inicializar este repositorio con un README.md"
+
+msgid "&Issues…"
+msgstr "&Incidencias…"
+
+msgid "&License (optional):"
+msgstr "&Licencia (opcional):"
+
+msgid "&License URL:"
+msgstr "&URL de la licencia:"
+
+msgid "&License name:"
+msgstr "&Nombre de la licencia:"
+
+msgid "&Mark as pre-release"
+msgstr "&Marcar como versión preliminar"
+
+msgid "&Mark as read"
+msgstr "&Marcar como leída"
+
+msgid "&Menu"
+msgstr "&Menú"
+
+msgid "&Merge pull request…"
+msgstr "&Fusionar solicitud de extracción…"
+
+msgid "&New branch name:"
+msgstr "&Nombre de la nueva rama:"
+
+msgid "&New branch…"
+msgstr "&Nueva rama…"
+
+msgid "&New file name or path:"
+msgstr "&Nombre o ruta del nuevo archivo:"
+
+msgid "&New file…"
+msgstr "&Nuevo archivo…"
+
+msgid "&New folder name or path:"
+msgstr "&Nombre o ruta de la nueva carpeta:"
+
+msgid "&New issue…"
+msgstr "&Nueva incidencia…"
+
+msgid "&New pull request…"
+msgstr "&Nueva solicitud de extracción…"
+
+msgid "&New release…"
+msgstr "&Nueva versión…"
+
+msgid "&New repository…"
+msgstr "&Nuevo repositorio…"
+
+msgid "&New repository…\tCtrl+Shift+N"
+msgstr "&Nuevo repositorio…\tCtrl+Shift+N"
+
+msgid "&No"
+msgstr "&No"
+
+msgid "&Notifications…"
+msgstr "&Notificaciones…"
+
+msgid "&OK"
+msgstr "&Aceptar"
+
+msgid "&Open GitHub 2FA settings in browser"
+msgstr "&Abrir la configuración de 2FA de GitHub en el navegador"
+
+msgid "&Open GitHub approval page"
+msgstr "&Abrir página de aprobación de GitHub"
+
+msgid "&Open folder"
+msgstr "&Abrir carpeta"
+
+msgid "&Open on web"
+msgstr "&Abrir en la web"
+
+msgid "&Open repository on GitHub"
+msgstr "&Abrir repositorio en GitHub"
+
+msgid "&Publish release"
+msgstr "&Publicar versión"
+
+msgid "&Publisher / Author:"
+msgstr "&Publicador / Autor:"
+
+msgid "&Pull request details and changes:"
+msgstr "&Detalles y cambios de la solicitud de extracción:"
+
+msgid "&Pull requests…"
+msgstr "&Solicitudes de extracción…"
+
+msgid "&Reconnect account"
+msgstr "&Reconectar cuenta"
+
+msgid "&Refresh"
+msgstr "&Actualizar"
+
+msgid "&Refresh branches"
+msgstr "&Actualizar ramas"
+
+msgid "&Refresh contents"
+msgstr "&Actualizar contenido"
+
+msgid "&Refresh repositories"
+msgstr "&Actualizar repositorios"
+
+msgid "&Release details…"
+msgstr "&Detalles de la versión…"
+
+msgid "&Release notes (optional):"
+msgstr "&Notas de la versión (opcional):"
+
+msgid "&Release notes:"
+msgstr "&Notas de la versión:"
+
+msgid "&Release title (optional):"
+msgstr "&Título de la versión (opcional):"
+
+msgid "&Release title:"
+msgstr "&Título de la versión:"
+
+msgid "&Releases…"
+msgstr "&Versiones…"
+
+msgid "&Remove key…"
+msgstr "&Quitar clave…"
+
+msgid "&Remove local connection"
+msgstr "&Quitar conexión local"
+
+msgid "&Rename / Move"
+msgstr "&Renombrar / Mover"
+
+msgid "&Rename or move…"
+msgstr "&Renombrar o mover…"
+
+msgid "&Reopen issue"
+msgstr "&Reabrir incidencia"
+
+msgid "&Reopen pull request"
+msgstr "&Reabrir solicitud de extracción"
+
+msgid "&Repository"
+msgstr "&Repositorio"
+
+msgid "&Repository details…"
+msgstr "Detalles del &repositorio…"
+
+msgid "&Repository information:"
+msgstr "Información del &repositorio:"
+
+msgid "&Repository name:"
+msgstr "&Nombre del repositorio:"
+
+msgid "&Repository settings…"
+msgstr "Configuración del &repositorio…"
+
+msgid "&Save"
+msgstr "&Guardar"
+
+msgid "&Save changes"
+msgstr "&Guardar cambios"
+
+msgid "&Search"
+msgstr "&Buscar"
+
+msgid "&Search keywords:"
+msgstr "&Palabras clave de búsqueda:"
+
+msgid "&Search repositories…"
+msgstr "&Buscar repositorios…"
+
+msgid "&Search repositories…\tCtrl+F"
+msgstr "&Buscar repositorios…\\tCtrl+F"
+
+msgid "&Setup key or otpauth link:"
+msgstr "&Clave de configuración o enlace otpauth:"
+
+msgid "&Source branch (Head):"
+msgstr "Rama de &origen (Head):"
+
+msgid "&Source branch:"
+msgstr "Rama de &origen:"
+
+msgid "&Source repository URL:"
+msgstr "&URL del repositorio de origen:"
+
+msgid "&Star / Unstar"
+msgstr "&Destacar / Quitar destacado"
+
+msgid "&Start connection"
+msgstr "&Iniciar conexión"
+
+msgid "&Submit add-on to NVDA Store…"
+msgstr "&Enviar complemento a NVDA Store…"
+
+msgid "&Submit in browser (recommended)"
+msgstr "&Enviar en el navegador (recomendado)"
+
+msgid "&Submit new issue"
+msgstr "&Enviar nueva incidencia"
+
+msgid "&Target branch (Base):"
+msgstr "Rama de &destino (Base):"
+
+msgid "&Target branch:"
+msgstr "Rama de &destino:"
+
+msgid "&Template:"
+msgstr "&Plantilla:"
+
+msgid "&Title:"
+msgstr "&Título:"
+
+msgid "&Tools"
+msgstr "&Herramientas"
+
+msgid "&Upload"
+msgstr "&Subir"
+
+msgid "&Upload file from computer…"
+msgstr "&Subir archivo desde el equipo…"
+
+msgid "&Upload file(s) from computer…"
+msgstr "&Subir archivo(s) desde el equipo…"
+
+msgid "&Version tag (e.g. v1.0):"
+msgstr "Etiqueta de &versión (p. ej., v1.0):"
+
+msgid "&Version tag:"
+msgstr "Etiqueta de &versión:"
+
+msgid "&View file"
+msgstr "&Ver archivo"
+
+msgid "&View file\tEnter"
+msgstr "&Ver archivo\\tEnter"
+
+msgid "&View issue…"
+msgstr "&Ver incidencia…"
+
+msgid "&View notification…"
+msgstr "&Ver notificación…"
+
+msgid "&View pull request…"
+msgstr "&Ver solicitud de extracción…"
+
+msgid "&Yes"
+msgstr "&Sí"
+
+msgid "'%s' is a binary file and cannot be edited as text."
+msgstr "'%s' es un archivo binario y no se puede editar como texto."
+
+msgid "'%s' is a binary file and cannot be viewed as text. Would you like to download it?"
+msgstr "'%s' es un archivo binario y no se puede ver como texto. ¿Desea descargarlo?"
+
+msgid "'%s' is too large to display directly (over 5 MB). Would you like to download it instead?"
+msgstr "'%s' es demasiado grande para mostrarlo directamente (más de 5 MB). ¿Desea descargarlo en su lugar?"
+
+msgid "(Could not load comments.)"
+msgstr "(No se pudieron cargar los comentarios.)"
+
+msgid "(Could not load file changes.)"
+msgstr "(No se pudieron cargar los cambios de archivos.)"
+
+msgid "(No comments yet.)"
+msgstr "(Aún no hay comentarios.)"
+
+msgid "(No description provided.)"
+msgstr "(No se proporcionó descripción.)"
+
+msgid "(No file changes recorded.)"
+msgstr "(No se registraron cambios de archivos.)"
+
+msgid "(No files changed.)"
+msgstr "(No se modificaron archivos.)"
+
+msgid "(No release notes provided.)"
+msgstr "(No se proporcionaron notas de la versión.)"
+
+msgid "(Not specified)"
+msgstr "(No especificado)"
+
+msgid "- %s [%s]: %d downloads"
+msgstr "- %s [%s]: %d descargas"
+
+msgid "A branch with this name already exists or the branch name is invalid."
+msgstr "Ya existe una rama con este nombre o el nombre de la rama no es válido."
+
+msgid "A branch with this name already exists."
+msgstr "Ya existe una rama con este nombre."
+
+msgid "A file with this name already exists or has been modified on GitHub."
+msgstr "Ya existe un archivo con este nombre o se ha modificado en GitHub."
+
+msgid "A pull request may already exist between these branches, or there are no changes to merge."
+msgstr "Es posible que ya exista una solicitud de extracción entre estas ramas o que no haya cambios para fusionar."
+
+msgid "A release with this tag already exists or the version tag is invalid."
+msgstr "Ya existe una versión con esta etiqueta o la etiqueta de versión no es válida."
+
+msgid "A repository with this name already exists, or the name contains invalid characters."
+msgstr "Ya existe un repositorio con este nombre o el nombre contiene caracteres no válidos."
+
+msgid "Add comment — %s"
+msgstr "Añadir comentario — %s"
+
+msgid "Add file"
+msgstr "Añadir archivo"
+
+msgid "Add-on submitted successfully! Issue #%s created."
+msgstr "¡Complemento enviado correctamente! Se creó la incidencia #%s."
+
+msgid "All"
+msgstr "Todos"
+
+msgid "All Releases (Newest to Oldest)"
+msgstr "Todas las versiones (de más reciente a más antigua)"
+
+msgid "All content copied to clipboard."
+msgstr "Todo el contenido copiado al portapapeles."
+
+msgid "All files (*.*)"
+msgstr "Todos los archivos (*.*)"
+
+msgid "All files (*.*)|*.*"
+msgstr "Todos los archivos (*.*)|*.*"
+
+msgid "All files (*.*)|*.*|NVDA Add-on (*.nvda-addon)|*.nvda-addon|ZIP files (*.zip)|*.zip"
+msgstr "Todos los archivos (*.*)|*.*|Complemento de NVDA (*.nvda-addon)|*.nvda-addon|Archivos ZIP (*.zip)|*.zip"
+
+msgid "All notifications marked as read."
+msgstr "Todas las notificaciones marcadas como leídas."
+
+msgid "All supported files (*.log;*.txt;*.json;*.md;*.py;*.ini;*.diff;*.patch)"
+msgstr "Todos los archivos compatibles (*.log;*.txt;*.json;*.md;*.py;*.ini;*.diff;*.patch)"
+
+msgid "Another repository modification is already in progress. Please wait."
+msgstr "Ya hay otra modificación del repositorio en curso. Espere por favor."
+
+msgid "Archive repository"
+msgstr "Archivar repositorio"
+
+msgid "Are you sure you want to delete '%s'?"
+msgstr "¿Está seguro de que desea eliminar '%s'?"
+
+msgid "Are you sure you want to delete branch '%s' from repository '%s'?"
+msgstr "¿Está seguro de que desea eliminar la rama '%s' del repositorio '%s'?"
+
+msgid "Are you sure you want to delete the release '%s'? This action cannot be undone."
+msgstr "¿Está seguro de que desea eliminar la versión '%s'? Esta acción no se puede deshacer."
+
+msgid "Are you sure you want to merge pull request #%s into '%s'?"
+msgstr "¿Está seguro de que desea fusionar la solicitud de extracción #%s en '%s'?"
+
+msgid "Assigned"
+msgstr "Asignado"
+
+msgid "At least two branches are required to create a pull request."
+msgstr "Se requieren al menos dos ramas para crear una solicitud de extracción."
+
+msgid "Attachment: %s"
+msgstr "Archivo adjunto: %s"
+
+msgid "Authenticator"
+msgstr "Autenticador"
+
+msgid "Authenticator configured. Verification code is ready."
+msgstr "Autenticador configurado. El código de verificación está listo."
+
+msgid "Authenticator key removed."
+msgstr "Clave del autenticador eliminada."
+
+msgid "Author"
+msgstr "Autor"
+
+msgid "Author:"
+msgstr "Autor:"
+
+msgid "Authorization on GitHub failed. Start the connection again."
+msgstr "Falló la autorización en GitHub. Inicie la conexión de nuevo."
+
+msgid "Auto-&send code to clipboard when refreshed"
+msgstr "Enviar código &automáticamente al portapapeles al actualizar"
+
+msgid "Automatic activity"
+msgstr "Actividad automática"
+
+msgid "Blank / Default form"
+msgstr "Formulario en blanco / predeterminado"
+
+msgid "Branch"
+msgstr "Rama"
+
+msgid "Branch created successfully: %s"
+msgstr "Rama creada correctamente: %s"
+
+msgid "Branch deleted successfully: %s"
+msgstr "Rama eliminada correctamente: %s"
+
+msgid "Branch name contains invalid characters. Use letters, numbers, hyphens, and slashes."
+msgstr "El nombre de la rama contiene caracteres no válidos. Use letras, números, guiones y barras."
+
+msgid "Branch switched: %s"
+msgstr "Rama cambiada: %s"
+
+msgid "Branches"
+msgstr "Ramas"
+
+msgid "Branches:"
+msgstr "Ramas:"
+
+msgid "C&opy"
+msgstr "C&opiar"
+
+msgid "C&opy statistics"
+msgstr "C&opiar estadísticas"
+
+msgid "Calculating SHA256: %s…"
+msgstr "Calculando SHA256: %s…"
+
+msgid "Cancelling upload…"
+msgstr "Cancelando subida…"
+
+msgid "Cannot copy a folder into itself or its subfolder."
+msgstr "No se puede copiar una carpeta dentro de sí misma ni de una subcarpeta suya."
+
+msgid "Cannot move a folder into itself or its subfolder."
+msgstr "No se puede mover una carpeta dentro de sí misma ni de una subcarpeta suya."
+
+msgid "Changed Files (%s):"
+msgstr "Archivos modificados (%s):"
+
+msgid "Changed Files:"
+msgstr "Archivos modificados:"
+
+msgid "Changes:"
+msgstr "Cambios:"
+
+msgid "Channel"
+msgstr "Canal"
+
+msgid "Client ID (public application identifier)"
+msgstr "Client ID (identificador público de la aplicación)"
+
+msgid "Clipboard could not be opened."
+msgstr "No se pudo abrir el portapapeles."
+
+msgid "Clones: %d total (%d unique cloners)"
+msgstr "Clones: %d en total (%d clonadores únicos)"
+
+msgid "Closed"
+msgstr "Cerrado"
+
+msgid "Closing issue…"
+msgstr "Cerrando incidencia…"
+
+msgid "Comment"
+msgstr "Comentario"
+
+msgid "Comment #%s"
+msgstr "Comentario #%s"
+
+msgid "Comment added successfully."
+msgstr "Comentario añadido correctamente."
+
+msgid "Comments"
+msgstr "Comentarios"
+
+msgid "Comments (%s):"
+msgstr "Comentarios (%s):"
+
+msgid "Commit"
+msgstr "Confirmación"
+
+msgid "Commit Details — %s"
+msgstr "Detalles de la confirmación — %s"
+
+msgid "Commit History — %s%s"
+msgstr "Historial de confirmaciones — %s%s"
+
+msgid "Commit details copied to clipboard."
+msgstr "Detalles de la confirmación copiados al portapapeles."
+
+msgid "Commit information"
+msgstr "Información de la confirmación"
+
+msgid "Commit message"
+msgstr "Mensaje de la confirmación"
+
+msgid "Commit:"
+msgstr "Confirmación:"
+
+msgid "Commits"
+msgstr "Confirmaciones"
+
+msgid "Confirmation Required"
+msgstr "Se requiere confirmación"
+
+msgid "Connect GitHub account"
+msgstr "Conectar cuenta de GitHub"
+
+msgid "Connected account: %s"
+msgstr "Cuenta conectada: %s"
+
+msgid "Connection cancelled."
+msgstr "Conexión cancelada."
+
+msgid "Connection status"
+msgstr "Estado de la conexión"
+
+msgid "Content of file: %s"
+msgstr "Contenido del archivo: %s"
+
+msgid "Contents"
+msgstr "Contenido"
+
+msgid "Contents: %s"
+msgstr "Contenido: %s"
+
+msgid "Copy %s"
+msgstr "Copiar %s"
+
+msgid "Copy %s to %s"
+msgstr "Copiar %s a %s"
+
+msgid "Copy &SHA256 hash"
+msgstr "Copiar &hash SHA256"
+
+msgid "Copy File — %s"
+msgstr "Copiar archivo — %s"
+
+msgid "Copy Folder — %s"
+msgstr "Copiar carpeta — %s"
+
+msgid "Copy download &link"
+msgstr "Copiar &enlace de descarga"
+
+msgid "Copy folder %s to %s"
+msgstr "Copiar carpeta %s a %s"
+
+msgid "Copy the code and enter it on the GitHub approval page. Waiting for your approval. The code is valid for %s minutes."
+msgstr "Copia el código e introdúcelo en la página de aprobación de GitHub. Esperando tu aprobación. El código es válido durante %s minutos."
+
+msgid "Copying file (%d of %d): %s…"
+msgstr "Copiando archivo (%d de %d): %s…"
+
+msgid "Copying file: %s…"
+msgstr "Copiando archivo: %s…"
+
+msgid "Copying folder: %s…"
+msgstr "Copiando carpeta: %s…"
+
+msgid "Could not calculate SHA256."
+msgstr "No se pudo calcular el SHA256."
+
+msgid "Could not copy to clipboard."
+msgstr "No se pudo copiar al portapapeles."
+
+msgid "Could not copy verification code to clipboard."
+msgstr "No se pudo copiar el código de verificación al portapapeles."
+
+msgid "Could not load commit details."
+msgstr "No se pudieron cargar los detalles de la confirmación."
+
+msgid "Could not load commits."
+msgstr "No se pudieron cargar las confirmaciones."
+
+msgid "Could not load issues."
+msgstr "No se pudieron cargar las incidencias."
+
+msgid "Could not load notifications."
+msgstr "No se pudieron cargar las notificaciones."
+
+msgid "Could not load pull requests."
+msgstr "No se pudieron cargar las solicitudes de extracción."
+
+msgid "Could not load releases."
+msgstr "No se pudieron cargar las versiones."
+
+msgid "Could not load repository statistics: %s"
+msgstr "No se pudieron cargar las estadísticas del repositorio: %s"
+
+msgid "Could not open notification address."
+msgstr "No se pudo abrir la dirección de la notificación."
+
+msgid "Could not open repository address."
+msgstr "No se pudo abrir la dirección del repositorio."
+
+msgid "Could not open the browser."
+msgstr "No se pudo abrir el navegador."
+
+msgid "Could not reach GitHub. Check your internet connection and try again."
+msgstr "No se pudo conectar con GitHub. Comprueba tu conexión a internet e inténtalo de nuevo."
+
+msgid "Could not read file."
+msgstr "No se pudo leer el archivo."
+
+msgid "Could not read local file."
+msgstr "No se pudo leer el archivo local."
+
+msgid "Create %s"
+msgstr "Crear %s"
+
+msgid "Create New Branch — %s"
+msgstr "Crear nueva rama — %s"
+
+msgid "Create New Release — %s"
+msgstr "Crear nueva versión — %s"
+
+msgid "Create new file"
+msgstr "Crear nuevo archivo"
+
+msgid "Create new file — %s"
+msgstr "Crear nuevo archivo — %s"
+
+msgid "Created: %s"
+msgstr "Creado: %s"
+
+msgid "Creating branch: %s…"
+msgstr "Creando rama: %s…"
+
+msgid "Creating copy at: %s…"
+msgstr "Creando copia en: %s…"
+
+msgid "Creating file %s…"
+msgstr "Creando archivo %s…"
+
+msgid "Creating file at new path: %s…"
+msgstr "Creando archivo en la nueva ruta: %s…"
+
+msgid "Creating file: %s…"
+msgstr "Creando archivo: %s…"
+
+msgid "Creating issue…"
+msgstr "Creando incidencia…"
+
+msgid "Creating pull request…"
+msgstr "Creando solicitud de extracción…"
+
+msgid "Creating repository %s…"
+msgstr "Creando repositorio %s…"
+
+msgid "Creating repository: %s…"
+msgstr "Creando repositorio: %s…"
+
+msgid "Current path: /%s"
+msgstr "Ruta actual: /%s"
+
+msgid "Current path: /%s (folder)"
+msgstr "Ruta actual: /%s (carpeta)"
+
+msgid "Danger Zone"
+msgstr "Zona de peligro"
+
+msgid "Date"
+msgstr "Fecha"
+
+msgid "Date:"
+msgstr "Fecha:"
+
+msgid "Default branch:"
+msgstr "Rama predeterminada:"
+
+msgid "Delete %s"
+msgstr "Eliminar %s"
+
+msgid "Delete Release"
+msgstr "Eliminar versión"
+
+msgid "Delete Repository — Confirmation"
+msgstr "Eliminar repositorio — Confirmación"
+
+msgid "Delete file — %s"
+msgstr "Eliminar archivo — %s"
+
+msgid "Deleting branch: %s…"
+msgstr "Eliminando rama: %s…"
+
+msgid "Deleting file %s…"
+msgstr "Eliminando archivo %s…"
+
+msgid "Deleting file: %s…"
+msgstr "Eliminando archivo: %s…"
+
+msgid "Deleting repository: %s…"
+msgstr "Eliminando repositorio: %s…"
+
+msgid "Description"
+msgstr "Descripción"
+
+msgid "Description (optional)"
+msgstr "Descripción (opcional)"
+
+msgid "Description:"
+msgstr "Descripción:"
+
+msgid "Destination file path"
+msgstr "Ruta del archivo de destino"
+
+msgid "Destination folder path"
+msgstr "Ruta de la carpeta de destino"
+
+msgid "Do you want to fork '%s' to your GitHub account?"
+msgstr "¿Quieres bifurcar '%s' en tu cuenta de GitHub?"
+
+msgid "Download URL (.nvda-addon)"
+msgstr "URL de descarga (.nvda-addon)"
+
+msgid "Download URL must start with 'https://' and end with '.nvda-addon'."
+msgstr "La URL de descarga debe empezar por 'https://' y terminar en '.nvda-addon'."
+
+msgid "Download failed."
+msgstr "Error en la descarga."
+
+msgid "Download link copied to clipboard."
+msgstr "Enlace de descarga copiado al portapapeles."
+
+msgid "Downloadable files"
+msgstr "Archivos descargables"
+
+msgid "Downloading file %s…"
+msgstr "Descargando archivo %s…"
+
+msgid "Downloading repository %s…"
+msgstr "Descargando repositorio %s…"
+
+msgid "Downloading repository: %s…"
+msgstr "Descargando repositorio: %s…"
+
+msgid "Downloading: %s…"
+msgstr "Descargando: %s…"
+
+msgid "Downloads"
+msgstr "Descargas"
+
+msgid "Draft"
+msgstr "Borrador"
+
+msgid "Edit File — %s (%s)"
+msgstr "Editar archivo — %s (%s)"
+
+msgid "Edit Release — %s"
+msgstr "Editar versión — %s"
+
+msgid "Enable Device Flow in the GitHub application's settings before connecting."
+msgstr "Habilita Device Flow en la configuración de la aplicación de GitHub antes de conectar."
+
+msgid "Enter the public Client ID from the GitHub application registration. Do not enter a client secret or access token."
+msgstr "Introduce el Client ID público del registro de la aplicación de GitHub. No introduzcas ningún secreto de cliente ni token de acceso."
+
+msgid "Error"
+msgstr "Error"
+
+msgid "Explore GitHub Repositories"
+msgstr "Explorar repositorios de GitHub"
+
+msgid "Failed to add comment."
+msgstr "No se pudo añadir el comentario."
+
+msgid "Failed to change issue state."
+msgstr "No se pudo cambiar el estado de la incidencia."
+
+msgid "Failed to change pull request state."
+msgstr "No se pudo cambiar el estado de la solicitud de extracción."
+
+msgid "Failed to create issue."
+msgstr "No se pudo crear la incidencia."
+
+msgid "Failed to create pull request."
+msgstr "No se pudo crear la solicitud de extracción."
+
+msgid "Failed to delete release."
+msgstr "No se pudo eliminar la versión."
+
+msgid "Failed to fork repository."
+msgstr "No se pudo bifurcar el repositorio."
+
+msgid "Failed to mark all notifications as read."
+msgstr "No se pudieron marcar todas las notificaciones como leídas."
+
+msgid "Failed to mark notification as read."
+msgstr "No se pudo marcar la notificación como leída."
+
+msgid "Failed to merge pull request."
+msgstr "No se pudo fusionar la solicitud de extracción."
+
+msgid "Failed to publish release."
+msgstr "No se pudo publicar la versión."
+
+msgid "Failed to submit add-on to NVDA Store: %s"
+msgstr "No se pudo enviar el complemento a NVDA Store: %s"
+
+msgid "Failed to update release."
+msgstr "No se pudo actualizar la versión."
+
+msgid "Fetching file content: %s…"
+msgstr "Obteniendo contenido del archivo: %s…"
+
+msgid "File"
+msgstr "Archivo"
+
+msgid "File '%s' attached."
+msgstr "Archivo '%s' adjuntado."
+
+msgid "File '%s' exceeds 50 MB limit."
+msgstr "El archivo '%s' supera el límite de 50 MB."
+
+msgid "File content"
+msgstr "Contenido del archivo"
+
+msgid "File copied successfully: %s -> %s"
+msgstr "Archivo copiado correctamente: %s -> %s"
+
+msgid "File created successfully: %s"
+msgstr "Archivo creado correctamente: %s"
+
+msgid "File deleted successfully: %s"
+msgstr "Archivo eliminado correctamente: %s"
+
+msgid "File moved successfully: %s -> %s"
+msgstr "Archivo movido correctamente: %s -> %s"
+
+msgid "File name"
+msgstr "Nombre del archivo"
+
+msgid "File name cannot contain slashes."
+msgstr "El nombre del archivo no puede contener barras inclinadas."
+
+msgid "File successfully downloaded: %s"
+msgstr "Archivo descargado correctamente: %s"
+
+msgid "File successfully saved: %s"
+msgstr "Archivo guardado correctamente: %s"
+
+msgid "File updated successfully: %s"
+msgstr "Archivo actualizado correctamente: %s"
+
+msgid "File uploaded successfully: %s"
+msgstr "Archivo subido correctamente: %s"
+
+msgid "Files"
+msgstr "Archivos"
+
+msgid "Filter"
+msgstr "Filtro"
+
+msgid "Folder"
+msgstr "Carpeta"
+
+msgid "Folder '%s' uploaded successfully (%d files)."
+msgstr "Carpeta '%s' subida correctamente (%d archivos)."
+
+msgid "Folder copied successfully: %s -> %s (%d files)"
+msgstr "Carpeta copiada correctamente: %s -> %s (%d archivos)"
+
+msgid "Folder moved successfully: %s -> %s (%d files)"
+msgstr "Carpeta movida correctamente: %s -> %s (%d archivos)"
+
+msgid "Folder successfully saved: %s"
+msgstr "Carpeta guardada correctamente: %s"
+
+msgid "Fork Repository"
+msgstr "Bifurcar repositorio"
+
+msgid "Forked Repositories (%d)"
+msgstr "Repositorios bifurcados (%d)"
+
+msgid "Forking repository: %s…"
+msgstr "Bifurcando repositorio: %s…"
+
+msgid "Forks"
+msgstr "Bifurcaciones"
+
+msgid "Forks:"
+msgstr "Bifurcaciones:"
+
+msgid "Forks: %d"
+msgstr "Bifurcaciones: %d"
+
+msgid "Form data copied to clipboard."
+msgstr "Datos del formulario copiados al portapapeles."
+
+msgid "General Overview"
+msgstr "Resumen general"
+
+msgid "GitHub 2FA settings opened in your browser."
+msgstr "Se abrió la configuración de 2FA de GitHub en su navegador."
+
+msgid "GitHub Notifications"
+msgstr "Notificaciones de GitHub"
+
+msgid "GitHub could not complete the request. Try again later."
+msgstr "GitHub no pudo completar la solicitud. Inténtelo de nuevo más tarde."
+
+msgid "GitHub did not recognize the application ID. Check the Client ID and try again."
+msgstr "GitHub no reconoció el ID de la aplicación. Compruebe el Client ID e inténtelo de nuevo."
+
+msgid "GitHub returned an unexpected response. The operation could not be completed."
+msgstr "GitHub devolvió una respuesta inesperada. No se pudo completar la operación."
+
+msgid "GitHub settings could not be read. Check the github folder in your NVDA user configuration. Existing settings have not been changed."
+msgstr "No se pudo leer la configuración de GitHub. Compruebe la carpeta github en su configuración de usuario de NVDA. No se ha modificado la configuración existente."
+
+msgid "GitHub settings could not be saved or read. Check access to the github configuration folder."
+msgstr "No se pudo guardar ni leer la configuración de GitHub. Compruebe el acceso a la carpeta de configuración github."
+
+msgid "GitHub temporarily limited this request. Wait a while and try again."
+msgstr "GitHub limitó temporalmente esta solicitud. Espere un momento e inténtelo de nuevo."
+
+msgid "GitHub — %s (%s)"
+msgstr "GitHub — %s (%s)"
+
+msgid "GitHub — Create New Repository"
+msgstr "GitHub — Crear nuevo repositorio"
+
+msgid "Hint: Enter a destination file path (e.g. 'addon/file.txt')."
+msgstr "Sugerencia: Introduzca una ruta de archivo de destino (p. ej., 'addon/file.txt')."
+
+msgid "Hint: Enter a destination folder path (e.g. 'addon/doc')."
+msgstr "Sugerencia: Introduzca una ruta de carpeta de destino (p. ej., 'addon/doc')."
+
+msgid "Hint: Enter a new file name to rename, or include folders (e.g. 'folder/file.txt') to move."
+msgstr "Sugerencia: Introduzca un nuevo nombre de archivo para renombrarlo, o incluya carpetas (p. ej., 'folder/file.txt') para moverlo."
+
+msgid "Hint: Enter a new folder name to rename, or change the directory path to move."
+msgstr "Sugerencia: Introduzca un nuevo nombre de carpeta para renombrarla, o cambie la ruta del directorio para moverla."
+
+msgid "I understand, &delete this repository"
+msgstr "Entiendo, &eliminar este repositorio"
+
+msgid "Initialize with README"
+msgstr "Inicializar con README"
+
+msgid "Issue"
+msgstr "Incidencia"
+
+msgid "Issue #%s: %s"
+msgstr "Incidencia #%s: %s"
+
+msgid "Issue closed."
+msgstr "Incidencia cerrada."
+
+msgid "Issue created successfully."
+msgstr "Incidencia creada correctamente."
+
+msgid "Issue details and comments"
+msgstr "Detalles y comentarios de la incidencia"
+
+msgid "Issue details copied to clipboard."
+msgstr "Detalles de la incidencia copiados al portapapeles."
+
+msgid "Issue link copied to clipboard."
+msgstr "Enlace de la incidencia copiado al portapapeles."
+
+msgid "Issue reopened."
+msgstr "Incidencia reabierta."
+
+msgid "Issues"
+msgstr "Incidencias"
+
+msgid "Issues — %s"
+msgstr "Incidencias — %s"
+
+msgid "Language"
+msgstr "Lenguaje"
+
+msgid "Language Breakdown"
+msgstr "Desglose de lenguajes"
+
+msgid "Language:"
+msgstr "Lenguaje:"
+
+msgid "Last 14 Days Traffic"
+msgstr "Tráfico de los últimos 14 días"
+
+msgid "Last updated: %s"
+msgstr "Última actualización: %s"
+
+msgid "Latest release: %s (%s) — %d downloads"
+msgstr "Última versión: %s (%s) — %d descargas"
+
+msgid "License (optional)"
+msgstr "Licencia (opcional)"
+
+msgid "License URL"
+msgstr "URL de la licencia"
+
+msgid "License name"
+msgstr "Nombre de la licencia"
+
+msgid "Loading branches…"
+msgstr "Cargando ramas…"
+
+msgid "Loading commit details…"
+msgstr "Cargando detalles de la confirmación…"
+
+msgid "Loading commits…"
+msgstr "Cargando confirmaciones…"
+
+msgid "Loading contents: %s"
+msgstr "Cargando contenido: %s"
+
+msgid "Loading file content: %s…"
+msgstr "Cargando contenido del archivo: %s…"
+
+msgid "Loading issues…"
+msgstr "Cargando incidencias…"
+
+msgid "Loading issue…"
+msgstr "Cargando incidencia…"
+
+msgid "Loading notifications…"
+msgstr "Cargando notificaciones…"
+
+msgid "Loading pull requests…"
+msgstr "Cargando solicitudes de extracción…"
+
+msgid "Loading pull request…"
+msgstr "Cargando solicitud de extracción…"
+
+msgid "Loading releases…"
+msgstr "Cargando versiones…"
+
+msgid "Loading release…"
+msgstr "Cargando versión…"
+
+msgid "Loading repositories…"
+msgstr "Cargando repositorios…"
+
+msgid "Loading repository statistics…"
+msgstr "Cargando estadísticas del repositorio…"
+
+msgid "Log and text files (*.log;*.txt)"
+msgstr "Archivos de registro y texto (*.log;*.txt)"
+
+msgid "Mark &all as read"
+msgstr "Marcar &todo como leído"
+
+msgid "Mark as pre-release"
+msgstr "Marcar como versión preliminar"
+
+msgid "Mention"
+msgstr "Mención"
+
+msgid "Merge Pull Request"
+msgstr "Fusionar solicitud de extracción"
+
+msgid "Merged"
+msgstr "Fusionada"
+
+msgid "Message"
+msgstr "Mensaje"
+
+msgid "Move %s to %s"
+msgstr "Mover %s a %s"
+
+msgid "Moving file (%d of %d): %s…"
+msgstr "Moviendo archivo (%d de %d): %s…"
+
+msgid "My Repositories (%d)"
+msgstr "Mis repositorios (%d)"
+
+msgid "Name"
+msgstr "Nombre"
+
+msgid "New branch name"
+msgstr "Nombre de la nueva rama"
+
+msgid "New file name or path"
+msgstr "Nuevo nombre o ruta de archivo"
+
+msgid "New folder name or path"
+msgstr "Nuevo nombre o ruta de carpeta"
+
+msgid "New issue — %s"
+msgstr "Nueva incidencia — %s"
+
+msgid "New verification code copied to clipboard."
+msgstr "Nuevo código de verificación copiado al portapapeles."
+
+msgid "No GitHub account has been added. Would you like to add an account now?"
+msgstr "No se ha agregado ninguna cuenta de GitHub. ¿Desea agregar una cuenta ahora?"
+
+msgid "No account is connected."
+msgstr "No hay ninguna cuenta conectada."
+
+msgid "No branch selected."
+msgstr "No hay ninguna rama seleccionada."
+
+msgid "No branches found."
+msgstr "No se encontraron ramas."
+
+msgid "No changes detected. All %d files in folder '%s' are already up to date on GitHub."
+msgstr "No se detectaron cambios. Todos los %d archivos de la carpeta '%s' ya están actualizados en GitHub."
+
+msgid "No changes detected. All %d selected files are already up to date on GitHub."
+msgstr "No se detectaron cambios. Todos los %d archivos seleccionados ya están actualizados en GitHub."
+
+msgid "No changes detected. File '%s' is already up to date on GitHub."
+msgstr "No se detectaron cambios. El archivo '%s' ya está actualizado en GitHub."
+
+msgid "No comments yet."
+msgstr "Aún no hay comentarios."
+
+msgid "No commits found."
+msgstr "No se encontraron confirmaciones."
+
+msgid "No download link available for this file."
+msgstr "No hay ningún enlace de descarga disponible para este archivo."
+
+msgid "No downloadable files available."
+msgstr "No hay archivos descargables disponibles."
+
+msgid "No issues found."
+msgstr "No se encontraron incidencias."
+
+msgid "No language data available."
+msgstr "No hay datos de lenguajes disponibles."
+
+msgid "No notifications found."
+msgstr "No se encontraron notificaciones."
+
+msgid "No published releases found in this repository."
+msgstr "No se encontraron versiones publicadas en este repositorio."
+
+msgid "No pull requests found."
+msgstr "No se encontraron solicitudes de extracción."
+
+msgid "No releases found."
+msgstr "No se encontraron versiones."
+
+msgid "No repositories are visible with the current account permissions."
+msgstr "No hay repositorios visibles con los permisos actuales de la cuenta."
+
+msgid "No repositories match '%s'."
+msgstr "Ningún repositorio coincide con '%s'."
+
+msgid "No repository selected."
+msgstr "No hay ningún repositorio seleccionado."
+
+msgid "No two-factor authentication key is configured yet.\nOpen GitHub security settings in your browser, start setting up an Authenticator app, click 'setup key', and paste the key below."
+msgstr "Aún no hay ninguna clave de autenticación en dos pasos configurada.\nAbra la configuración de seguridad de GitHub en su navegador, inicie la configuración de una aplicación autenticadora, haga clic en 'setup key' y pegue la clave a continuación."
+
+msgid "None"
+msgstr "Ninguno"
+
+msgid "Notification marked as read."
+msgstr "Notificación marcada como leída."
+
+msgid "Notifications"
+msgstr "Notificaciones"
+
+msgid "Number"
+msgstr "Número"
+
+msgid "One-time setup: register this add-on as an OAuth application on GitHub and enable Device Flow. Enter its public Client ID below, not a client secret or access token."
+msgstr "Configuración única: registre este complemento como una aplicación OAuth en GitHub y habilite Device Flow. Introduzca su Client ID público a continuación, no un secreto de cliente ni un token de acceso."
+
+msgid "Only files and folders can be copied."
+msgstr "Solo se pueden copiar archivos y carpetas."
+
+msgid "Only files and folders can be renamed or moved."
+msgstr "Solo se pueden renombrar o mover archivos y carpetas."
+
+msgid "Only files can be deleted in this step."
+msgstr "Solo se pueden eliminar archivos en este paso."
+
+msgid "Only folders can be opened in this step."
+msgstr "Solo se pueden abrir carpetas en este paso."
+
+msgid "Only unread"
+msgstr "Solo sin leer"
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "Open GitHub"
+msgstr "Abrir GitHub"
+
+msgid "Open New Pull Request — %s"
+msgstr "Abrir nueva solicitud de extracción — %s"
+
+msgid "Open application &registration page"
+msgstr "Abrir página de &registro de la aplicación"
+
+msgid "Open issues: %d"
+msgstr "Incidencias abiertas: %d"
+
+msgid "Opening %s…"
+msgstr "Abriendo %s…"
+
+msgid "Opening issue on web…"
+msgstr "Abriendo incidencia en la web…"
+
+msgid "Package file path"
+msgstr "Ruta del archivo de paquete"
+
+msgid "Packaging and downloading folder %s…"
+msgstr "Empaquetando y descargando la carpeta %s…"
+
+msgid "Path copied: %s"
+msgstr "Ruta copiada: %s"
+
+msgid "Please check required fields."
+msgstr "Compruebe los campos obligatorios."
+
+msgid "Please enter a branch name."
+msgstr "Introduzca un nombre de rama."
+
+msgid "Please enter a commit message."
+msgstr "Por favor, introduce un mensaje de confirmación."
+
+msgid "Please enter a destination file path."
+msgstr "Por favor, introduce una ruta de archivo de destino."
+
+msgid "Please enter a destination folder path."
+msgstr "Por favor, introduce una ruta de carpeta de destino."
+
+msgid "Please enter a file name."
+msgstr "Por favor, introduce un nombre de archivo."
+
+msgid "Please enter a new file name or path."
+msgstr "Por favor, introduce un nuevo nombre o ruta de archivo."
+
+msgid "Please enter a new folder name or path."
+msgstr "Por favor, introduce un nuevo nombre o ruta de carpeta."
+
+msgid "Please enter a publisher name."
+msgstr "Por favor, introduce un nombre de editor."
+
+msgid "Please enter a repository name."
+msgstr "Por favor, introduce un nombre de repositorio."
+
+msgid "Please enter a search keyword."
+msgstr "Por favor, introduce una palabra clave de búsqueda."
+
+msgid "Please enter a title for the pull request."
+msgstr "Por favor, introduce un título para la solicitud de extracción."
+
+msgid "Please enter a valid Base32 setup key or otpauth link."
+msgstr "Por favor, introduce una clave de configuración Base32 o un enlace otpauth válido."
+
+msgid "Please enter a valid file path."
+msgstr "Por favor, introduce una ruta de archivo válida."
+
+msgid "Please enter a valid folder path."
+msgstr "Por favor, introduce una ruta de carpeta válida."
+
+msgid "Please enter a version tag."
+msgstr "Por favor, introduce una etiqueta de versión."
+
+msgid "Please enter an issue title."
+msgstr "Por favor, introduce un título para la incidencia."
+
+msgid "Please enter comment text."
+msgstr "Por favor, introduce el texto del comentario."
+
+msgid "Please select a file or folder to copy."
+msgstr "Por favor, selecciona un archivo o carpeta para copiar."
+
+msgid "Please select a file or folder to rename or move."
+msgstr "Por favor, selecciona un archivo o carpeta para renombrar o mover."
+
+msgid "Please select a file to edit."
+msgstr "Por favor, selecciona un archivo para editar."
+
+msgid "Please select a file to rename or move."
+msgstr "Por favor, selecciona un archivo para renombrar o mover."
+
+msgid "Please select an issue first."
+msgstr "Por favor, selecciona primero una incidencia."
+
+msgid "Please wait until folder contents finish loading."
+msgstr "Por favor, espera hasta que termine de cargarse el contenido de la carpeta."
+
+msgid "Pre-release"
+msgstr "Versión preliminar"
+
+msgid "Private"
+msgstr "Privado"
+
+msgid "Public"
+msgstr "Público"
+
+msgid "Publisher / Author"
+msgstr "Editor / Autor"
+
+msgid "Publishing release: %s…"
+msgstr "Publicando versión: %s…"
+
+msgid "Pull Request"
+msgstr "Solicitud de extracción"
+
+msgid "Pull Request #%s — %s"
+msgstr "Solicitud de extracción #%s — %s"
+
+msgid "Pull Request:"
+msgstr "Solicitud de extracción:"
+
+msgid "Pull Requests"
+msgstr "Solicitudes de extracción"
+
+msgid "Pull Requests — %s"
+msgstr "Solicitudes de extracción — %s"
+
+msgid "Pull request closed."
+msgstr "Solicitud de extracción cerrada."
+
+msgid "Pull request created successfully."
+msgstr "Solicitud de extracción creada correctamente."
+
+msgid "Pull request details"
+msgstr "Detalles de la solicitud de extracción"
+
+msgid "Pull request details copied to clipboard."
+msgstr "Detalles de la solicitud de extracción copiados al portapapeles."
+
+msgid "Pull request merged successfully."
+msgstr "Solicitud de extracción fusionada correctamente."
+
+msgid "Pull request reopened."
+msgstr "Solicitud de extracción reabierta."
+
+msgid "Read"
+msgstr "Leído"
+
+msgid "Ready to connect."
+msgstr "Listo para conectar."
+
+msgid "Reason"
+msgstr "Motivo"
+
+msgid "Release"
+msgstr "Versión"
+
+msgid "Release Details — %s"
+msgstr "Detalles de la versión — %s"
+
+msgid "Release Downloads"
+msgstr "Descargas de la versión"
+
+msgid "Release deleted successfully."
+msgstr "Versión eliminada correctamente."
+
+msgid "Release details copied to clipboard."
+msgstr "Detalles de la versión copiados al portapapeles."
+
+msgid "Release notes"
+msgstr "Notas de la versión"
+
+msgid "Release published successfully."
+msgstr "Versión publicada correctamente."
+
+msgid "Release title"
+msgstr "Título de la versión"
+
+msgid "Release updated successfully."
+msgstr "Versión actualizada correctamente."
+
+msgid "Release was created on GitHub, but uploading the package file failed."
+msgstr "La versión se creó en GitHub, pero falló la subida del archivo de paquete."
+
+msgid "Releases"
+msgstr "Versiones"
+
+msgid "Releases — %s"
+msgstr "Versiones — %s"
+
+msgid "Remove the saved authenticator key from this computer?"
+msgstr "¿Eliminar la clave del autenticador guardada de este equipo?"
+
+msgid "Remove this account and its saved key from this computer? This does not delete the GitHub account or revoke the application's authorization on GitHub."
+msgstr "¿Eliminar esta cuenta y su clave guardada de este equipo? Esto no elimina la cuenta de GitHub ni revoca la autorización de la aplicación en GitHub."
+
+msgid "Removing file from old path: %s…"
+msgstr "Eliminando archivo de la ruta anterior: %s…"
+
+msgid "Rename %s to %s"
+msgstr "Renombrar %s a %s"
+
+msgid "Rename / &move file…"
+msgstr "Renombrar / &mover archivo…"
+
+msgid "Rename / Move File — %s"
+msgstr "Renombrar / mover archivo — %s"
+
+msgid "Rename / Move Folder — %s"
+msgstr "Renombrar / mover carpeta — %s"
+
+msgid "Rename / move %s"
+msgstr "Renombrar / mover %s"
+
+msgid "Rename / move folder %s"
+msgstr "Renombrar / mover carpeta %s"
+
+msgid "Renaming / moving file: %s…"
+msgstr "Renombrando / moviendo archivo: %s…"
+
+msgid "Renaming / moving folder: %s…"
+msgstr "Renombrando / moviendo carpeta: %s…"
+
+msgid "Reopening issue…"
+msgstr "Reabriendo incidencia…"
+
+msgid "Repositories"
+msgstr "Repositorios"
+
+msgid "Repository"
+msgstr "Repositorio"
+
+msgid "Repository Details — %s"
+msgstr "Detalles del repositorio — %s"
+
+msgid "Repository Settings — %s"
+msgstr "Configuración del repositorio — %s"
+
+msgid "Repository address copied."
+msgstr "Dirección del repositorio copiada."
+
+msgid "Repository confirmation name"
+msgstr "Nombre de confirmación del repositorio"
+
+msgid "Repository created successfully: %s"
+msgstr "Repositorio creado correctamente: %s"
+
+msgid "Repository deleted successfully: %s"
+msgstr "Repositorio eliminado correctamente: %s"
+
+msgid "Repository details copied to clipboard."
+msgstr "Detalles del repositorio copiados al portapapeles."
+
+msgid "Repository information"
+msgstr "Información del repositorio"
+
+msgid "Repository name"
+msgstr "Nombre del repositorio"
+
+msgid "Repository name can only contain letters, numbers, hyphens, underscores, and dots."
+msgstr "El nombre del repositorio solo puede contener letras, números, guiones, guiones bajos y puntos."
+
+msgid "Repository saved: %s"
+msgstr "Repositorio guardado: %s"
+
+msgid "Repository settings updated successfully."
+msgstr "Configuración del repositorio actualizada correctamente."
+
+msgid "Repository size: %s"
+msgstr "Tamaño del repositorio: %s"
+
+msgid "Repository starred: %s"
+msgstr "Repositorio destacado: %s"
+
+msgid "Repository statistics"
+msgstr "Estadísticas del repositorio"
+
+msgid "Repository statistics copied to clipboard."
+msgstr "Estadísticas del repositorio copiadas al portapapeles."
+
+msgid "Repository statistics loaded."
+msgstr "Estadísticas del repositorio cargadas."
+
+msgid "Repository statistics — %s"
+msgstr "Estadísticas del repositorio — %s"
+
+msgid "Repository successfully forked: %s"
+msgstr "Repositorio bifurcado correctamente: %s"
+
+msgid "Repository successfully saved: %s"
+msgstr "Repositorio guardado correctamente: %s"
+
+msgid "Repository:"
+msgstr "Repositorio:"
+
+msgid "Repository: %s"
+msgstr "Repositorio: %s"
+
+msgid "Requesting a verification code from GitHub…"
+msgstr "Solicitando un código de verificación a GitHub…"
+
+msgid "Review requested"
+msgstr "Revisión solicitada"
+
+msgid "SHA256 hash copied to clipboard."
+msgstr "Hash SHA256 copiado al portapapeles."
+
+msgid "Save file"
+msgstr "Guardar archivo"
+
+msgid "Save folder as ZIP"
+msgstr "Guardar carpeta como ZIP"
+
+msgid "Save repository as ZIP"
+msgstr "Guardar repositorio como ZIP"
+
+msgid "Saved account: %s"
+msgstr "Cuenta guardada: %s"
+
+msgid "Saving file: %s…"
+msgstr "Guardando archivo: %s…"
+
+msgid "Scanning folder contents: %s…"
+msgstr "Analizando el contenido de la carpeta: %s…"
+
+msgid "Search"
+msgstr "Buscar"
+
+msgid "Search &repositories:"
+msgstr "Buscar &repositorios:"
+
+msgid "Search cleared."
+msgstr "Búsqueda borrada."
+
+msgid "Search failed."
+msgstr "Error en la búsqueda."
+
+msgid "Search keywords"
+msgstr "Palabras clave de búsqueda"
+
+msgid "Search repositories"
+msgstr "Buscar repositorios"
+
+msgid "Search results"
+msgstr "Resultados de la búsqueda"
+
+msgid "Searching repositories: %s…"
+msgstr "Buscando repositorios: %s…"
+
+msgid "Select file to attach"
+msgstr "Seleccionar archivo para adjuntar"
+
+msgid "Select file to upload"
+msgstr "Seleccionar archivo para subir"
+
+msgid "Select file(s) to upload"
+msgstr "Seleccionar archivo(s) para subir"
+
+msgid "Select folder to upload"
+msgstr "Seleccionar carpeta para subir"
+
+msgid "Select package file"
+msgstr "Seleccionar archivo de paquete"
+
+msgid "Selected package file does not exist."
+msgstr "El archivo de paquete seleccionado no existe."
+
+msgid "Setup key or otpauth link"
+msgstr "Clave de configuración o enlace otpauth"
+
+msgid "Size"
+msgstr "Tamaño"
+
+msgid "Source URL must start with 'https://'."
+msgstr "La URL de origen debe comenzar con 'https://'."
+
+msgid "Source and target branches cannot be the same."
+msgstr "Las ramas de origen y destino no pueden ser la misma."
+
+msgid "Source branch"
+msgstr "Rama de origen"
+
+msgid "Source repository URL"
+msgstr "URL del repositorio de origen"
+
+msgid "Star operation failed."
+msgstr "Falló la operación de destacar."
+
+msgid "Star removed: %s"
+msgstr "Estrella eliminada: %s"
+
+msgid "Starred Repositories (%d)"
+msgstr "Repositorios destacados (%d)"
+
+msgid "Stars"
+msgstr "Estrellas"
+
+msgid "Stars:"
+msgstr "Estrellas:"
+
+msgid "Stars: %d"
+msgstr "Estrellas: %d"
+
+msgid "Stat&istics…"
+msgstr "Estad&ísticas…"
+
+msgid "State"
+msgstr "Estado"
+
+msgid "State change"
+msgstr "Cambio de estado"
+
+msgid "State:"
+msgstr "Estado:"
+
+msgid "State: %s | Author: %s | Comments: %s"
+msgstr "Estado: %s | Autor: %s | Comentarios: %s"
+
+msgid "Submission form opened in browser with prefilled data."
+msgstr "Formulario de envío abierto en el navegador con datos precargados."
+
+msgid "Submit Add-on to NVDA Store"
+msgstr "Enviar complemento a NVDA Store"
+
+msgid "Submit Add-on to NVDA Store — %s"
+msgstr "Enviar complemento a NVDA Store — %s"
+
+msgid "Submit via &API"
+msgstr "Enviar mediante &API"
+
+msgid "Submitting add-on to NVDA Store via API…"
+msgstr "Enviando complemento a NVDA Store mediante API…"
+
+msgid "Submodule"
+msgstr "Submódulo"
+
+msgid "Submodules cannot be viewed or downloaded directly as files."
+msgstr "Los submódulos no se pueden ver ni descargar directamente como archivos."
+
+msgid "Subscribed"
+msgstr "Suscrito"
+
+msgid "Symbolic link"
+msgstr "Enlace simbólico"
+
+msgid "Tag"
+msgstr "Etiqueta"
+
+msgid "Target branch"
+msgstr "Rama de destino"
+
+msgid "Template"
+msgstr "Plantilla"
+
+msgid "The authenticator key could not be removed."
+msgstr "No se pudo eliminar la clave del autenticador."
+
+msgid "The authenticator key could not be saved securely."
+msgstr "No se pudo guardar la clave del autenticador de forma segura."
+
+msgid "The browser could not be opened. Open this address manually: "
+msgstr "No se pudo abrir el navegador. Abre esta dirección manualmente: "
+
+msgid "The code could not be copied. Select the verification code field and press Control+C."
+msgstr "No se pudo copiar el código. Selecciona el campo del código de verificación y pulsa Control+C."
+
+msgid "The connection could not be completed. Try again."
+msgstr "No se pudo completar la conexión. Inténtalo de nuevo."
+
+msgid "The connection was declined on GitHub. You can try again."
+msgstr "Se rechazó la conexión en GitHub. Puedes intentarlo de nuevo."
+
+msgid "The default branch '%s' cannot be deleted."
+msgstr "No se puede eliminar la rama predeterminada '%s'."
+
+msgid "The destination path is identical to the current path."
+msgstr "La ruta de destino es idéntica a la ruta actual."
+
+msgid "The local account connection was removed."
+msgstr "Se eliminó la conexión de la cuenta local."
+
+msgid "The new path is identical to the current path."
+msgstr "La nueva ruta es idéntica a la ruta actual."
+
+msgid "The path could not be copied."
+msgstr "No se pudo copiar la ruta."
+
+msgid "The previously loaded list is still shown."
+msgstr "Se sigue mostrando la lista cargada anteriormente."
+
+msgid "The repository address could not be copied."
+msgstr "No se pudo copiar la dirección del repositorio."
+
+msgid "The repository name is invalid."
+msgstr "El nombre del repositorio no es válido."
+
+msgid "The repository or folder was not found, or your account does not have access."
+msgstr "No se encontró el repositorio o la carpeta, o tu cuenta no tiene acceso."
+
+msgid "The saved authenticator key could not be read. Please configure it again."
+msgstr "No se pudo leer la clave del autenticador guardada. Por favor, configúrala de nuevo."
+
+msgid "The saved session belongs to a different account. Remove the local connection and sign in again."
+msgstr "La sesión guardada pertenece a una cuenta diferente. Elimina la conexión local e inicia sesión de nuevo."
+
+msgid "The saved session is missing or expired. Connect your account again."
+msgstr "Falta la sesión guardada o ha caducado. Conecta tu cuenta de nuevo."
+
+msgid "The saved session is no longer valid. Connect your account again."
+msgstr "La sesión guardada ya no es válida. Conecta tu cuenta de nuevo."
+
+msgid "The search query is invalid. Check the search keywords and try again."
+msgstr "La consulta de búsqueda no es válida. Comprueba las palabras clave de búsqueda e inténtalo de nuevo."
+
+msgid "The selected file is too large (%s MB). Maximum attachment size is 1 MB."
+msgstr "El archivo seleccionado es demasiado grande (%s MB). El tamaño máximo de archivo adjunto es de 1 MB."
+
+msgid "The selected folder contains no files."
+msgstr "La carpeta seleccionada no contiene archivos."
+
+msgid "The session could not be renewed. Connect your account again."
+msgstr "No se pudo renovar la sesión. Conecta tu cuenta de nuevo."
+
+msgid "The verification code expired. Start the connection again for a new code."
+msgstr "El código de verificación ha caducado. Inicia la conexión de nuevo para obtener un código nuevo."
+
+msgid "This file is too large to display directly (limit is 5 MB). You can download it instead."
+msgstr "Este archivo es demasiado grande para mostrarlo directamente (el límite es de 5 MB). Puedes descargarlo en su lugar."
+
+msgid "This file is too large to upload through the Contents API (limit is 50 MB)."
+msgstr "Este archivo es demasiado grande para subirlo a través de la API Contents (el límite es de 50 MB)."
+
+msgid "This folder is empty."
+msgstr "Esta carpeta está vacía."
+
+msgid "This folder reaches GitHub's 1,000-item listing limit. A complete listing is not supported in this step."
+msgstr "Esta carpeta alcanza el límite de 1000 elementos en la lista de GitHub. No se admite una lista completa en este paso."
+
+msgid "This item is not a folder. Refresh its parent folder."
+msgstr "Este elemento no es una carpeta. Actualiza su carpeta principal."
+
+msgid "This pull request cannot be merged due to merge conflicts."
+msgstr "Esta solicitud de extracción no se puede fusionar debido a conflictos de fusión."
+
+msgid "This pull request cannot be merged. It may have conflicts or require approval."
+msgstr "Esta solicitud de extracción no se puede fusionar. Puede tener conflictos o requerir aprobación."
+
+msgid "This repository is empty."
+msgstr "Este repositorio está vacío."
+
+msgid "Time remaining: %d seconds"
+msgstr "Tiempo restante: %d segundos"
+
+msgid "Title"
+msgstr "Título"
+
+msgid "To confirm deletion, please type the repository name '%s' exactly."
+msgstr "Para confirmar la eliminación, escribe exactamente el nombre del repositorio '%s'."
+
+msgid "To confirm deletion, please type the repository name (%s) below:"
+msgstr "Para confirmar la eliminación, escribe el nombre del repositorio (%s) a continuación:"
+
+msgid "Top referrers:"
+msgstr "Principales sitios de referencia:"
+
+msgid "Total downloads across all releases: %d"
+msgstr "Total de descargas en todas las versiones: %d"
+
+msgid "Total releases: %d"
+msgstr "Total de versiones: %d"
+
+msgid "Traffic statistics are only available for repositories where you have push access."
+msgstr "Las estadísticas de tráfico solo están disponibles para los repositorios en los que tienes acceso de envío (push)."
+
+msgid "Type"
+msgstr "Tipo"
+
+msgid "Unnamed template"
+msgstr "Plantilla sin nombre"
+
+msgid "Unread"
+msgstr "Sin leer"
+
+msgid "Update %s"
+msgstr "Actualizar %s"
+
+msgid "Updating repository settings…"
+msgstr "Actualizando la configuración del repositorio…"
+
+msgid "Upload %d files"
+msgstr "Subir %d archivos"
+
+msgid "Upload %s"
+msgstr "Subir %s"
+
+msgid "Upload &folder from computer…"
+msgstr "Subir &carpeta desde el equipo…"
+
+msgid "Upload cancelled by user."
+msgstr "Subida cancelada por el usuario."
+
+msgid "Upload complete. %d files have been uploaded to: %s."
+msgstr "Subida completada. Se han subido %d archivos a: %s."
+
+msgid "Upload complete. %d files uploaded, %d unchanged files skipped in: %s."
+msgstr "Subida completada. %d archivos subidos, %d archivos sin cambios omitidos en: %s."
+
+msgid "Upload complete. File '%s' has been uploaded to: %s."
+msgstr "Subida completada. El archivo '%s' se ha subido a: %s."
+
+msgid "Upload complete. Folder '%s' (%d files) has been uploaded to: %s."
+msgstr "Subida completada. La carpeta '%s' (%d archivos) se ha subido a: %s."
+
+msgid "Upload complete. Folder '%s': %d files uploaded, %d unchanged files skipped in: %s."
+msgstr "Subida completada. Carpeta '%s': %d archivos subidos, %d archivos sin cambios omitidos en: %s."
+
+msgid "Upload failed: %s"
+msgstr "Error al subir: %s"
+
+msgid "Upload file — %s"
+msgstr "Subir archivo — %s"
+
+msgid "Upload files — %s"
+msgstr "Subir archivos — %s"
+
+msgid "Upload folder %s"
+msgstr "Subir carpeta %s"
+
+msgid "Upload folder — %s"
+msgstr "Subir carpeta — %s"
+
+msgid "Upload progress"
+msgstr "Progreso de subida"
+
+msgid "Upload status"
+msgstr "Estado de subida"
+
+msgid "Uploading %d files to folder: /%s"
+msgstr "Subiendo %d archivos a la carpeta: /%s"
+
+msgid "Uploading %d files…"
+msgstr "Subiendo %d archivos…"
+
+msgid "Uploading '%s' to folder: /%s"
+msgstr "Subiendo '%s' a la carpeta: /%s"
+
+msgid "Uploading file %s…"
+msgstr "Subiendo archivo %s…"
+
+msgid "Uploading file (%d of %d): %s…"
+msgstr "Subiendo archivo (%d de %d): %s…"
+
+msgid "Uploading file: %s…"
+msgstr "Subiendo archivo: %s…"
+
+msgid "Uploading files…"
+msgstr "Subiendo archivos…"
+
+msgid "Uploading folder '%s' (%d files) to: /%s"
+msgstr "Subiendo carpeta '%s' (%d archivos) a: /%s"
+
+msgid "Uploading folder '%s' (%d files)…"
+msgstr "Subiendo carpeta '%s' (%d archivos)…"
+
+msgid "Uploading folder '%s' (%d of %d): %s…"
+msgstr "Subiendo carpeta '%s' (%d de %d): %s…"
+
+msgid "Verification code"
+msgstr "Código de verificación"
+
+msgid "Verification code copied to clipboard."
+msgstr "Código de verificación copiado al portapapeles."
+
+msgid "Verification code copied."
+msgstr "Código de verificación copiado."
+
+msgid "Verification code:"
+msgstr "Código de verificación:"
+
+msgid "Version"
+msgstr "Versión"
+
+msgid "Version tag"
+msgstr "Etiqueta de versión"
+
+msgid "Version:"
+msgstr "Versión:"
+
+msgid "Views: %d total (%d unique visitors)"
+msgstr "Vistas: %d en total (%d visitantes únicos)"
+
+msgid "Visibility"
+msgstr "Visibilidad"
+
+msgid "Visibility:"
+msgstr "Visibilidad:"
+
+msgid "Warning: This action cannot be undone. This will permanently delete the repository '%s', its code, branches, issues, and releases."
+msgstr "Advertencia: Esta acción no se puede deshacer. Esto eliminará permanentemente el repositorio '%s', su código, ramas, incidencias y versiones."
+
+msgid "Watchers (subscribers): %d"
+msgstr "Observadores (suscriptores): %d"
+
+msgid "Web Address:"
+msgstr "Dirección web:"
+
+msgid "Windows could not read or save the account key. No key will be saved in a plain text file."
+msgstr "Windows no pudo leer ni guardar la clave de la cuenta. No se guardará ninguna clave en un archivo de texto sin formato."
+
+msgid "You are already at the repository root."
+msgstr "Ya estás en la raíz del repositorio."
+
+msgid "Your account does not have permission for this operation. Reconnecting with the required permissions may be required."
+msgstr "Tu cuenta no tiene permiso para esta operación. Puede ser necesario volver a conectar con los permisos requeridos."
+
+msgid "Your password stays on GitHub. You will authorize repository access on GitHub's official verification page using a one-time device code."
+msgstr "Tu contraseña permanece en GitHub. Autorizarás el acceso al repositorio en la página oficial de verificación de GitHub usando un código de dispositivo de un solo uso."
+
+msgid "ZIP files (*.zip)|*.zip|All files (*.*)|*.*"
+msgstr "Archivos ZIP (*.zip)|*.zip|Todos los archivos (*.*)|*.*"
+
+msgid "beta"
+msgstr "beta"
+
+msgid "dev"
+msgstr "desarrollo"
+
+msgid "stable (recommended)"
+msgstr "estable (recomendado)"

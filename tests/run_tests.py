@@ -55,7 +55,7 @@ def check_translations():
     import gettext
     from check_i18n import check_language
     base = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "addon", "locale"))
-    for lang in ("tr", "en"):
+    for lang in ("tr", "en", "es"):
         code_strings, entries, missing = check_language(lang)
         if missing:
             print(f"  ERROR: {lang} has {len(missing)} missing translation strings: {missing}")

@@ -137,7 +137,7 @@ def compile_po_to_mo(po_path, mo_path):
 
 if __name__ == "__main__":
     base = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "addon", "locale"))
-    for lang in ("tr", "en"):
+    for lang in ("tr", "en", "es"):
         po = os.path.join(base, lang, "LC_MESSAGES", "nvda.po")
         mo = os.path.join(base, lang, "LC_MESSAGES", "nvda.mo")
         if os.path.exists(po):

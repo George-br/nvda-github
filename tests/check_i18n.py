@@ -87,7 +87,7 @@ def verify_placeholders(entries):
 
 if __name__ == "__main__":
     results = {}
-    for lang in ("tr", "en"):
+    for lang in ("tr", "en", "es"):
         code_strings, entries, missing = check_language(lang)
         results[lang] = entries
         print(f"\nLanguage [{lang}]: Total in code={len(code_strings)}, Total in PO={len(entries)}, Missing from PO={len(missing)}")
@@ -116,7 +116,8 @@ if __name__ == "__main__":
     for k in en_only:
         print(f"    {repr(k)}")
 
-    empty_tr = [k for k, v in results["tr"].items() if not v and k]
-    print(f"\nEmpty translations in TR: {len(empty_tr)}")
-    for k in empty_tr:
-        print(f"    {repr(k)}")
+    for lang in ("tr", "en", "es"):
+        empty_lang = [k for k, v in results[lang].items() if not v and k]
+        print(f"\nEmpty translations in {lang.upper()}: {len(empty_lang)}")
+        for k in empty_lang:
+            print(f"    {repr(k)}")

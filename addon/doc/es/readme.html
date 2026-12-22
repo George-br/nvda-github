@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía del usuario del complemento GitHub para NVDA</title>
+<style>
+body { max-width: 52rem; margin: 2rem auto; padding: 0 1rem; font-family: system-ui, sans-serif; line-height: 1.7; color: #202020; background: #fff; }
+h1, h2, h3 { line-height: 1.35; } h2 { margin-top: 2rem; }
+a { color: #00478f; text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid #202020; outline-offset: 4px; }
+li { margin-bottom: .6rem; } kbd { font-family: inherit; font-weight: bold; }
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+caption { text-align: left; font-weight: bold; margin-bottom: .6rem; }
+th, td { text-align: left; vertical-align: top; padding: .65rem; border: 1px solid #777; }
+th { background: #f1f1f1; } section { scroll-margin-top: 1rem; }
+code { background-color: #f2f4f7; padding: 2px 6px; border-radius: 4px; font-size: 0.95em; }
+.license-box { background-color: #fff8c5; border: 1px solid #d4a72c; border-left: 5px solid #9a6700; border-radius: 6px; padding: 18px 20px; margin-top: 40px; }
+@media print { body { max-width: none; margin: 0; color: #000; } h2, h3 { break-after: avoid; } }
+</style>
+</head>
+<body>
+<header>
+<h1>Guía del usuario del complemento GitHub para NVDA</h1>
+<p>Versión del complemento: 2026.12.22<br>Versión de NVDA: 2026.3</p>
+<p><strong>Desarrollador</strong><br>
+<a href="https://mehmetaykurt.com.tr">Mehmet Aykurt</a></p>
+<p>Para sugerencias, comentarios y observaciones:<br>
+Correo electrónico: <a href="mailto:m.aykurt38@gmail.com">m.aykurt38@gmail.com</a><br>
+Telegram: <a href="https://t.me/mehmetaykurt">@mehmetaykurt</a></p>
+<h2>Acerca de</h2>
+<p>Este complemento:<br>
+<br>
+Elimina por completo la compleja, recargada y difícil de navegar interfaz web de GitHub para ofrecer una experiencia de escritorio fluida a los usuarios de lectores de pantalla.<br>
+<br>
+Conexión segura de cuenta (flujo de dispositivo OAuth),<br>
+Gestión de repositorios por categorías (Mis repositorios, Repositorios bifurcados, Repositorios destacados; buscar, crear, archivar, eliminación segura),<br>
+Gestión de ramas (cambiar, crear, eliminar),<br>
+Operaciones con archivos y carpetas (ver, editar dentro del complemento, descargar ZIP, subir archivos y carpetas, renombrar, mover, copiar, eliminar),<br>
+Historial de confirmaciones y revisión de diferencias (diff),<br>
+Centro de solicitudes de extracción (Pull Requests) y fusión,<br>
+Seguimiento de incidencias y tareas (plantillas, archivos adjuntos, acciones directas, copiar enlace),<br>
+Versiones y distribución de paquetes,<br>
+Exploración de repositorios públicos (destacar, bifurcar, informar una incidencia directamente),<br>
+Centro de notificaciones,<br>
+Autenticador de dos factores integrado (generador de códigos 2FA / TOTP),<br>
+Lleva estas y otras funciones esenciales de GitHub directamente a NVDA.<br>
+<br>
+Puede abrir el complemento mediante Menú NVDA / Herramientas / GitHub o el atajo NVDA+G;<br>
+Para sugerencias de funciones o comentarios, póngase en contacto con m.aykurt38@gmail.com.</p>
+<p><a href="../en/readme.html" lang="en" hreflang="en">English User Guide</a> | <a href="../tr/readme.html" lang="tr" hreflang="tr">Türkçe kullanım kılavuzu</a></p>
+</header>
+<nav aria-label="Índice">
+<h2>Índice</h2>
+<ul>
+<li><a href="#security">1. Conexión de cuenta y arquitectura de seguridad</a></li>
+<li><a href="#main-window">2. Ventana principal y navegación general</a></li>
+<li><a href="#chapter-1">3. Capítulo 1: Gestión de repositorios, ramas y configuración</a></li>
+<li><a href="#chapter-2">4. Capítulo 2: Operaciones con archivos y carpetas</a></li>
+<li><a href="#chapter-3">5. Capítulo 3: Historial de confirmaciones y revisión de diferencias unificadas (Ctrl+H)</a></li>
+<li><a href="#chapter-4">6. Capítulo 4: Centro de solicitudes de extracción y fusión (Ctrl+P)</a></li>
+<li><a href="#chapter-5">7. Capítulo 5: Incidencias y seguimiento de tareas (Ctrl+I)</a></li>
+<li><a href="#chapter-6">8. Capítulo 6: Versiones y distribución de paquetes (Ctrl+R)</a></li>
+<li><a href="#chapter-7">9. Capítulo 7: Explorar repositorios de GitHub, destacar y bifurcar (Ctrl+Shift+F)</a></li>
+<li><a href="#chapter-8">10. Capítulo 8: Notificaciones de GitHub (Ctrl+Shift+B)</a></li>
+<li><a href="#chapter-9">11. Capítulo 9: Autenticador (2FA / TOTP)</a></li>
+<li><a href="#shortcuts">12. Resumen de atajos de teclado</a></li>
+<li><a href="#license">13. Derechos de autor y licencia</a></li>
+</ul>
+</nav>
+<main>
+<h2 id="security">Conexión de cuenta y arquitectura de seguridad</h2>
+<p>El complemento implementa el estándar oficial <strong>OAuth Device Authorization Flow</strong> de GitHub:</p>
+<ul>
+  <li><strong>Sin compartir contraseña:</strong> Nunca introduce su contraseña de GitHub en el complemento.</li>
+  <li><strong>Código de verificación de un solo uso:</strong> El cuadro de diálogo de conexión proporciona un código de verificación de 8 caracteres. Cópielo con el botón <em>Copiar código</em>, abra la página de aprobación en el navegador con <em>Abrir página de aprobación de GitHub</em>, pegue el código y apruébelo. El complemento completa el inicio de sesión automáticamente.</li>
+  <li><strong>Almacenamiento en el Administrador de credenciales de Windows:</strong> El token de acceso otorgado nunca se guarda en texto plano en su disco duro. Se cifra y se almacena de forma segura en el <em>Administrador de credenciales de Windows</em>.</li>
+  <li><strong>Permisos completos:</strong> Los permisos esenciales, incluidos <code>repo</code> y <code>delete_repo</code>, se configuran automáticamente para permitir la gestión de repositorios, la edición de archivos, las incidencias, las versiones, las solicitudes de extracción y la eliminación segura.</li>
+  <li><strong>Desconexión en cualquier momento:</strong> Elimine la clave guardada localmente cuando lo desee desde <em>Cuenta &gt; Eliminar conexión local</em> en el menú principal. Esto solo cierra la sesión en su equipo local; su cuenta y sus repositorios de GitHub no se ven afectados.</li>
+</ul>
+
+<h3>Guía paso a paso para conectar la cuenta</h3>
+<p>Cuando se inicia el complemento por primera vez o después de eliminar una conexión local, siga estos pasos en orden:</p>
+<ol>
+  <li><strong>Aviso de configuración de cuenta:</strong> Al pulsar <code>NVDA + G</code> sin una cuenta activa, aparece un diálogo de confirmación: <em>"No se ha añadido ninguna cuenta de GitHub. ¿Desea añadir una cuenta ahora?"</em>. El foco se sitúa directamente en el botón <strong>Sí</strong>; pulse <strong>Intro</strong> para abrir el asistente de configuración.</li>
+  <li><strong>Obtener y copiar el código de dispositivo:</strong> Se abre el cuadro de diálogo <em>"Conectar cuenta de GitHub"</em>. Con el ID de cliente público preconfigurado, el foco se sitúa directamente en el botón <strong>"Iniciar conexión"</strong> (Alt+I); pulse <strong>Intro</strong>. El complemento solicita a GitHub un código de dispositivo de un solo uso de 8 caracteres y coloca el foco en el campo del código al recibirlo. Pulse <strong>Tabulador</strong> una vez para llegar a <strong>"Copiar código"</strong> y pulse <strong>Intro</strong> para copiarlo al portapapeles. Pulse <strong>Tabulador</strong> una vez más para ir a <strong>"Abrir página de aprobación de GitHub"</strong> y pulse <strong>Intro</strong> para abrir la página oficial de verificación en su navegador predeterminado.</li>
+  <li><strong>Navegador: confirmación de cuenta e introducción del código:</strong> Si ya ha iniciado sesión en GitHub en el navegador, la pantalla <em>Device Activation</em> muestra su perfil; haga clic en <strong>"Continue as &lt;Usuario&gt;"</strong> (o inicie sesión si se solicita). A continuación aparece la página <em>Authorize device</em> con el foco en el cuadro de entrada; pulse <code>Ctrl + V</code> para pegar el código de 8 caracteres, pulse <strong>Tabulador</strong> hasta <strong>"Continue"</strong> y pulse <strong>Intro</strong>.</li>
+  <li><strong>Autorización de los permisos de la aplicación:</strong> La página de autorización muestra los permisos solicitados (gestión de repositorios, operaciones con archivos y ramas, versiones, solicitudes de extracción y eliminación de repositorios). Navegue con <strong>Tabulador</strong> y haga clic en <strong>"Authorize &lt;Usuario&gt;"</strong>.</li>
+  <li><strong>Confirmación de seguridad de GitHub (modo Sudo / 2FA):</strong> Dado que se solicitan permisos elevados, GitHub exige seguridad reforzada (modo sudo) mostrando <em>Confirm access</em>. Introduzca su código de autenticación de dos factores (aplicación autenticadora, SMS o correo electrónico) o su contraseña y haga clic en <strong>"Confirm"</strong>.</li>
+  <li><strong>Configuración completada y repositorios cargados:</strong> El navegador anuncia <em>"Congratulations, you're all set! Your device is now connected."</em> y ya puede cerrarse. En segundo plano, el complemento detecta de inmediato la autorización y cierra automáticamente el diálogo de conexión. La barra de título de la ventana principal se actualiza a <em>"GitHub — Cuenta conectada: &lt;Usuario&gt;"</em>. NVDA anuncia <em>"Cargando repositorios…"</em> seguido de <em>"X repositorios listados."</em>, y el foco pasa directamente al cuadro de búsqueda instantánea. El complemento está listo para usarse.</li>
+</ol>
+
+<h2 id="main-window">Ventana principal y navegación general</h2>
+<p>Abra o enfoque el complemento desde cualquier lugar de Windows con:</p>
+<p><code>NVDA + G</code> (o <em>Menú NVDA &gt; Herramientas &gt; GitHub…</em>)</p>
+
+<p>Al abrirse la ventana principal, la barra de título anuncia su nombre de usuario conectado de GitHub. La interfaz está diseñada para una ergonomía óptima con lector de pantalla y eficiencia de teclado, en el siguiente orden de tabulación:</p>
+<ol>
+  <li><strong>Buscar repositorios (Ctrl+F):</strong> Un campo de búsqueda instantánea para filtrar sus repositorios por nombre en todas las categorías.</li>
+  <li><strong>Árbol de repositorios (panel izquierdo):</strong> Una vista jerárquica que organiza sus repositorios en tres categorías contraíbles y expandibles:
+    <ul>
+      <li><strong>Mis repositorios:</strong> Repositorios no bifurcados de su propiedad o en los que colabora.</li>
+      <li><strong>Repositorios bifurcados:</strong> Repositorios que ha bifurcado desde otras cuentas hacia su perfil de GitHub.</li>
+      <li><strong>Repositorios destacados:</strong> Proyectos de código abierto que ha marcado con estrella en GitHub.</li>
+    </ul>
+    Cada categoría muestra el número de repositorios entre paréntesis. Pulse <strong>Flecha derecha</strong> para expandir una categoría, <strong>Flecha izquierda</strong> para contraerla y <strong>Flecha arriba/abajo</strong> para desplazarse entre categorías y repositorios.</li>
+  <li><strong>Selector de rama (Ctrl+B):</strong> Una lista desplegable para cambiar entre las ramas del repositorio.</li>
+  <li><strong>Lista de contenido (panel derecho):</strong> Una lista detallada que muestra los archivos y carpetas (Nombre, Tipo) del repositorio y la rama seleccionados.</li>
+  <li><strong>Botón Menú (Alt+M):</strong> Abre el menú principal organizado en 5 submenús claros (<strong>Cuenta</strong>, <strong>Repositorio</strong>, <strong>Rama</strong>, <strong>Archivo</strong> y <strong>Herramientas</strong>).</li>
+  <li><strong>Botón Cerrar (Alt+K o Alt+C):</strong> Cierra la ventana principal de forma segura.</li>
+</ol>
+
+<p><strong>Teclas esenciales de navegación:</strong></p>
+<ul>
+  <li><strong>Tab / Shift+Tab:</strong> Recorre el cuadro de búsqueda, el árbol de repositorios, el selector de rama, la lista de contenido y los botones Menú y Cerrar.</li>
+  <li><strong>Flecha derecha / Flecha izquierda (en el árbol de repositorios):</strong> Expande o contrae las categorías <em>Mis repositorios</em>, <em>Repositorios bifurcados</em> y <em>Repositorios destacados</em>.</li>
+  <li><strong>Intro (en una carpeta):</strong> Entra en la carpeta y muestra su contenido.</li>
+  <li><strong>Retroceso:</strong> Sube al directorio padre y devuelve el foco a la carpeta de la que salió.</li>
+  <li><strong>F5:</strong> Actualiza los repositorios (incluidos los propios, bifurcados y destacados) o el contenido de la carpeta directamente desde GitHub.</li>
+  <li><strong>Alt+M:</strong> Abre el menú completo de acciones.</li>
+  <li><strong>Alt+K (o Alt+C):</strong> Cierra el cuadro de diálogo de forma segura. (La tecla Escape está protegida en la ventana principal para evitar cierres accidentales).</li>
+  <li><strong>Tecla Aplicaciones (o Shift+F10):</strong> Abre un menú contextual adaptado al foco actual (acciones de repositorio en repositorios, operaciones de rama en el selector de rama, acciones de archivo/carpeta en el contenido).</li>
+</ul>
+
+<h2 id="chapter-1">Capítulo 1: Gestión de repositorios, ramas y configuración</h2>
+<p>Gestione sus repositorios con control total desde el árbol o desde el menú principal:</p>
+
+<h3>1. Búsqueda instantánea de repositorios (Ctrl+F)</h3>
+<p>Pulse <code>Ctrl+F</code> para enfocar el cuadro de búsqueda. Al escribir palabras clave se filtran en tiempo real los repositorios de <strong>Mis repositorios</strong>, <strong>Repositorios bifurcados</strong> y <strong>Repositorios destacados</strong>, expandiendo automáticamente las categorías con coincidencias y anunciando el número total de resultados. La búsqueda no distingue entre mayúsculas y minúsculas y es compatible con Unicode. Pulse Flecha abajo o Intro para ir al árbol filtrado, o Escape para limpiar la búsqueda.</p>
+
+<h3>2. Crear un nuevo repositorio (Ctrl+Shift+N)</h3>
+<p>Abra el cuadro de creación con <code>Ctrl+Shift+N</code>. Indique el nombre del repositorio (p. ej. <code>mi-nuevo-proyecto</code>), una descripción opcional, la visibilidad (<strong>Público</strong> o <strong>Privado</strong>), elija si inicializarlo con un archivo README y, opcionalmente, seleccione una licencia de código abierto (como <strong>GNU General Public License v2.0 (GPL-2.0)</strong>, <strong>GNU GPL v3.0</strong>, <strong>MIT License</strong>, <strong>Apache 2.0</strong>, <strong>BSD</strong> o <strong>The Unlicense</strong>; por defecto es <em>Ninguna</em>). Al confirmar, el repositorio se crea en GitHub en segundos y queda seleccionado en el árbol.</p>
+
+<h3>3. Configuración del repositorio, archivado y eliminación segura</h3>
+<p>Gestione y elimine repositorios mediante el menú <em>Repositorio</em> o el menú contextual (Shift+F10):</p>
+<ul>
+  <li><strong>Descripción y visibilidad:</strong> Actualice el resumen del repositorio y alterne entre <strong>Público</strong> y <strong>Privado</strong> en <em>Configuración del repositorio…</em>.</li>
+  <li><strong>Archivar repositorio:</strong> Marque <em>Archivar este repositorio (dejarlo de solo lectura)</em> para bloquear cambios.</li>
+  <li><strong>Eliminación segura:</strong> Puede eliminar un repositorio directamente desde <strong>Eliminar repositorio…</strong> en los menús <em>Repositorio</em> y contextual, o desde el botón de la <em>Zona de peligro</em> en <em>Configuración del repositorio…</em>. El cuadro de confirmación solicita escribir el nombre del repositorio para evitar pérdidas accidentales; puede escribirlo y pulsar <strong>Intro</strong> o hacer clic en <em>Entiendo, eliminar este repositorio</em>. La comprobación no distingue entre mayúsculas y minúsculas.</li>
+</ul>
+
+<h3>4. Consultar detalles y estadísticas del repositorio</h3>
+<p>Desde el menú contextual del árbol de repositorios (<strong>Shift+F10</strong>) o <em>Repositorio &gt; Estadísticas…</em>, consulte estadísticas completas en una sola pantalla accesible: estrellas, bifurcaciones, observadores (suscriptores), incidencias abiertas y tamaño del repositorio; número total de versiones, descargas acumuladas de todas las versiones, resumen de la última versión y recuentos por versión y por archivo de la más reciente a la más antigua; tráfico de los últimos 14 días (visitas, clonaciones y principales referentes para repositorios con permiso de escritura); y distribución por lenguajes. Pulse <strong>F5</strong> para actualizar o haga clic en <em>Copiar estadísticas</em> para copiar el informe completo.</p>
+<p>Seleccione <em>Detalles del repositorio…</em> en el menú o menú contextual para revisar el nombre, propietario, descripción, rama predeterminada, visibilidad, estado de archivado, estrellas, bifurcaciones, incidencias abiertas, URL web y URL de clonación Git. Copie todos los metadatos al portapapeles con <em>Copiar detalles</em>.</p>
+
+<h3>5. Copiar dirección del repositorio y abrir en GitHub</h3>
+<p>Elija <em>Copiar dirección del repositorio</em> para copiar la URL HTTPS directamente al portapapeles, o <em>Abrir repositorio en GitHub</em> para ver el proyecto en su navegador predeterminado.</p>
+
+<h3>6. Descargar repositorio como ZIP</h3>
+<p>Elija <em>Descargar repositorio (ZIP)…</em> para descargar todo el contenido de la rama actual en un archivo ZIP.</p>
+
+<h3>7. Gestión de ramas (Ctrl+B, crear rama, eliminar rama)</h3>
+<p>Al seleccionar un repositorio se cargan automáticamente todas sus ramas en segundo plano. Pulse <strong>Tabulador</strong> desde el árbol de repositorios o pulse <code>Ctrl+B</code> directamente para ir al selector de rama y cambiar con Flecha arriba/abajo; la lista de contenido y las operaciones de archivo se actualizan al instante para esa rama.</p>
+<ul>
+  <li><strong>Menú contextual de rama (Shift+F10):</strong> Con el foco en el selector de rama, pulse <strong>Shift+F10</strong> o la tecla Aplicaciones para acceder a: <em>Nueva rama…</em>, <em>Eliminar rama actual…</em> y <em>Actualizar ramas</em>.</li>
+  <li><strong>Crear rama:</strong> Seleccione <em>Nueva rama…</em> en el menú contextual de rama (Shift+F10) o en el menú <em>Rama</em> para ramificar desde cualquier rama existente. Se aplican todas las reglas de nombres de Git.</li>
+  <li><strong>Eliminar rama:</strong> Seleccione <em>Eliminar rama actual…</em> en el menú contextual de rama (Shift+F10) o en el menú <em>Rama</em> para eliminar una rama. La rama predeterminada del repositorio está protegida contra eliminación.</li>
+</ul>
+
+<h2 id="chapter-2">Capítulo 2: Operaciones con archivos y carpetas</h2>
+<p>Realice gestión directa de archivos en la rama seleccionada del repositorio:</p>
+
+<h3>1. Ver y leer el contenido de un archivo (Intro)</h3>
+<p>Al pulsar <strong>Intro</strong> sobre cualquier archivo de código, script o texto, se abre su contenido completo en un visor de texto nativo y accesible. Lea línea por línea con las flechas, copie todo al portapapeles con <strong>Alt+A</strong>, haga clic en <em>Editar archivo…</em> para pasar al modo editor, o cierre con <strong>Alt+C</strong> (o <strong>Alt+K</strong>) o <strong>Escape</strong>. En archivos binarios se ofrece la opción de descarga directa.</p>
+
+<h3>2. Editar archivos dentro del complemento (Ctrl+E)</h3>
+<p>Pulse <code>Ctrl+E</code> en cualquier archivo de la lista de contenido (o haga clic en <em>Editar archivo…</em> en el visor) para editarlo directamente dentro de NVDA. Realice sus cambios en el editor multilínea accesible, escriba un mensaje de confirmación y pulse <code>Ctrl+S</code> o haga clic en <strong>Guardar</strong> para confirmar el archivo actualizado en GitHub. Incluye un límite de seguridad de 5 MB y sincronización automática del SHA en ediciones consecutivas.</p>
+
+<h3>3. Descargar archivos y carpetas (Ctrl+S)</h3>
+<p>Al pulsar <code>Ctrl+S</code> sobre un elemento de la lista de contenido:</p>
+<ul>
+  <li><strong>Si es un archivo:</strong> Guarda el archivo directamente en su equipo con su nombre original.</li>
+  <li><strong>Si es una carpeta:</strong> El complemento empaqueta de forma recursiva todos sus archivos y subcarpetas en un único archivo <em>nombre-carpeta.zip</em>.</li>
+</ul>
+
+<h3>4. Crear un nuevo archivo (Ctrl+N)</h3>
+<p>Pulse <code>Ctrl+N</code> para indicar el nombre del archivo (p. ej. <code>notas.txt</code>), el mensaje de confirmación y el contenido, enviando el archivo directamente a GitHub.</p>
+
+<h3>5. Subir archivos desde el equipo (individual o múltiple - Ctrl+U)</h3>
+<p>Pulse <code>Ctrl+U</code>, abra el menú contextual (Shift+F10) o seleccione <em>Archivo &gt; Subir archivo(s) desde el equipo…</em> para subir un archivo o seleccionar <strong>varios archivos</strong> a la vez con las teclas estándar de Windows. La ventana permanece abierta con una barra de progreso en tiempo real, contadores, avisos por voz y un botón Cancelar. Antes de subir, el complemento compara automáticamente el hash SHA-1 Git blob de cada archivo local con GitHub y omite los archivos sin cambios, subiendo solo los nuevos o modificados. Al finalizar, un resumen indica cuántos archivos se subieron y cuántos se omitieron, y al cerrar se actualiza el listado.</p>
+
+<h3>6. Subir carpetas desde el equipo (Ctrl+Shift+U)</h3>
+<p>Para subir un directorio completo con todas sus subcarpetas y archivos al repositorio, pulse <code>Ctrl+Shift+U</code> o elija <em>Archivo &gt; Subir carpeta desde el equipo…</em>. Seleccione la carpeta en su equipo; el complemento analiza el árbol completo y confirma el total de archivos. Durante la subida se muestra el progreso en vivo, se verbalizan las rutas y hay un botón Cancelar. Los hashes remotos se obtienen en una sola solicitud para omitir automáticamente los archivos sin cambios y subir solo los nuevos o modificados. Al terminar, un resumen muestra cuántos archivos se subieron y omitieron, y al pulsar Cerrar se actualiza la vista.</p>
+
+<h3>7. Renombrar y mover archivos o carpetas (F2)</h3>
+<p>Pulse <strong>F2</strong> sobre cualquier archivo o carpeta de la lista de contenido, abra el menú contextual (Shift+F10) o seleccione <em>Archivo &gt; Renombrar o mover…</em> para cambiar su nombre o moverlo a otro directorio del repositorio:</p>
+<ul>
+  <li><strong>Renombrar un archivo o carpeta:</strong> Para cambiar solo el nombre (p. ej. de <code>notas.txt</code> a <code>notas-v2.txt</code>, o la carpeta <code>addon</code> a <code>miAddon</code>), edite el nombre y confirme. Al renombrar una carpeta, todos sus archivos y subdirectorios se mueven automáticamente.</li>
+  <li><strong>Mover a otra carpeta:</strong> Para mover el elemento a un directorio nuevo o existente, anteponga la ruta de destino (p. ej. <code>archivo/notas.txt</code> o mover la carpeta <code>addon</code> a <code>src/addon</code>). Mover una carpeta dentro de sí misma o de una subcarpeta suya está bloqueado por seguridad.</li>
+</ul>
+<p>El complemento conserva intactos el contenido y la jerarquía en la nueva ubicación, elimina la ruta anterior y actualiza el listado al finalizar.</p>
+
+<h3>8. Copiar archivos y carpetas (Ctrl+Shift+C)</h3>
+<p>Para duplicar un archivo o carpeta existente en una nueva ruta sin eliminar el original, pulse <code>Ctrl+Shift+C</code>, abra el menú contextual (Shift+F10) o elija <em>Archivo &gt; Copiar archivo o carpeta…</em>:</p>
+<ul>
+  <li><strong>Copiar un archivo:</strong> Seleccione un archivo (p. ej. <code>notas.txt</code>) y cópielo a una nueva ruta (p. ej. <code>addon/notas.txt</code>) o introduzca una carpeta de destino terminada en barra (p. ej. <code>addon/</code>). El archivo original permanece intacto.</li>
+  <li><strong>Copiar una carpeta:</strong> Duplique una carpeta completa (p. ej. <code>doc</code>) con todos sus archivos y subdirectorios en un nuevo destino (p. ej. <code>addon/doc</code>). La carpeta original no se modifica. Copiar una carpeta dentro de sí misma o de una subcarpeta suya está prohibido por seguridad.</li>
+</ul>
+<p>El lector de pantalla informa del progreso a medida que se copia cada archivo y la lista se actualiza al terminar.</p>
+
+<h3>9. Copiar ruta del elemento al portapapeles</h3>
+<p>Elija <em>Copiar ruta del elemento</em> en el menú contextual para copiar la ruta relativa al repositorio (p. ej. <code>src/utils/helper.py</code>) al portapapeles.</p>
+
+<h3>10. Eliminar un archivo (Supr)</h3>
+<p>Pulse <strong>Supr</strong> sobre cualquier archivo para abrir el diálogo de confirmación y confirmar su eliminación.</p>
+
+<h2 id="chapter-3">Capítulo 3: Historial de confirmaciones y revisión de diferencias unificadas (Ctrl+H)</h2>
+<p>Siga todos los cambios de código y el historial del proyecto directamente desde NVDA:</p>
+<ul>
+  <li><strong>Explorar confirmaciones (Ctrl+H):</strong> Pulse <code>Ctrl+H</code> o elija <em>Herramientas &gt; Historial de confirmaciones…</em> para listar las confirmaciones de la rama seleccionada con SHA corto, mensaje, autor y fecha. Pulse <strong>F5</strong> para actualizar.</li>
+  <li><strong>Detalles y diferencias (Intro):</strong> Al pulsar <strong>Intro</strong> en una confirmación se muestra el mensaje completo, los archivos modificados, las estadísticas de líneas añadidas/eliminadas (+/-) y los parches de diferencias unificadas en un cuadro de texto accesible.</li>
+  <li><strong>Copiar detalles:</strong> Haga clic en <em>Copiar detalles</em> para copiar todo el parche y los metadatos al portapapeles.</li>
+</ul>
+
+<h2 id="chapter-4">Capítulo 4: Centro de solicitudes de extracción y fusión (Ctrl+P)</h2>
+<p>Flujo completo de colaboración sin navegador web:</p>
+<ul>
+  <li><strong>Listar solicitudes de extracción (Ctrl+P):</strong> Pulse <code>Ctrl+P</code> o elija <em>Herramientas &gt; Solicitudes de extracción…</em> para verlas con estado (Abierta, Cerrada, Fusionada), autor, ramas y fecha de creación. Filtre por Abiertas, Cerradas o Todas. Pulse <strong>F5</strong> para actualizar.</li>
+  <li><strong>Abrir una nueva solicitud de extracción (Ctrl+N):</strong> Elija la rama de origen (head) y la rama de destino (base), indique título y descripción y envíela en segundos. Verifica automáticamente que existan al menos dos ramas.</li>
+  <li><strong>Revisar detalles y diferencias de código (Intro):</strong> Al pulsar <strong>Intro</strong> se muestra la descripción, los archivos cambiados con sus parches diff y el historial cronológico de comentarios.</li>
+  <li><strong>Debate y estado:</strong> Publique comentarios, cierre o vuelva a abrir solicitudes de extracción directamente desde el diálogo.</li>
+  <li><strong>Fusionar solicitudes de extracción:</strong> Haga clic en <em>Fusionar solicitud de extracción…</em> en cualquier PR abierta para fusionar los cambios en la rama de destino con detección clara de conflictos.</li>
+</ul>
+
+<h2 id="chapter-5">Capítulo 5: Incidencias y seguimiento de tareas (Ctrl+I)</h2>
+<p>Gestione incidencias, sugerencias e hitos:</p>
+<ul>
+  <li><strong>Listar incidencias y cambiar estado directamente (Ctrl+I):</strong> Pulse <code>Ctrl+I</code> o elija <em>Herramientas &gt; Incidencias…</em> para listar incidencias abiertas o cerradas con filtrado inmediato. Cierre o vuelva a abrir una incidencia directamente desde la lista con el botón <strong>"Cerrar incidencia"</strong> / <strong>"Reabrir incidencia"</strong>. Pulse <strong>F5</strong> para actualizar.</li>
+  <li><strong>Copiar enlace de incidencia (Ctrl+Shift+C):</strong> Copia al instante la URL web de GitHub de la incidencia seleccionada al portapapeles.</li>
+  <li><strong>Menú contextual de incidencias (Shift+F10 o tecla Aplicaciones):</strong> Ofrece: Ver incidencia, Cerrar / Reabrir incidencia, Copiar enlace (<code>Ctrl+Shift+C</code>) y Abrir en la web.</li>
+  <li><strong>Abrir nueva incidencia y soporte de plantillas (Ctrl+Shift+I o Ctrl+N en el diálogo):</strong> Detecta automáticamente las plantillas de incidencias del repositorio (tanto Markdown como formularios YAML de GitHub) y rellena el cuerpo limpiamente.</li>
+  <li><strong>Archivos y registros adjuntos contraíbles:</strong> Adjunte registros o archivos de texto mediante el botón <em>"Añadir archivo…"</em>; se incrustan como bloques Markdown contraíbles accesibles (<code>&lt;details&gt;&lt;summary&gt;</code>).</li>
+  <li><strong>Ver detalles y comentarios (Intro):</strong> Consulte autor, fecha de creación, descripción e historial completo de comentarios en un cuadro de texto accesible.</li>
+  <li><strong>Añadir comentarios y cambiar estado en detalles:</strong> Publique nuevos comentarios y actualice el estado directamente desde la vista de detalles.</li>
+</ul>
+
+<h2 id="chapter-6">Capítulo 6: Versiones y distribución de paquetes (Ctrl+R)</h2>
+<p>Pensado para autores de complementos de NVDA y publicaciones de código abierto:</p>
+<ul>
+  <li><strong>Explorar versiones (Ctrl+R):</strong> Pulse <code>Ctrl+R</code> o elija <em>Herramientas &gt; Versiones…</em> para inspeccionar versiones publicadas, etiquetas y notas de cambios. Pulse <strong>F5</strong> para actualizar.</li>
+  <li><strong>Publicar una nueva versión (Ctrl+Shift+R o Ctrl+N en el diálogo):</strong> Indique etiqueta, título, notas de descripción y adjunte un paquete (p. ej. <code>.nvda-addon</code>) para publicarlo en GitHub en un solo paso.</li>
+  <li><strong>Detalles de versión, descarga de archivos y copia de SHA256 (Intro):</strong> Lea las notas completas, descargue paquetes con <em>Descargar archivo…</em>, copie la URL directa con <em>Copiar enlace de descarga</em> (Ctrl+C) o calcule y copie la suma SHA256 en segundos con <em>Copiar hash SHA256</em> (Alt+S o Ctrl+Shift+S) sin necesidad de descargar el archivo al disco —ideal para manifiestos JSON de envío. También hay un menú contextual (<strong>Shift+F10</strong>) en la lista de archivos descargables.</li>
+  <li><strong>Editar y eliminar versiones:</strong> Actualice etiqueta, título y notas con <em>Editar versión…</em>, o elimine versiones obsoletas con <em>Eliminar versión…</em>.</li>
+  <li><strong>Enviar complemento a la tienda de NVDA… (Ctrl+Shift+S):</strong> Envíe su complemento o nueva versión directamente a la tienda oficial de NVDA (<code>nvaccess/addon-datastore</code>). Detecta automáticamente el enlace de descarga del paquete <code>.nvda-addon</code>, la URL del repositorio y la versión de la última publicación, prellenando el formulario oficial. Puede completar el envío en el navegador o copiar el Markdown de la plantilla al portapapeles.</li>
+</ul>
+
+<h2 id="chapter-7">Capítulo 7: Explorar repositorios de GitHub, destacar y bifurcar (Ctrl+Shift+F)</h2>
+<p>Explore todo el universo público de GitHub:</p>
+<ul>
+  <li><strong>Búsqueda global de repositorios (Ctrl+Shift+F):</strong> Busque en todos los repositorios públicos de GitHub por palabras clave desde <em>Herramientas &gt; Explorar repositorios de GitHub…</em> o <code>Ctrl+Shift+F</code>.</li>
+  <li><strong>Inspeccionar repositorios (Intro):</strong> Revise nombre, estrellas, bifurcaciones, lenguaje principal y descripción. Pulse Intro para ver todos los detalles y las URL de clonación.</li>
+  <li><strong>Informar una incidencia directamente (Ctrl+N) o ver incidencias (Ctrl+I):</strong> Pulse <strong>"Nueva incidencia…"</strong> (<code>Ctrl+N</code>) para enviar un informe de error a cualquier repositorio encontrado sin abrir el navegador, con soporte de plantillas y adjuntos. Pulse <strong>"Incidencias…"</strong> (<code>Ctrl+I</code>) para revisar las existentes.</li>
+  <li><strong>Menú contextual de resultados (Shift+F10 o tecla Aplicaciones):</strong> Acceso rápido a Detalles del repositorio, Incidencias, Nueva incidencia, Destacar/Quitar estrella, Bifurcar y Abrir en la web.</li>
+  <li><strong>Destacar / Quitar estrella:</strong> Marque proyectos interesantes con estrella o cambie su estado con un solo clic.</li>
+  <li><strong>Bifurcar:</strong> Haga clic en <em>Bifurcar a mi cuenta…</em> para clonar cualquier proyecto de código abierto en su perfil de GitHub.</li>
+</ul>
+
+<h2 id="chapter-8">Capítulo 8: Notificaciones de GitHub (Ctrl+Shift+B)</h2>
+<p>Manténgase al día con toda la actividad de sus repositorios:</p>
+<ul>
+  <li><strong>Abrir notificaciones (Ctrl+Shift+B):</strong> Elija <em>Herramientas &gt; Notificaciones…</em> o pulse <code>Ctrl+Shift+B</code> para listar las notificaciones con filtro <em>Solo no leídas</em> o <em>Todas</em>. Pulse <strong>F5</strong> para actualizar.</li>
+  <li><strong>Enrutamiento inteligente dentro del complemento (Intro):</strong> Al pulsar <strong>Intro</strong> o <strong>Ver notificación…</strong>, las solicitudes de extracción se abren en el centro de solicitudes, las incidencias en el diálogo de incidencias y las versiones en el de versiones, marcándolas como leídas automáticamente.</li>
+  <li><strong>Marcar como leída:</strong> Pulse <strong>Espacio</strong> para marcar una notificación como leída, o haga clic en <strong>Marcar todas como leídas</strong>.</li>
+  <li><strong>Abrir en la web:</strong> Abra la conversación en GitHub en su navegador si lo desea.</li>
+</ul>
+
+<h2 id="chapter-9">Capítulo 9: Autenticador (2FA / TOTP)</h2>
+<p>Genere códigos temporales de 6 dígitos para autenticación en dos factores (2FA / TOTP) necesarios al iniciar sesión en GitHub o confirmar acciones sensibles (modo sudo) directamente dentro de NVDA, sin necesitar una aplicación móvil adicional.</p>
+
+<p>Ábralo desde la ventana principal mediante <em>Alt+M &gt; Herramientas &gt; Autenticador…</em>. Está disponible incluso si no hay ninguna cuenta de GitHub conectada al complemento.</p>
+
+<h3>1. Configuración inicial paso a paso (vincular 2FA de GitHub)</h3>
+<p>Cuando aún no hay ninguna clave guardada, el diálogo se abre en modo configuración. Siga estos pasos para vincularlo con su cuenta de GitHub:</p>
+<ol>
+  <li>Abra <em>Herramientas &gt; Autenticador…</em> en el menú principal.</li>
+  <li>Pulse <strong>"Abrir configuración 2FA de GitHub en el navegador"</strong>. Se abrirá la página de seguridad de GitHub (<code>https://github.com/settings/security</code>).</li>
+  <li>En <strong>Two-factor authentication</strong>, active o edite el método <strong>Authenticator app</strong>.</li>
+  <li>Junto al código QR o debajo de él, haga clic en el enlace <strong>"setup key"</strong> y copie la clave secreta Base32 (o un URI <code>otpauth://</code>).</li>
+  <li>Vuelva al cuadro de diálogo Autenticador en NVDA, pegue la clave en <strong>"Clave de configuración o enlace otpauth:"</strong> y pulse <strong>"Guardar"</strong>.</li>
+  <li>El complemento genera de inmediato su código de 6 dígitos y cambia a la vista activa. Pulse <strong>"Copiar"</strong>, pegue el código en el aviso de verificación de GitHub en el navegador y complete la configuración.</li>
+</ol>
+<p><strong>Importante:</strong> Al finalizar la configuración de 2FA, GitHub entrega <em>códigos de recuperación</em> de un solo uso. Guárdelos en un lugar seguro por si cambia de equipo o pierde su clave.</p>
+
+<h3>2. Uso diario y controles del diálogo</h3>
+<p>Una vez configurado, al abrir <em>Herramientas &gt; Autenticador…</em> irá directamente a la vista del código en vivo. Los controles siguen este orden de tabulación:</p>
+<ul>
+  <li><strong>Código de verificación:</strong> Campo de solo lectura con el código actual de 6 dígitos, navegable carácter por carácter con las flechas.</li>
+  <li><strong>Tiempo restante:</strong> Cuenta atrás en vivo que indica cuántos segundos faltan para el siguiente código (los códigos cambian cada 30 segundos).</li>
+  <li><strong>Copiar:</strong> Copia al instante el código actual de 6 dígitos al portapapeles con confirmación por voz.</li>
+  <li><strong>Enviar automáticamente el código al portapapeles al actualizar:</strong> <em>Desmarcado por defecto</em>. Cuando está activado, cada vez que se cumple el ciclo de 30 segundos y se genera un nuevo código, se copia automáticamente al portapapeles y NVDA anuncia <em>"Nuevo código de verificación copiado al portapapeles."</em></li>
+  <li><strong>Eliminar clave…:</strong> Pide confirmación, borra la clave guardada de este equipo y vuelve al modo de configuración. No desactiva 2FA en su cuenta de GitHub.</li>
+  <li><strong>Cerrar (Alt+C o Alt+K):</strong> Cierra el cuadro Autenticador y detiene el temporizador.</li>
+</ul>
+
+<h3>3. Seguridad y limitaciones</h3>
+<ul>
+  <li><strong>Almacenamiento cifrado:</strong> Su clave nunca se guarda en texto plano en <code>settings.json</code> ni en el disco. Se cifra y almacena en el <em>Administrador de credenciales de Windows</em>, guardándose solo un identificador de referencia en la configuración.</li>
+  <li><strong>TOTP estándar sin conexión:</strong> Los códigos se generan localmente mediante RFC 6238 (SHA-1, 6 dígitos, ventana de 30 segundos) según el reloj del sistema —no requiere conexión a Internet. Asegúrese de que el reloj de Windows esté en hora.</li>
+  <li><strong>Alcance:</strong> Esta herramienta solo genera códigos estándar de <em>aplicación autenticadora (TOTP)</em>. No sustituye a los SMS, a las aprobaciones de GitHub Mobile ni a las llaves de seguridad físicas o Passkeys.</li>
+</ul>
+
+<h2 id="shortcuts">Resumen de atajos de teclado</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Atajo de teclado</th>
+      <th>Función y descripción</th>
+      <th>Contexto</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>NVDA + G</strong></td>
+      <td>Abre o enfoca el complemento GitHub</td>
+      <td>Global (en todas partes)</td>
+    </tr>
+    <tr>
+      <td><strong>Alt + M</strong></td>
+      <td>Abre el menú principal</td>
+      <td>Ventana principal</td>
+    </tr>
+    <tr>
+      <td><strong>Alt + K (o Alt + C)</strong></td>
+      <td>Cierra el cuadro de diálogo activo de forma segura</td>
+      <td>Todas las ventanas</td>
+    </tr>
+    <tr>
+      <td><strong>F5</strong></td>
+      <td>Actualiza repositorios, contenido de carpeta, confirmaciones, incidencias, versiones o notificaciones desde GitHub</td>
+      <td>Ventana principal / Incidencias / Versiones / Notificaciones / Solicitudes de extracción / Historial</td>
+    </tr>
+    <tr>
+      <td><strong>Tab / Shift + Tab</strong></td>
+      <td>Desplaza entre paneles y controles</td>
+      <td>Todas las ventanas</td>
+    </tr>
+    <tr>
+      <td><strong>Flecha derecha / Flecha izquierda</strong></td>
+      <td>Expande o contrae Mis repositorios, Repositorios bifurcados y Repositorios destacados</td>
+      <td>Árbol de repositorios</td>
+    </tr>
+    <tr>
+      <td><strong>Intro</strong></td>
+      <td>Entra en carpeta / Ver archivo / Abrir notificación o detalle</td>
+      <td>Listas y árboles</td>
+    </tr>
+    <tr>
+      <td><strong>Retroceso</strong></td>
+      <td>Sube al directorio padre</td>
+      <td>Lista de contenido</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + F</strong></td>
+      <td>Enfoca el cuadro de búsqueda de repositorios</td>
+      <td>Ventana principal</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + B</strong></td>
+      <td>Enfoca la lista desplegable de selección de rama</td>
+      <td>Ventana principal</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + Shift + N</strong></td>
+      <td>Abre el cuadro para crear un nuevo repositorio</td>
+      <td>Ventana principal</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + E</strong></td>
+      <td>Edita el archivo seleccionado dentro del complemento</td>
+      <td>Lista de contenido / Visor de archivos</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + S</strong></td>
+      <td>Descarga el archivo o carpeta (como ZIP) o guarda cambios del editor</td>
+      <td>Lista de contenido / Editor de archivos</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + N</strong></td>
+      <td>Crea un nuevo archivo (o PR / Incidencia / Versión en subdiálogos)</td>
+      <td>Ventana principal / Contenido / PR / Incidencias / Versiones</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + U</strong></td>
+      <td>Sube el archivo seleccionado o varios archivos desde el equipo a la carpeta actual</td>
+      <td>Ventana principal / Lista de contenido</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + Shift + U</strong></td>
+      <td>Sube una carpeta completa con todos sus archivos al repositorio</td>
+      <td>Ventana principal / Lista de contenido</td>
+    </tr>
+    <tr>
+      <td><strong>F2</strong></td>
+      <td>Renombra o mueve el archivo o carpeta seleccionado a otra ruta</td>
+      <td>Lista de contenido</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + Shift + C</strong></td>
+      <td>Copia el archivo o carpeta seleccionado a otra ruta del repositorio</td>
+      <td>Lista de contenido</td>
+    </tr>
+    <tr>
+      <td><strong>Supr</strong></td>
+      <td>Elimina el archivo seleccionado del repositorio</td>
+      <td>Lista de contenido</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + H</strong></td>
+      <td>Abre el historial de confirmaciones y diferencias de código</td>
+      <td>Ventana principal</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + P</strong></td>
+      <td>Abre el centro de solicitudes de extracción (Pull Requests)</td>
+      <td>Ventana principal</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + I</strong></td>
+      <td>Abre el centro de incidencias</td>
+      <td>Ventana principal</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + Shift + I</strong></td>
+      <td>Abre directamente el diálogo de nueva incidencia</td>
+      <td>Ventana principal</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + R</strong></td>
+      <td>Abre el centro de versiones</td>
+      <td>Ventana principal</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + Shift + R</strong></td>
+      <td>Abre directamente el diálogo para publicar una nueva versión</td>
+      <td>Ventana principal</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + Shift + S</strong></td>
+      <td>Abre el diálogo de envío a la tienda de complementos de NVDA para el repositorio seleccionado</td>
+      <td>Ventana principal / Árbol de repositorios</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + Shift + B</strong></td>
+      <td>Abre las notificaciones de GitHub</td>
+      <td>Ventana principal</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + Shift + F</strong></td>
+      <td>Abre la búsqueda y exploración global de repositorios de GitHub</td>
+      <td>Ventana principal</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + Shift + C</strong></td>
+      <td>Copia al portapapeles el enlace web de GitHub de la incidencia seleccionada</td>
+      <td>Lista de incidencias</td>
+    </tr>
+    <tr>
+      <td><strong>Ctrl + I</strong></td>
+      <td>Abre la lista de incidencias del repositorio seleccionado</td>
+      <td>Ventana Explorar repositorios</td>
+    </tr>
+    <tr>
+      <td><strong>Aplicaciones (o Shift + F10)</strong></td>
+      <td>Abre el menú contextual para el repositorio, rama, archivo, incidencia o resultado seleccionado</td>
+      <td>Árbol de repositorios / Lista de contenido / Lista de incidencias / Explorar repositorios</td>
+    </tr>
+    <tr>
+      <td><strong>Espacio</strong></td>
+      <td>Marca la notificación seleccionada como leída</td>
+      <td>Lista de notificaciones</td>
+    </tr>
+    <tr>
+      <td><strong>Escape</strong></td>
+      <td>Limpia la búsqueda o cierra subdiálogos de forma segura</td>
+      <td>Cuadro de búsqueda / Subdiálogos</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="license-box" role="region" aria-label="Aviso de derechos de autor y licencia">
+  <h2 id="license">Derechos de autor y licencia</h2>
+  <p>Desarrollado por Mehmet Aykurt.</p>
+  <p><strong>Copyright &copy; 2026 Mehmet Aykurt &lt;m.aykurt38@gmail.com&gt;. Todos los derechos reservados.</strong></p>
+</div>
+
+</main>
+</body>
+</html>
